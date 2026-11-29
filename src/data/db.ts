@@ -71,14 +71,25 @@ export const importLesson = (l: Lesson, now = new Date()) =>
     const id = lessonId(l)
     const lessons = await getLessons()
     if (lessons.some((x) => x.id === id)) return { added: 0, duplicate: true }
+    const level = l.levels.speaking ?? l.levels.writing ?? 'B1'
+    const added =
+      (await addPhrases(l.phrases, [l.type], now, level)) +
+      (await addPhrases(l.mistakes.map((m) => ({ en: m.right, pt: `Corrija: "${m.wrong}"` })), ['erro'], now, level))
+    await bumpLog({ speakSec: l.speakingMinutes * 60, prompts: l.speakingMinutes > 0 ? 1 : 0 }, now)
+    const { phrases: _, ...rest } = l
+    await setMeta('lessons', [...lessons, { ...rest, id, at: now.getTime(), added }])
+    return { added, duplicate: false }
+  })
+
+/** Adds Gemini phrases as 'produce' cards, skipping any English already in the deck (ignoring case and punctuation). Returns how many were added. */
+export const addPhrases = (phrases: { en: string; pt: string }[], tags: string[], now = new Date(), level = 'B1') =>
+  db.transaction('rw', db.cards, db.meta, async () => {
     const key = (en: string) => normalize(en).join(' ')
     const have = new Set((await db.cards.toArray()).map((c) => key(c.en)))
-    const fresh = l.phrases.filter((p) => !have.has(key(p.en)) && have.add(key(p.en)))
-    await db.cards.bulkAdd(fresh.map((p) => newStudyCard({ id: `g-${hash(key(p.en))}`, en: p.en, pt: p.pt, kind: 'produce', level: l.levels.speaking ?? l.levels.writing ?? 'B1', tags: ['gemini', l.type] }, now)))
-    await bumpLog({ speakSec: l.speakingMinutes * 60, prompts: l.speakingMinutes > 0 ? 1 : 0, mined: fresh.length }, now)
-    const { phrases: _, ...rest } = l
-    await setMeta('lessons', [...lessons, { ...rest, id, at: now.getTime(), added: fresh.length }])
-    return { added: fresh.length, duplicate: false }
+    const fresh = phrases.filter((p) => key(p.en) && !have.has(key(p.en)) && have.add(key(p.en))) // add() also dedupes within the batch
+    await db.cards.bulkAdd(fresh.map((p) => newStudyCard({ id: `g-${hash(key(p.en))}`, en: p.en, pt: p.pt, kind: 'produce', level, tags: ['gemini', ...tags] }, now)))
+    if (fresh.length) await bumpLog({ mined: fresh.length }, now)
+    return fresh.length
   })
 
 /** Single source of today's state for Today and Progress. Saves the day's status when it improves. */

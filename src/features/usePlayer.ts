@@ -7,13 +7,13 @@ export function usePlayer(rate: number) {
   const [playing, setPlaying] = useState<number | null>(null)
   const token = useRef(0)
 
-  const play = async (lines: Line[], idxs: number[]) => {
+  const play = async (lines: Line[], idxs: number[], at = rate) => {
     const t = ++token.current
     stopSpeaking()
     for (const i of idxs) {
       if (token.current !== t) return
       setPlaying(i)
-      await speakAsync(lines[i].en, rate, lines[i].s)
+      await speakAsync(lines[i].en, at, lines[i].s)
     }
     if (token.current === t) setPlaying(null)
   }

@@ -11,7 +11,9 @@ export interface ChatTurn { role: 'user' | 'model'; text: string }
 export interface Feedback { better: string; tip: string }
 
 const S = { type: 'STRING' }
-const FEEDBACK = { type: 'OBJECT', properties: { better: S, tip: S }, required: ['better', 'tip'] }
+const PHRASES = { type: 'ARRAY', items: { type: 'OBJECT', properties: { en: S, pt: S }, required: ['en', 'pt'] } }
+const FEEDBACK = { type: 'OBJECT', properties: { better: S, tip: S, phrases: PHRASES }, required: ['better', 'tip', 'phrases'] }
+export interface Coaching extends Feedback { phrases: { en: string; pt: string }[] }
 const CHAT = { type: 'OBJECT', properties: { reply: S, better: S, tip: S }, required: ['reply', 'better', 'tip'] }
 
 const RULES =
@@ -23,7 +25,9 @@ const CHAT_SYSTEM =
   'You are a friendly American conversation partner helping a Brazilian professional practice spoken English. ' +
   'Reply in 1-3 short, natural, casual sentences at B2 level and end with a question that keeps the conversation going. ' + RULES
 
-const COACH_SYSTEM = 'You are an English speaking coach for a Brazilian professional who just answered a prompt out loud. ' + RULES
+const COACH_SYSTEM =
+  'You are an English speaking coach for a Brazilian professional who just answered a prompt out loud. ' + RULES +
+  " 'phrases' are up to 3 short, reusable chunks from your natural version that the user should learn, each with a Brazilian Portuguese translation (empty list if none)."
 
 async function askJson<T>(key: string, system: string, turns: ChatTurn[], schema: object): Promise<T> {
   const body = JSON.stringify({
@@ -58,5 +62,11 @@ async function askJson<T>(key: string, system: string, turns: ChatTurn[], schema
 export const chat = (key: string, history: ChatTurn[]) => askJson<Feedback & { reply: string }>(key, CHAT_SYSTEM, history, CHAT)
 
 /** Correction for a spoken answer to a prompt. */
-export const coach = (key: string, question: string, said: string) =>
-  askJson<Feedback>(key, COACH_SYSTEM, [{ role: 'user', text: `Prompt: ${question}\nMy spoken answer: ${said}` }], FEEDBACK)
+export async function coach(key: string, question: string, said: string): Promise<Coaching> {
+  const r = await askJson<Partial<Coaching>>(key, COACH_SYSTEM, [{ role: 'user', text: `Prompt: ${question}\nMy spoken answer: ${said}` }], FEEDBACK)
+  const phrases = (Array.isArray(r.phrases) ? r.phrases : [])
+    .filter((p) => typeof p?.en === 'string' && typeof p?.pt === 'string' && p.en.trim() && p.pt.trim())
+    .slice(0, 3)
+    .map((p) => ({ en: p.en.trim().slice(0, 200), pt: p.pt.trim().slice(0, 200) }))
+  return { better: r.better ?? '', tip: r.tip ?? '', phrases }
+}

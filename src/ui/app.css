@@ -406,3 +406,7 @@ button.loop-btn:not(:disabled):hover .loop-name { color: var(--accent-2); }
 .lesson-preview { width: 100%; padding: var(--sp-3); border-radius: var(--r); background: var(--s2); }
 .lesson-phrases { margin: 0; padding-left: 18px; }
 .gemini-est { margin-top: var(--sp-2); }
+
+/* Treino ativo */
+.speeds { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.countdown { font-size: 20px; font-weight: 600; color: var(--accent); animation: pulse 1s ease-in-out infinite; }

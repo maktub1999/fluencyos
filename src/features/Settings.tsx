@@ -204,6 +204,8 @@ export function Settings({ onDataChanged }: { onDataChanged: () => void }) {
               >
                 <option value={1}>Natural (1.0x)</option>
                 <option value={0.8}>Mais lenta (0.8x)</option>
+                <option value={1.25}>Rápida (1.25x)</option>
+                <option value={1.5}>Muito rápida (1.5x)</option>
               </select>
             </label>
           </>

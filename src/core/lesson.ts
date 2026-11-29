@@ -13,7 +13,7 @@ export interface Lesson {
   speakingMinutes: number
   phrases: { en: string; pt: string }[]
   levels: { speaking?: string; writing?: string }
-  mistakes: string[]
+  mistakes: { wrong: string; right: string }[]
   summary: string
 }
 
@@ -57,8 +57,8 @@ About me: I'm a Brazilian learner. I read English well but struggle with underst
 Start now: greet me in one line and begin the lesson.
 
 When the lesson ends, finish your last message with exactly one line in this format, so I can paste it into my study app (valid JSON on one line, no code block):
-${MARKER} {"type":"${type}","minutes":<total lesson minutes>,"speakingMinutes":<minutes I spoke English out loud, 0 if none>,"phrases":[{"en":"<phrase>","pt":"<Portuguese translation>"}],"levels":{"speaking":"<CEFR A1-C2 or omit>","writing":"<CEFR A1-C2 or omit>"},"mistakes":["<short mistake → correction>"],"summary":"<one sentence in Portuguese>"}
-Include up to 10 phrases, only ones that are useful for me to review.`
+${MARKER} {"type":"${type}","minutes":<total lesson minutes>,"speakingMinutes":<minutes I spoke English out loud, 0 if none>,"phrases":[{"en":"<phrase>","pt":"<Portuguese translation>"}],"levels":{"speaking":"<CEFR A1-C2 or omit>","writing":"<CEFR A1-C2 or omit>"},"mistakes":[{"wrong":"<what I actually said or wrote>","right":"<the natural correction>"}],"summary":"<one sentence in Portuguese>"}
+Include up to 10 phrases, only ones that are useful for me to review, and up to 10 of my most important mistakes.`
 }
 
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
@@ -95,7 +95,13 @@ export function parseLesson(text: string): Lesson {
       .filter((p) => p.en && p.pt)
       .slice(0, 20),
     levels,
-    mistakes: (Array.isArray(raw.mistakes) ? raw.mistakes : []).map((m) => str(m, 200)).filter(Boolean).slice(0, 10),
+    mistakes: (Array.isArray(raw.mistakes) ? raw.mistakes : [])
+      .map((m) => {
+        const [w, r] = typeof m === 'string' ? m.split(/\s*(?:→|->)\s*/) : [m?.wrong, m?.right]
+        return { wrong: str(w, 200), right: str(r, 200) }
+      })
+      .filter((m) => m.wrong && m.right)
+      .slice(0, 10),
     summary: str(raw.summary, 500),
   }
 }

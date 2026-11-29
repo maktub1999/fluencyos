@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { EPISODES, PATTERNS, pickEpisode, type EpisodeResult } from '../core/episodes'
+import { EPISODES, PATTERNS, pickEpisode, type Episode, type EpisodeResult } from '../core/episodes'
 import { getEpisodeResults } from '../data/db'
 import { GeminiLessons } from './GeminiLessons'
 
-export function Train({ onEpisode, onLab, onTalk }: { onEpisode: (id: string) => void; onLab: () => void; onTalk: () => void }) {
+export function Train({ onEpisode, onLab, onTalk, onDiary }: { onEpisode: (id: string) => void; onLab: () => void; onTalk: () => void; onDiary: (episode: Episode) => void }) {
   const [results, setResults] = useState<Record<string, EpisodeResult> | null>(null)
   useEffect(() => {
     getEpisodeResults().then(setResults)
@@ -64,6 +64,16 @@ export function Train({ onEpisode, onLab, onTalk }: { onEpisode: (id: string) =>
             <p className="muted small">Conversa livre por voz com o Gemini, com a versão mais natural do que você disse.</p>
           </div>
           <button className="btn" onClick={onTalk}>Abrir</button>
+        </div>
+      </section>
+
+      <section className="panel">
+        <div className="panel-head">
+          <div>
+            <h2>Diário falado</h2>
+            <p className="muted small">1 minuto sobre o seu dia, em voz alta. O Gemini devolve a versão natural e as frases que valem guardar.</p>
+          </div>
+          <button className="btn" onClick={() => onDiary(today)}>Abrir</button>
         </div>
       </section>
 

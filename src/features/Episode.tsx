@@ -17,21 +17,22 @@ const STEPS: [Step, string][] = [
   ['transcript', 'Transcript'],
   ['shadow', 'Shadowing'],
 ]
+const SPEEDS = [0.8, 1, 1.25, 1.5]
 const pct = (x: number) => `${Math.round(x * 100)}%`
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0)
 
 export function EpisodeView({ id, onExit }: { id: string; onExit: () => void }) {
   const ep = EPISODES.find((e) => e.id === id) ?? EPISODES[0]
   const [step, setStep] = useState<Step>('listen')
-  const [slow, setSlow] = useState(false)
+  const [rate, setRate] = useState(1)
   const [comp, setComp] = useState(0)
   const [dict, setDict] = useState<number[]>([])
   const [shadow, setShadow] = useState<number[]>([])
-  const rate = slow ? 0.8 : 1
   const player = usePlayer(rate)
+  const cycle = () => setRate((r) => SPEEDS[(SPEEDS.indexOf(r) + 1) % SPEEDS.length])
 
   useEffect(() => {
-    getMeta('rate', 1).then((r) => setSlow(r < 1))
+    getMeta('rate', 1).then((r) => setRate(SPEEDS.includes(r) ? r : 1))
   }, [])
 
   const go = (s: Step) => {
@@ -39,7 +40,7 @@ export function EpisodeView({ id, onExit }: { id: string; onExit: () => void }) 
     setStep(s)
   }
 
-  useHotkeys({ Escape: onExit, s: () => setSlow((v) => !v) })
+  useHotkeys({ Escape: onExit, s: cycle })
 
   const stepIdx = STEPS.findIndex(([s]) => s === step)
 
@@ -56,8 +57,8 @@ export function EpisodeView({ id, onExit }: { id: string; onExit: () => void }) 
             </li>
           ))}
         </ol>
-        <button className={`chip chip-btn ${slow ? 'is-on' : ''}`} onClick={() => setSlow((v) => !v)} title="Velocidade (S)">
-          {rate.toFixed(1)}x
+        <button className={`chip chip-btn tnum ${rate !== 1 ? 'is-on' : ''}`} onClick={cycle} title="Velocidade (S): 0.8× · 1× · 1.25× · 1.5×">
+          {rate}×
         </button>
       </header>
 
@@ -199,6 +200,12 @@ function Dictation({ ep, rate, player, onNext }: { ep: Episode; rate: number; pl
           lang="en"
         />
       </form>
+      <div className="speeds" role="group" aria-label="Ouvir a frase em outra velocidade">
+        <span className="small">Ouvir em</span>
+        {[1, 1.25, 1.5].map((r) => (
+          <button key={r} type="button" className="chip chip-btn tnum" onClick={() => player.play(ep.lines, [i], r)}>{r}×</button>
+        ))}
+      </div>
       <p className="small hide-touch">Ctrl+Espaço ouve de novo · S alterna a velocidade fora do campo</p>
       {res && (
         <div className="dict-result">

@@ -28,6 +28,10 @@ describe('parseLesson', () => {
     expect(l.levels).toEqual({ writing: 'B2' })
     expect(l.mistakes).toEqual([])
   })
+  it('reads mistakes as {wrong, right} objects or "wrong → right" strings, dropping the rest', () => {
+    const l = parseLesson(block({ ...base, mistakes: [{ wrong: 'I am agree', right: 'I agree' }, 'He go -> He goes', 'just a note', { wrong: 'x' }] }))
+    expect(l.mistakes).toEqual([{ wrong: 'I am agree', right: 'I agree' }, { wrong: 'He go', right: 'He goes' }])
+  })
   it('gives the same id to the same lesson', () => {
     expect(lessonId(parseLesson(block(base)))).toBe(lessonId(parseLesson(`x ${block(base)} y`)))
     expect(lessonId(parseLesson(block(base)))).not.toBe(lessonId(parseLesson(block({ ...base, minutes: 26 }))))
@@ -44,6 +48,7 @@ describe('buildPrompt', () => {
       expect(p).toContain('B1')
       expect(p).toContain('I was wondering if')
       expect(p).toContain('travel')
+      expect(p).toContain('"wrong"')
     }
   })
 })

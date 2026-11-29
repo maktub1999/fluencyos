@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { promptsFor, type Mode } from '../core/goals'
 import type { Episode } from '../core/episodes'
-import { bumpLog } from '../data/db'
-import { coach, geminiKey, type Feedback } from '../data/gemini'
+import { addPhrases, bumpLog, getMeta, setMeta } from '../data/db'
+import { coach, geminiKey, type Coaching } from '../data/gemini'
 import { recognize, sttAvailable } from '../speech/stt'
 import { speak, stopSpeaking } from '../speech/tts'
 import { useHotkeys } from '../ui/useHotkeys'
@@ -14,9 +14,10 @@ const clock = (s: number) => {
 const ROUNDS = [240, 180, 120] // 4/3/2 (Nation & Maurice)
 
 /** A timed speaking turn. M starts/stops; calls onDone once with the seconds spoken (and the transcript when listening). */
-function Turn({ limit, listen, onDone }: { limit: number; listen: boolean; onDone: (sec: number, said: string) => void }) {
+function Turn({ limit, listen, onDone, autoStartIn }: { limit: number; listen: boolean; onDone: (sec: number, said: string) => void; autoStartIn?: number }) {
   const [start, setStart] = useState<number | null>(null)
   const [now, setNow] = useState(0)
+  const [wait, setWait] = useState(autoStartIn ?? 0)
   const done = useRef(false)
   const rec = useRef<ReturnType<typeof recognize> | null>(null)
   const elapsed = start === null ? 0 : (now - start) / 1000
@@ -51,8 +52,20 @@ function Turn({ limit, listen, onDone }: { limit: number; listen: boolean; onDon
   }
   useHotkeys({ m: toggle })
 
+  // 5-second challenge: no time to translate in your head, the turn starts by itself.
+  useEffect(() => {
+    if (!autoStartIn || start !== null) return
+    if (wait <= 0) {
+      toggle()
+      return
+    }
+    const t = setTimeout(() => setWait((w) => w - 1), 1000)
+    return () => clearTimeout(t)
+  }, [wait, start]) // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <>
+      {autoStartIn && start === null && <p className="countdown tnum" aria-live="polite">Comece em {wait}…</p>}
       <p className={`timer tnum ${start !== null ? 'is-on' : ''}`} aria-live="off">{clock(limit - elapsed)}</p>
       <div className="progress timer-bar"><span style={{ width: `${(elapsed / limit) * 100}%` }} /></div>
       <footer className="answer-bar">
@@ -64,20 +77,36 @@ function Turn({ limit, listen, onDone }: { limit: number; listen: boolean; onDon
   )
 }
 
-export function SpeakOut({ mode, episode, onExit }: { mode: Mode; episode: Episode; onExit: () => void }) {
-  const [tab, setTab] = useState<'prompts' | '432'>('prompts')
+type SpeakTab = 'prompts' | '432' | 'diary'
+const DIARY_Q = 'Tell me about your day: what you did, how it went, and what comes next.'
+
+export function SpeakOut({ mode, episode, onExit, startTab = 'prompts' }: { mode: Mode; episode: Episode; onExit: () => void; startTab?: SpeakTab }) {
+  const [tab, setTab] = useState<SpeakTab>(startTab)
   const [k, setK] = useState(0)
   const [spoken, setSpoken] = useState(0)
   const [showPt, setShowPt] = useState(false)
-  const [review, setReview] = useState<{ said: string; fb?: Feedback; loading?: boolean; error?: string } | null>(null)
+  const [fast, setFast] = useState(false)
+  const [review, setReview] = useState<{ said: string; fb?: Coaching; loading?: boolean; error?: string; added?: number } | null>(null)
   const key = geminiKey()
   const listen = Boolean(key) && sttAvailable() // transcribe only when there is someone to correct it
   const prompts = promptsFor(new Date(), mode === 'quick' ? 1 : 3)
-  const steps = tab === 'prompts' ? prompts.length : ROUNDS.length
+  const steps = tab === 'prompts' ? prompts.length : tab === '432' ? ROUNDS.length : 1
   const finished = k >= steps
   const p = prompts[k]
 
-  const question = tab === 'prompts' ? p?.q : `Retell the story "${episode.title}".`
+  useEffect(() => {
+    getMeta('fast5', false).then(setFast)
+  }, [])
+  const toggleFast = () => {
+    setFast(!fast)
+    setMeta('fast5', !fast)
+  }
+  const toDeck = async () => {
+    if (!review?.fb) return
+    setReview({ ...review, added: await addPhrases(review.fb.phrases, [tab === 'diary' ? 'diario' : 'speak']) })
+  }
+
+  const question = tab === 'prompts' ? p?.q : tab === 'diary' ? DIARY_Q : `Retell the story "${episode.title}".`
   const next = () => {
     setReview(null)
     setShowPt(false)
@@ -122,6 +151,7 @@ export function SpeakOut({ mode, episode, onExit }: { mode: Mode; episode: Episo
         <div className="seg" role="tablist">
           <button role="tab" aria-selected={tab === 'prompts'} onClick={() => switchTab('prompts')}>Prompts</button>
           <button role="tab" aria-selected={tab === '432'} onClick={() => switchTab('432')}>4/3/2</button>
+          <button role="tab" aria-selected={tab === 'diary'} onClick={() => switchTab('diary')}>Diário</button>
         </div>
         <span className="tnum muted counter">{Math.min(k + 1, steps)}/{steps}</span>
       </header>
@@ -143,6 +173,16 @@ export function SpeakOut({ mode, episode, onExit }: { mode: Mode; episode: Episo
             <div className="dict-result">
               {review.fb.better ? <p lang="en"><b>Mais natural:</b> {review.fb.better}</p> : <p className="notice-ok">Ficou natural. Nada a corrigir.</p>}
               {review.fb.tip && <p className="small">{review.fb.tip}</p>}
+              {review.fb.phrases.length > 0 && (
+                <>
+                  <ul className="small lesson-phrases">{review.fb.phrases.map((x) => <li key={x.en} lang="en">{x.en} <span className="muted">— {x.pt}</span></li>)}</ul>
+                  {review.added === undefined ? (
+                    <button className="btn" onClick={toDeck}>Mandar para o deck</button>
+                  ) : (
+                    <p className="small notice-ok">{review.added ? `${review.added} ${review.added === 1 ? 'frase nova' : 'frases novas'} no deck.` : 'Essas frases já estavam no deck.'}</p>
+                  )}
+                </>
+              )}
             </div>
           )}
           {review.error && <p className="notice notice-bad">{review.error}</p>}
@@ -163,7 +203,16 @@ export function SpeakOut({ mode, episode, onExit }: { mode: Mode; episode: Episo
             {p.chunks.map((c) => <span key={c} className="chip">{c}</span>)}
           </div>
           <button className="link-btn" onClick={() => speak(p.q)}>Ouvir a pergunta <kbd>R</kbd></button>
-          <Turn limit={60} listen={listen} onDone={turnDone} />
+          <button className={`chip chip-btn ${fast ? 'is-on' : ''}`} onClick={toggleFast} aria-pressed={fast} title="A fala começa sozinha depois de 5 segundos">⚡ Desafio 5 s</button>
+          <Turn key={String(fast)} limit={60} listen={listen} onDone={turnDone} autoStartIn={fast ? 5 : undefined} />
+        </section>
+      ) : tab === 'diary' ? (
+        <section key="diary" className="ep-body center">
+          <p className="eyebrow">Diário falado · até 1 min 30</p>
+          <p className="card-en">{DIARY_Q}</p>
+          <p className="muted">Fale sobre o seu dia sem parar para pensar em português. Depois o Gemini mostra a versão natural e as frases que valem guardar.</p>
+          {!listen && <p className="notice">{sttAvailable() ? 'Para a correção, coloque a chave do Gemini em Ajustes. O tempo de fala conta mesmo assim.' : 'Este navegador não reconhece voz, então não há correção. O tempo de fala conta mesmo assim.'}</p>}
+          <Turn limit={90} listen={listen} onDone={turnDone} />
         </section>
       ) : (
         <section key={`r${k}`} className="ep-body center">

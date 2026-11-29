@@ -54,7 +54,7 @@ export function GeminiLessons() {
   const confirm = async () => {
     if (!preview) return
     const r = await importLesson(preview)
-    setStatus(r.duplicate ? 'Essa aula já tinha sido registrada. Nada foi somado de novo.' : `Aula registrada: ${preview.speakingMinutes} min de fala e ${r.added} ${r.added === 1 ? 'frase nova' : 'frases novas'} no deck.`)
+    setStatus(r.duplicate ? 'Essa aula já tinha sido registrada. Nada foi somado de novo.' : `Aula registrada: ${preview.speakingMinutes} min de fala e ${r.added} ${r.added === 1 ? 'card novo' : 'cards novos'} no deck.`)
     setPreview(null)
     setText('')
     setPasting(false)
@@ -100,7 +100,12 @@ export function GeminiLessons() {
               {preview.phrases.length > 0 && (
                 <ul className="small lesson-phrases">{preview.phrases.map((p) => <li key={p.en}>{p.en} <span className="muted">— {p.pt}</span></li>)}</ul>
               )}
-              {preview.mistakes.length > 0 && <p className="small">Erros anotados: {preview.mistakes.join('; ')}</p>}
+              {preview.mistakes.length > 0 && (
+                <>
+                  <p className="small">Erros que viram cards de correção:</p>
+                  <ul className="small lesson-phrases">{preview.mistakes.map((m) => <li key={m.wrong}><s className="muted">{m.wrong}</s> → {m.right}</li>)}</ul>
+                </>
+              )}
               <button className="btn btn-primary" onClick={confirm}>Registrar aula</button>
             </div>
           )}

@@ -22,7 +22,7 @@ type Focus =
   | { kind: 'review'; limit?: number }
   | { kind: 'episode'; id: string }
   | { kind: 'lab' }
-  | { kind: 'speak'; mode: Mode; episode: Episode }
+  | { kind: 'speak'; mode: Mode; episode: Episode; diary?: boolean }
   | { kind: 'placement' }
   | { kind: 'talk' }
 
@@ -63,7 +63,7 @@ export default function App() {
   if (focus?.kind === 'review') return <Review onExit={exit} limit={focus.limit} />
   if (focus?.kind === 'episode') return <EpisodeView key={focus.id} id={focus.id} onExit={exit} />
   if (focus?.kind === 'lab') return <Lab onExit={exit} />
-  if (focus?.kind === 'speak') return <SpeakOut mode={focus.mode} episode={focus.episode} onExit={exit} />
+  if (focus?.kind === 'speak') return <SpeakOut mode={focus.mode} episode={focus.episode} onExit={exit} startTab={focus.diary ? 'diary' : 'prompts'} />
   if (focus?.kind === 'placement') return <Placement onExit={exit} />
   if (focus?.kind === 'talk') return <FreeTalk onExit={exit} />
 
@@ -84,7 +84,7 @@ export default function App() {
             onPlacement={openPlacement}
           />
         )}
-        {tab === 'train' && <Train onEpisode={openEpisode} onLab={() => setFocus({ kind: 'lab' })} onTalk={() => setFocus({ kind: 'talk' })} />}
+        {tab === 'train' && <Train onEpisode={openEpisode} onLab={() => setFocus({ kind: 'lab' })} onTalk={() => setFocus({ kind: 'talk' })} onDiary={(episode) => setFocus({ kind: 'speak', mode: 'full', episode, diary: true })} />}
         {tab === 'progress' && <Progress onPlacement={openPlacement} />}
         {tab === 'settings' && <Settings onDataChanged={() => setVersion((v) => v + 1)} />}
       </div>
