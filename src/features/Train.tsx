@@ -1,0 +1,60 @@
+import { useEffect, useState } from 'react'
+import { EPISODES, PATTERNS, pickEpisode, type EpisodeResult } from '../core/episodes'
+import { getEpisodeResults } from '../data/db'
+
+export function Train({ onEpisode, onLab }: { onEpisode: (id: string) => void; onLab: () => void }) {
+  const [results, setResults] = useState<Record<string, EpisodeResult> | null>(null)
+  useEffect(() => {
+    getEpisodeResults().then(setResults)
+  }, [])
+  if (!results) return null
+  const today = pickEpisode(EPISODES, results)
+
+  return (
+    <div className="page">
+      <header className="page-head"><h1>Treinar</h1></header>
+
+      <section className="hero">
+        <div>
+          <p className="eyebrow">Episódio do dia</p>
+          <p className="hero-title">{today.title}</p>
+          <p className="muted small">{today.level} · {today.topic} · Ouvir, perguntas, ditado, transcript e shadowing · ~20 min</p>
+        </div>
+        <button className="btn btn-primary btn-lg cta" onClick={() => onEpisode(today.id)}>
+          {results[today.id] ? 'Refazer episódio' : 'Começar episódio'}
+        </button>
+      </section>
+
+      <section className="panel">
+        <div className="panel-head"><h2>Episódios</h2><span className="chip tnum">{Object.keys(results).length}/{EPISODES.length}</span></div>
+        <ul className="list">
+          {EPISODES.map((e) => {
+            const r = results[e.id]
+            return (
+              <li key={e.id}>
+                <button className="list-row" onClick={() => onEpisode(e.id)}>
+                  <span className={`list-dot ${r ? 'is-done' : ''}`}>{r ? '✓' : ''}</span>
+                  <span className="list-main">
+                    <span>{e.title}</span>
+                    <span className="small">{e.level} · {e.topic}</span>
+                  </span>
+                  <span className="list-meta tnum">{r ? `ditado ${Math.round(r.dict * 100)}%` : 'novo'}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+
+      <section className="panel">
+        <div className="panel-head">
+          <div>
+            <h2>Connected Speech Lab</h2>
+            <p className="muted small">{PATTERNS.length} padrões da fala rápida: wanna, gonna, didja, T americano…</p>
+          </div>
+          <button className="btn" onClick={onLab}>Abrir</button>
+        </div>
+      </section>
+    </div>
+  )
+}

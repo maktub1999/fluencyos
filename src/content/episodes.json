@@ -1,0 +1,170 @@
+[
+  {
+    "id": "e01", "title": "Coffee before work", "level": "A2", "topic": "small-talk",
+    "lines": [
+      {"s":0,"name":"Lily","en":"Hey Sam! I didn't expect to see you here.","pt":"Oi Sam! Não esperava te ver aqui."},
+      {"s":1,"name":"Sam","en":"Hi! Yeah, I usually work from home, but my internet's down today.","pt":"Oi! Pois é, normalmente trabalho de casa, mas minha internet caiu hoje."},
+      {"s":0,"name":"Lily","en":"Oh no. Do you know when it's gonna be fixed?","pt":"Ah não. Você sabe quando vão consertar?"},
+      {"s":1,"name":"Sam","en":"They said sometime this afternoon, but I'm not holding my breath.","pt":"Disseram que em algum momento à tarde, mas não estou contando com isso."},
+      {"s":0,"name":"Lily","en":"Well, the coffee here is great, so it's not all bad.","pt":"Bom, o café aqui é ótimo, então não é de todo ruim."},
+      {"s":1,"name":"Sam","en":"True. What are you having?","pt":"Verdade. O que você vai pedir?"},
+      {"s":0,"name":"Lily","en":"Just a flat white. I've got a meeting at ten, so I can't stay long.","pt":"Só um flat white. Tenho uma reunião às dez, então não posso ficar muito."},
+      {"s":1,"name":"Sam","en":"No worries. Want to grab lunch later this week?","pt":"Sem problemas. Quer almoçar mais para o fim da semana?"},
+      {"s":0,"name":"Lily","en":"Sure, how about Thursday?","pt":"Claro, que tal quinta?"},
+      {"s":1,"name":"Sam","en":"Thursday works. I'll text you.","pt":"Quinta dá. Te mando mensagem."}
+    ],
+    "questions": [
+      {"q":"Why is Sam at the café?","options":["He's meeting a client.","His internet isn't working.","He wants to try the coffee."],"answer":1},
+      {"q":"Why can't Lily stay long?","options":["She has a meeting at ten.","She has to catch a train.","She's already late for lunch."],"answer":0},
+      {"q":"When will they have lunch?","options":["Tomorrow","On Thursday","Next week"],"answer":1}
+    ],
+    "dictation": [1, 2, 6, 7], "shadow": [3, 7, 9]
+  },
+  {
+    "id": "e02", "title": "The morning stand-up", "level": "B1", "topic": "work",
+    "lines": [
+      {"s":0,"name":"Priya","en":"Morning, everyone. Let's keep this quick. Marcus, how's the release looking?","pt":"Bom dia, pessoal. Vamos ser rápidos. Marcus, como está o lançamento?"},
+      {"s":1,"name":"Marcus","en":"Mostly on track. We finished the payment screen yesterday.","pt":"Quase tudo no prazo. Terminamos a tela de pagamento ontem."},
+      {"s":0,"name":"Priya","en":"Great. Any blockers?","pt":"Ótimo. Algum impedimento?"},
+      {"s":1,"name":"Marcus","en":"Just one. We're still waiting on the final copy from marketing.","pt":"Só um. Ainda estamos esperando o texto final do marketing."},
+      {"s":0,"name":"Priya","en":"Okay, I'll ping them right after this call.","pt":"Ok, vou falar com eles logo depois desta call."},
+      {"s":1,"name":"Marcus","en":"Thanks. If we get it by Wednesday, we should be fine.","pt":"Obrigado. Se recebermos até quarta, devemos ficar bem."},
+      {"s":0,"name":"Priya","en":"And what about the bug in the login flow?","pt":"E o bug no fluxo de login?"},
+      {"s":1,"name":"Marcus","en":"Fixed it this morning. It turned out to be a caching issue.","pt":"Corrigi hoje de manhã. No fim era um problema de cache."},
+      {"s":0,"name":"Priya","en":"Nice work. Let's touch base again on Wednesday, then.","pt":"Bom trabalho. Vamos nos falar de novo na quarta, então."},
+      {"s":1,"name":"Marcus","en":"Sounds good.","pt":"Combinado."}
+    ],
+    "questions": [
+      {"q":"What is the team waiting for?","options":["Approval from the CEO","The final copy from marketing","A new designer"],"answer":1},
+      {"q":"What caused the login bug?","options":["A caching issue","A typo in the code","A server crash"],"answer":0},
+      {"q":"What will Priya do after the call?","options":["Fix the payment screen","Contact marketing","Cancel the release"],"answer":1}
+    ],
+    "dictation": [1, 3, 5, 7], "shadow": [0, 4, 8]
+  },
+  {
+    "id": "e03", "title": "Checking in at the hotel", "level": "B1", "topic": "travel",
+    "lines": [
+      {"s":0,"name":"Clerk","en":"Good evening, welcome to the Harbor Hotel. Checking in?","pt":"Boa noite, bem-vindo ao Harbor Hotel. Fazendo check-in?"},
+      {"s":1,"name":"Daniel","en":"Yes, the reservation's under Daniel Costa.","pt":"Sim, a reserva está em nome de Daniel Costa."},
+      {"s":0,"name":"Clerk","en":"Let me see... Yes, three nights in a double room, breakfast included.","pt":"Deixa eu ver... Sim, três noites em quarto duplo, café incluso."},
+      {"s":1,"name":"Daniel","en":"Perfect. Is there any chance I could get a room with a view?","pt":"Perfeito. Existe alguma chance de eu conseguir um quarto com vista?"},
+      {"s":0,"name":"Clerk","en":"I'm afraid we're pretty full tonight, but I can move you tomorrow if something opens up.","pt":"Infelizmente estamos bem cheios hoje, mas posso te mudar amanhã se algo vagar."},
+      {"s":1,"name":"Daniel","en":"That'd be great, thanks. What time is breakfast?","pt":"Seria ótimo, obrigado. Que horas é o café?"},
+      {"s":0,"name":"Clerk","en":"From six thirty to ten, on the first floor.","pt":"Das seis e meia às dez, no primeiro andar."},
+      {"s":1,"name":"Daniel","en":"And is the Wi-Fi free?","pt":"E o Wi-Fi é grátis?"},
+      {"s":0,"name":"Clerk","en":"It is. The password's on the back of your key card.","pt":"É sim. A senha está atrás do seu cartão-chave."},
+      {"s":1,"name":"Daniel","en":"Great. Thanks for your help.","pt":"Ótimo. Obrigado pela ajuda."}
+    ],
+    "questions": [
+      {"q":"How many nights is Daniel staying?","options":["Two","Three","Four"],"answer":1},
+      {"q":"Why can't he get a room with a view tonight?","options":["It's too expensive.","The hotel is almost full.","Those rooms are being cleaned."],"answer":1},
+      {"q":"Where is the Wi-Fi password?","options":["On the back of the key card","At the front desk","In an email"],"answer":0}
+    ],
+    "dictation": [2, 4, 6, 8], "shadow": [3, 5, 9]
+  },
+  {
+    "id": "e04", "title": "The laptop that won't start", "level": "B2", "topic": "tech",
+    "lines": [
+      {"s":0,"name":"Jess","en":"Hey Tom, sorry to bother you. My laptop won't turn on.","pt":"Oi Tom, desculpa incomodar. Meu notebook não liga."},
+      {"s":1,"name":"Tom","en":"No problem. Did anything happen to it? Did you drop it or spill something?","pt":"Sem problema. Aconteceu alguma coisa com ele? Você deixou cair ou derramou algo?"},
+      {"s":0,"name":"Jess","en":"Not that I know of. It was working fine last night.","pt":"Não que eu saiba. Estava funcionando bem ontem à noite."},
+      {"s":1,"name":"Tom","en":"Okay. Is the charging light on when you plug it in?","pt":"Ok. A luz de carregamento acende quando você conecta?"},
+      {"s":0,"name":"Jess","en":"Now that you mention it, no, it isn't.","pt":"Agora que você falou, não, não acende."},
+      {"s":1,"name":"Tom","en":"Then it might just be the charger. Let's try mine.","pt":"Então pode ser só o carregador. Vamos testar o meu."},
+      {"s":0,"name":"Jess","en":"Oh, look at that. It's working.","pt":"Olha só. Está funcionando."},
+      {"s":1,"name":"Tom","en":"There you go. I'll order you a new charger. It should be here in a couple of days.","pt":"Pronto. Vou pedir um carregador novo pra você. Deve chegar em uns dois dias."},
+      {"s":0,"name":"Jess","en":"You're a lifesaver. Can I borrow yours until then?","pt":"Você salvou minha vida. Posso pegar o seu emprestado até lá?"},
+      {"s":1,"name":"Tom","en":"Sure, just don't forget to give it back.","pt":"Claro, só não esquece de devolver."}
+    ],
+    "questions": [
+      {"q":"What was the real problem?","options":["The battery","The charger","The screen"],"answer":1},
+      {"q":"When was the laptop last working?","options":["Last night","This morning","Last week"],"answer":0},
+      {"q":"What will Tom do?","options":["Fix the laptop himself","Order a new charger","Give Jess a new laptop"],"answer":1}
+    ],
+    "dictation": [1, 3, 5, 7], "shadow": [2, 4, 8]
+  },
+  {
+    "id": "e05", "title": "Ordering dinner", "level": "B1", "topic": "restaurant",
+    "lines": [
+      {"s":0,"name":"Server","en":"Hi there, are you ready to order, or do you need a few more minutes?","pt":"Olá, estão prontos para pedir ou precisam de mais alguns minutos?"},
+      {"s":1,"name":"Nina","en":"I think we're ready. Could I get the grilled salmon?","pt":"Acho que estamos prontos. Pode me trazer o salmão grelhado?"},
+      {"s":0,"name":"Server","en":"Sure. It comes with a side. Would you like fries or a salad?","pt":"Claro. Vem com acompanhamento. Prefere batata frita ou salada?"},
+      {"s":1,"name":"Nina","en":"Salad, please. And could you go easy on the dressing?","pt":"Salada, por favor. E pode colocar pouco molho?"},
+      {"s":0,"name":"Server","en":"No problem. Anything to drink?","pt":"Sem problema. Algo para beber?"},
+      {"s":1,"name":"Nina","en":"Just sparkling water for now.","pt":"Só água com gás por enquanto."},
+      {"s":0,"name":"Server","en":"And for you, sir?","pt":"E para o senhor?"},
+      {"s":1,"name":"Nina","en":"Actually, my friend's running late. He should be here any minute.","pt":"Na verdade, meu amigo está atrasado. Deve chegar a qualquer minuto."},
+      {"s":0,"name":"Server","en":"Okay, I'll put your order in and come back when he gets here.","pt":"Ok, vou fazer seu pedido e volto quando ele chegar."},
+      {"s":1,"name":"Nina","en":"Thank you, that's perfect.","pt":"Obrigada, perfeito."}
+    ],
+    "questions": [
+      {"q":"What side does Nina choose?","options":["Fries","Salad","Rice"],"answer":1},
+      {"q":"What does she ask about the dressing?","options":["To put it on the side","To use only a little","To change it"],"answer":1},
+      {"q":"Why isn't her friend ordering?","options":["He isn't hungry.","He's running late.","He already ate."],"answer":1}
+    ],
+    "dictation": [0, 2, 3, 7], "shadow": [1, 5, 8]
+  },
+  {
+    "id": "e06", "title": "Should I take the job?", "level": "B2", "topic": "opinion",
+    "lines": [
+      {"s":0,"name":"Leo","en":"So, I finally got the offer from that startup.","pt":"Então, finalmente recebi a proposta daquela startup."},
+      {"s":1,"name":"Maya","en":"No way! Congrats! Are you gonna take it?","pt":"Não acredito! Parabéns! Vai aceitar?"},
+      {"s":0,"name":"Leo","en":"That's the thing. I'm not sure. The salary's better, but it's a lot riskier.","pt":"Essa é a questão. Não tenho certeza. O salário é melhor, mas é bem mais arriscado."},
+      {"s":1,"name":"Maya","en":"Riskier how?","pt":"Arriscado como?"},
+      {"s":0,"name":"Leo","en":"Well, they've only got funding for about a year. If things go south, I'm out of a job.","pt":"Bom, eles só têm investimento para mais ou menos um ano. Se as coisas derem errado, fico sem emprego."},
+      {"s":1,"name":"Maya","en":"Fair enough. But you'd learn a ton, wouldn't you?","pt":"Justo. Mas você aprenderia muito, não é?"},
+      {"s":0,"name":"Leo","en":"Definitely. And I'd be leading my own team for the first time.","pt":"Com certeza. E eu lideraria minha própria equipe pela primeira vez."},
+      {"s":1,"name":"Maya","en":"Honestly, if I were you, I'd go for it. You can always find another job if it doesn't work out.","pt":"Sinceramente, se eu fosse você, aceitaria. Você sempre pode achar outro emprego se não der certo."},
+      {"s":0,"name":"Leo","en":"You've got a point. I'll sleep on it and decide by Monday.","pt":"Você tem razão. Vou pensar com calma e decidir até segunda."},
+      {"s":1,"name":"Maya","en":"Keep me posted!","pt":"Me mantém informada!"}
+    ],
+    "questions": [
+      {"q":"What worries Leo about the startup?","options":["The long commute","Its limited funding","His future boss"],"answer":1},
+      {"q":"What would be new for Leo?","options":["Leading a team","Working remotely","Using a new language"],"answer":0},
+      {"q":"When will he decide?","options":["Tonight","By Friday","By Monday"],"answer":2}
+    ],
+    "dictation": [2, 4, 5, 7], "shadow": [1, 6, 8]
+  },
+  {
+    "id": "e07", "title": "Lost luggage", "level": "B2", "topic": "travel",
+    "lines": [
+      {"s":1,"name":"Carla","en":"Hi, my suitcase didn't come out on the carousel. I was on the flight from Lisbon.","pt":"Oi, minha mala não saiu na esteira. Eu estava no voo de Lisboa."},
+      {"s":0,"name":"Agent","en":"I'm sorry about that. Do you have your baggage tag?","pt":"Sinto muito. Você tem a etiqueta da bagagem?"},
+      {"s":1,"name":"Carla","en":"Yes, here it is.","pt":"Sim, aqui está."},
+      {"s":0,"name":"Agent","en":"Thanks. It looks like your bag was left behind in Lisbon. It'll be on the next flight.","pt":"Obrigado. Parece que sua mala ficou em Lisboa. Vai vir no próximo voo."},
+      {"s":1,"name":"Carla","en":"When does that get in?","pt":"Quando ele chega?"},
+      {"s":0,"name":"Agent","en":"Tomorrow morning. We can deliver it straight to your hotel.","pt":"Amanhã de manhã. Podemos entregar direto no seu hotel."},
+      {"s":1,"name":"Carla","en":"Okay, but I've got a meeting first thing tomorrow, and all my clothes are in there.","pt":"Ok, mas tenho uma reunião logo cedo amanhã, e todas as minhas roupas estão lá."},
+      {"s":0,"name":"Agent","en":"I understand. You can buy what you need tonight and keep the receipts. We'll reimburse you up to a hundred dollars.","pt":"Entendo. Você pode comprar o que precisar hoje e guardar os recibos. Reembolsamos até cem dólares."},
+      {"s":1,"name":"Carla","en":"That helps. Could you write down the reference number for me?","pt":"Isso ajuda. Você pode anotar o número de referência pra mim?"},
+      {"s":0,"name":"Agent","en":"Of course. Here you go, and again, sorry for the trouble.","pt":"Claro. Aqui está, e mais uma vez, desculpe o transtorno."}
+    ],
+    "questions": [
+      {"q":"Where is Carla's suitcase now?","options":["In Lisbon","On the carousel","At her hotel"],"answer":0},
+      {"q":"Why is she worried?","options":["She has a meeting early tomorrow.","She lost her passport.","She missed her connection."],"answer":0},
+      {"q":"How much will the airline reimburse?","options":["Up to fifty dollars","Up to a hundred dollars","Nothing"],"answer":1}
+    ],
+    "dictation": [3, 5, 6, 7], "shadow": [0, 4, 8]
+  },
+  {
+    "id": "e08", "title": "Pushing back on a deadline", "level": "C1", "topic": "work",
+    "lines": [
+      {"s":0,"name":"Rachel","en":"Omar, have you got a minute? I wanted to talk about the client report.","pt":"Omar, tem um minuto? Queria falar sobre o relatório do cliente."},
+      {"s":1,"name":"Omar","en":"Sure. Actually, I was about to come and find you.","pt":"Claro. Na verdade, eu estava prestes a ir te procurar."},
+      {"s":0,"name":"Rachel","en":"They're asking if we can bring the deadline forward to Friday.","pt":"Eles estão perguntando se podemos antecipar o prazo para sexta."},
+      {"s":1,"name":"Omar","en":"Friday? I'd have to push back on that. We're still waiting on half the data.","pt":"Sexta? Eu teria que contestar isso. Ainda estamos esperando metade dos dados."},
+      {"s":0,"name":"Rachel","en":"I figured you'd say that. What would you need to make it work?","pt":"Imaginei que você diria isso. O que você precisaria para dar certo?"},
+      {"s":1,"name":"Omar","en":"Realistically, the data by Wednesday and someone to help with the charts.","pt":"Realisticamente, os dados até quarta e alguém para ajudar com os gráficos."},
+      {"s":0,"name":"Rachel","en":"I can lend you Ben for a couple of days. The data's out of my hands, though.","pt":"Posso te emprestar o Ben por uns dois dias. Mas os dados não dependem de mim."},
+      {"s":1,"name":"Omar","en":"Then maybe we offer them a short summary on Friday and the full report next Tuesday.","pt":"Então talvez a gente ofereça um resumo curto na sexta e o relatório completo na terça que vem."},
+      {"s":0,"name":"Rachel","en":"That's a good compromise. I'll run it by them this afternoon.","pt":"É um bom meio-termo. Vou apresentar a eles hoje à tarde."},
+      {"s":1,"name":"Omar","en":"Great. I'll start on the summary in the meantime.","pt":"Ótimo. Vou começando o resumo enquanto isso."}
+    ],
+    "questions": [
+      {"q":"What does the client want?","options":["A lower price","An earlier deadline","A different team"],"answer":1},
+      {"q":"What is Omar still waiting for?","options":["Half the data","Ben's charts","The client's approval"],"answer":0},
+      {"q":"What compromise does Omar suggest?","options":["Delay everything a week","A summary on Friday and the full report on Tuesday","Work over the weekend"],"answer":1}
+    ],
+    "dictation": [2, 3, 5, 7], "shadow": [1, 4, 8]
+  }
+]

@@ -24,13 +24,39 @@ export function pickVoice<V extends VoiceLike>(list: V[], name: string | null = 
   return list.find((v) => v.name === name) ?? [...list].sort((a, b) => score(b) - score(a))[0]
 }
 
-export function speak(text: string, rate = 1) {
-  if (!ttsAvailable()) return
-  speechSynthesis.cancel()
+/** Voice 0 is the main one; voice 1 is a different English voice for the second speaker, when one exists. */
+function voiceFor(index: 0 | 1) {
+  const list = englishVoices()
+  const main = pickVoice(list)
+  if (index === 0 || !main) return main
+  const others = list.filter((v) => v.name !== main.name)
+  return pickVoice(others.filter((v) => v.lang === main.lang).length ? others.filter((v) => v.lang === main.lang) : others, null) ?? main
+}
+
+function utter(text: string, rate: number, index: 0 | 1) {
   const u = new SpeechSynthesisUtterance(text)
-  const v = pickVoice(englishVoices())
+  const v = voiceFor(index)
   if (v) u.voice = v
   u.lang = v?.lang ?? 'en-US'
   u.rate = rate
-  speechSynthesis.speak(u)
+  return u
 }
+
+export function speak(text: string, rate = 1) {
+  if (!ttsAvailable()) return
+  speechSynthesis.cancel()
+  speechSynthesis.speak(utter(text, rate, 0))
+}
+
+/** Resolves when the line finishes or is cancelled; never rejects. */
+export function speakAsync(text: string, rate = 1, voiceIndex: 0 | 1 = 0): Promise<void> {
+  if (!ttsAvailable()) return Promise.resolve()
+  return new Promise((resolve) => {
+    const u = utter(text, rate, voiceIndex)
+    u.onend = () => resolve()
+    u.onerror = () => resolve()
+    speechSynthesis.speak(u)
+  })
+}
+
+export const stopSpeaking = () => ttsAvailable() && speechSynthesis.cancel()

@@ -1,0 +1,22 @@
+[
+  {"id":"p01","label":"want to → wanna","tip":"Na fala rápida, \"want to\" vira \"wanna\".","examples":["Do you want to come with us?","I don't want to go yet.","What do you want to eat?"]},
+  {"id":"p02","label":"going to → gonna","tip":"Quando \"going to\" indica futuro, vira \"gonna\".","examples":["It's going to rain later.","Are you going to tell her?","I'm going to call you back."]},
+  {"id":"p03","label":"got to → gotta","tip":"\"Have got to\" vira \"gotta\", e o \"have\" quase some.","examples":["I've got to go now.","You've got to see this.","We've got to finish this today."]},
+  {"id":"p04","label":"have to → hafta","tip":"O \"v\" vira \"f\" antes do \"t\": \"hafta\", \"hasta\".","examples":["I have to work tomorrow.","Do we have to pay now?","She has to leave early."]},
+  {"id":"p05","label":"did you → didja","tip":"\"d\" + \"y\" se fundem num som de \"dj\".","examples":["Did you see that?","Where did you park?","Did you get my message?"]},
+  {"id":"p06","label":"what do you / what are you → whaddaya","tip":"As duas perguntas soam quase iguais: \"whaddaya\".","examples":["What do you think?","What are you doing tonight?","What do you want to do?"]},
+  {"id":"p07","label":"don't you → dontcha","tip":"\"t\" + \"y\" viram \"tch\": \"dontcha\", \"wontcha\", \"getcha\".","examples":["Why don't you sit down?","Don't you remember?","I'll get you a coffee."]},
+  {"id":"p08","label":"let me → lemme","tip":"O \"t\" desaparece: \"lemme\".","examples":["Let me check.","Let me know when you're ready.","Let me think about it."]},
+  {"id":"p09","label":"give me → gimme","tip":"O \"v\" cai: \"gimme\".","examples":["Give me a second.","Can you give me a hand?","Give me a call later."]},
+  {"id":"p10","label":"kind of / sort of → kinda / sorta","tip":"O \"of\" vira um \"uh\" fraco grudado.","examples":["I'm kind of busy right now.","It's sort of complicated.","That's kind of weird."]},
+  {"id":"p11","label":"should have → shoulda","tip":"\"Have\" depois de modal vira um \"uh\" fraco.","examples":["You should have told me.","I should have known.","We should have left earlier."]},
+  {"id":"p12","label":"could have / would have → coulda / woulda","tip":"Mesmo padrão: \"coulda\", \"woulda\", \"musta\".","examples":["It could have been worse.","I would have called you.","He must have forgotten."]},
+  {"id":"p13","label":"Consoante + vogal se ligam","tip":"A consoante final \"pula\" para a próxima palavra: \"turn it off\" → \"tur-ni-toff\".","examples":["Turn it off.","Pick it up.","Hold on a minute."]},
+  {"id":"p14","label":"T entre vogais vira um \"r\" rápido","tip":"No inglês americano, \"water\" soa como \"wa-der\" e \"get out\" como \"ge-dout\".","examples":["Put it on the table.","What a beautiful city.","Get out of here."]},
+  {"id":"p15","label":"T final quase some","tip":"O \"t\" no fim da palavra é preso, quase mudo.","examples":["I don't know.","That's not right.","Wait a second."]},
+  {"id":"p16","label":"T e D somem entre consoantes","tip":"\"next week\" → \"nex week\"; \"last night\" → \"las night\".","examples":["See you next week.","I went out last night.","It's the best part."]},
+  {"id":"p17","label":"\"to\" fraco → \"tuh\"","tip":"Em frase, \"to\" quase nunca soa como \"tu\".","examples":["I need to talk to you.","We went to the beach.","Nice to meet you."]},
+  {"id":"p18","label":"\"and\" → \"n\", \"or\" → \"er\"","tip":"Palavras de ligação ficam bem reduzidas.","examples":["Salt and pepper, please.","Coffee or tea?","Black and white."]},
+  {"id":"p19","label":"\"of\" → \"uh\", \"for\" → \"fer\"","tip":"Preposições curtas perdem a vogal cheia.","examples":["A cup of coffee.","Thanks for coming.","Most of the time."]},
+  {"id":"p20","label":"\"him\", \"her\", \"them\" perdem o começo","tip":"\"tell him\" → \"tell-im\"; \"ask them\" → \"ask-em\".","examples":["Tell him I said hi.","Did you ask them?","I saw her yesterday."]}
+]

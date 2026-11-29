@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import { newStudyCard, type CardSeed, type Rating, type StudyCard } from '../core/srs'
+import type { EpisodeResult } from '../core/episodes'
 import seeds from '../content/cards.json'
 
 export interface ReviewRow { id?: number; cardId: string; rating: Rating; at: number }
@@ -29,3 +30,8 @@ export async function getMeta<T>(key: string, fallback: T): Promise<T> {
   return ((await db.meta.get(key))?.value as T) ?? fallback
 }
 export const setMeta = (key: string, value: unknown) => db.meta.put({ key, value })
+
+export async function getEpisodeResults(): Promise<Record<string, EpisodeResult>> {
+  const rows = await db.meta.where('key').startsWith('episode:').toArray()
+  return Object.fromEntries(rows.map((r) => [r.key.slice('episode:'.length), r.value as EpisodeResult]))
+}
