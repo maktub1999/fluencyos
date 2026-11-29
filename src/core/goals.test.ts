@@ -62,8 +62,8 @@ describe('prompts and missions', () => {
     expect(missionFor(new Date(2026, 10, 30)).title).toBe(missionFor(new Date(2026, 11, 6)).title)
     expect(missionFor(new Date(2026, 11, 6)).title).not.toBe(missionFor(new Date(2026, 11, 7)).title)
   })
-  it('has 20 prompts with 3 chunks each', () => {
-    expect(PROMPTS).toHaveLength(20)
+  it('has 40 prompts with 3 chunks each', () => {
+    expect(PROMPTS).toHaveLength(40)
     for (const p of PROMPTS) expect(p.chunks).toHaveLength(3)
   })
 })

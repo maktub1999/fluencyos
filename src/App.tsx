@@ -13,6 +13,8 @@ import { Placement } from './features/Placement'
 import { Progress } from './features/Progress'
 import type { Mode } from './core/goals'
 import type { Episode } from './core/episodes'
+import { FreeTalk } from './features/FreeTalk'
+import { gistToken, pushGist, remoteNewer } from './data/gist'
 
 type Focus =
   | null
@@ -21,6 +23,7 @@ type Focus =
   | { kind: 'lab' }
   | { kind: 'speak'; mode: Mode; episode: Episode }
   | { kind: 'placement' }
+  | { kind: 'talk' }
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -28,11 +31,14 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('today')
   const [focus, setFocus] = useState<Focus>(null)
   const [version, setVersion] = useState(0) // bump to remount screens after data changes
+  const [syncNote, setSyncNote] = useState('')
 
   useEffect(() => {
     Promise.all([ensureSeeded(), getMeta<string>('voice', '').then((v) => setPreferredVoice(v || null))])
       .then(() => setReady(true))
       .catch(() => setError('Não foi possível abrir o banco local. Verifique se o navegador não está em modo privado.'))
+    const token = gistToken()
+    if (token) remoteNewer(token).then((n) => n && setSyncNote('Há progresso mais novo de outro aparelho no Gist.')).catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -45,6 +51,9 @@ export default function App() {
   const exit = () => {
     setFocus(null)
     setVersion((v) => v + 1)
+    const token = gistToken()
+    // Offline is normal on a phone: stay quiet then, the next session will push.
+    if (token) pushGist(token).catch((e: Error) => !e.message.startsWith('Sem conexão') && setSyncNote(e.message))
   }
   const openEpisode = (id: string) => setFocus({ kind: 'episode', id })
 
@@ -55,9 +64,16 @@ export default function App() {
   if (focus?.kind === 'lab') return <Lab onExit={exit} />
   if (focus?.kind === 'speak') return <SpeakOut mode={focus.mode} episode={focus.episode} onExit={exit} />
   if (focus?.kind === 'placement') return <Placement onExit={exit} />
+  if (focus?.kind === 'talk') return <FreeTalk onExit={exit} />
 
   return (
     <Shell tab={tab} onTab={setTab}>
+      {syncNote && (
+        <p className="notice sync-note" role="status">
+          {syncNote}{' '}
+          <button className="link-btn" onClick={() => { setTab('settings'); setSyncNote('') }}>Abrir sincronização</button>
+        </p>
+      )}
       <div key={`${tab}-${version}`} className="view">
         {tab === 'today' && (
           <Today
@@ -67,7 +83,7 @@ export default function App() {
             onPlacement={openPlacement}
           />
         )}
-        {tab === 'train' && <Train onEpisode={openEpisode} onLab={() => setFocus({ kind: 'lab' })} />}
+        {tab === 'train' && <Train onEpisode={openEpisode} onLab={() => setFocus({ kind: 'lab' })} onTalk={() => setFocus({ kind: 'talk' })} />}
         {tab === 'progress' && <Progress onPlacement={openPlacement} />}
         {tab === 'settings' && <Settings onDataChanged={() => setVersion((v) => v + 1)} />}
       </div>

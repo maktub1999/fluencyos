@@ -3,6 +3,8 @@ import { buildQueue, dayKey, newStudyCard, type CardSeed, type Rating, type Stud
 import { EPISODES, pickEpisode, type EpisodeResult } from '../core/episodes'
 import { dayStatus, type DayLog, type Mode } from '../core/goals'
 import seeds from '../content/cards.json'
+import seeds2 from '../content/cards2.json'
+import seeds3 from '../content/cards3.json'
 
 export interface ReviewRow { id?: number; cardId: string; rating: Rating; at: number }
 export interface MetaRow { key: string; value: unknown }
@@ -19,12 +21,16 @@ class FluencyDB extends Dexie {
 
 export const db = new FluencyDB()
 
-// Runs in a rw transaction so concurrent calls (React StrictMode) serialize and seed once.
+export const SEEDS = [...seeds, ...seeds2, ...seeds3] as CardSeed[]
+
+// Adds seed cards the deck doesn't have yet (first run, or new content after an update); existing cards keep their progress.
+// Runs in a rw transaction so concurrent calls (React StrictMode) serialize.
 export const ensureSeeded = () =>
   db.transaction('rw', db.cards, async () => {
-    if ((await db.cards.count()) > 0) return
+    const have = new Set(await db.cards.toCollection().primaryKeys())
     const now = new Date()
-    await db.cards.bulkAdd((seeds as CardSeed[]).map((s) => newStudyCard(s, now)))
+    const missing = SEEDS.filter((s) => !have.has(s.id))
+    if (missing.length) await db.cards.bulkAdd(missing.map((s) => newStudyCard(s, now)))
   })
 
 export async function getMeta<T>(key: string, fallback: T): Promise<T> {

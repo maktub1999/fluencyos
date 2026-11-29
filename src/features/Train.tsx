@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { EPISODES, PATTERNS, pickEpisode, type EpisodeResult } from '../core/episodes'
 import { getEpisodeResults } from '../data/db'
 
-export function Train({ onEpisode, onLab }: { onEpisode: (id: string) => void; onLab: () => void }) {
+export function Train({ onEpisode, onLab, onTalk }: { onEpisode: (id: string) => void; onLab: () => void; onTalk: () => void }) {
   const [results, setResults] = useState<Record<string, EpisodeResult> | null>(null)
   useEffect(() => {
     getEpisodeResults().then(setResults)
@@ -53,6 +53,16 @@ export function Train({ onEpisode, onLab }: { onEpisode: (id: string) => void; o
             <p className="muted small">{PATTERNS.length} padrões da fala rápida: wanna, gonna, didja, T americano…</p>
           </div>
           <button className="btn" onClick={onLab}>Abrir</button>
+        </div>
+      </section>
+
+      <section className="panel">
+        <div className="panel-head">
+          <div>
+            <h2>Free Talk</h2>
+            <p className="muted small">Conversa livre por voz com o Gemini, com a versão mais natural do que você disse.</p>
+          </div>
+          <button className="btn" onClick={onTalk}>Abrir</button>
         </div>
       </section>
     </div>

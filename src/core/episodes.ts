@@ -1,5 +1,6 @@
 import type { CardSeed } from './srs'
 import episodes from '../content/episodes.json'
+import episodes2 from '../content/episodes2.json'
 import patterns from '../content/connected.json'
 
 export interface Line { s: 0 | 1; name: string; en: string; pt: string }
@@ -17,7 +18,7 @@ export interface Episode {
 export interface EpisodeResult { at: number; comp: number; dict: number; shadow: number | null }
 export interface Pattern { id: string; label: string; tip: string; examples: string[] }
 
-export const EPISODES = episodes as Episode[]
+export const EPISODES = [...episodes, ...episodes2] as Episode[]
 export const PATTERNS = patterns as Pattern[]
 
 /** First unfinished episode in file order; once all are done, the least recently finished. */

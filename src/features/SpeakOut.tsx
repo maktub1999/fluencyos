@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { promptsFor, type Mode } from '../core/goals'
 import type { Episode } from '../core/episodes'
 import { bumpLog } from '../data/db'
+import { coach, geminiKey, type Feedback } from '../data/gemini'
+import { recognize, sttAvailable } from '../speech/stt'
 import { speak, stopSpeaking } from '../speech/tts'
 import { useHotkeys } from '../ui/useHotkeys'
 
@@ -11,17 +13,23 @@ const clock = (s: number) => {
 }
 const ROUNDS = [240, 180, 120] // 4/3/2 (Nation & Maurice)
 
-/** A timed speaking turn. M starts/stops; calls onDone once with the seconds spoken. */
-function Turn({ limit, onDone }: { limit: number; onDone: (sec: number) => void }) {
+/** A timed speaking turn. M starts/stops; calls onDone once with the seconds spoken (and the transcript when listening). */
+function Turn({ limit, listen, onDone }: { limit: number; listen: boolean; onDone: (sec: number, said: string) => void }) {
   const [start, setStart] = useState<number | null>(null)
   const [now, setNow] = useState(0)
   const done = useRef(false)
+  const rec = useRef<ReturnType<typeof recognize> | null>(null)
   const elapsed = start === null ? 0 : (now - start) / 1000
 
-  const finish = () => {
+  useEffect(() => () => rec.current?.stop(), [])
+
+  const finish = async () => {
     if (done.current || start === null) return
     done.current = true
-    onDone(Math.round(Math.min((Date.now() - start) / 1000, limit)))
+    const sec = Math.round(Math.min((Date.now() - start) / 1000, limit))
+    rec.current?.stop()
+    const said = rec.current ? await rec.current.result.catch(() => '') : ''
+    onDone(sec, said)
   }
 
   useEffect(() => {
@@ -36,6 +44,7 @@ function Turn({ limit, onDone }: { limit: number; onDone: (sec: number) => void 
   const toggle = () => {
     if (start === null) {
       stopSpeaking()
+      if (listen) rec.current = recognize(true)
       setStart(Date.now())
       setNow(Date.now())
     } else finish()
@@ -60,29 +69,48 @@ export function SpeakOut({ mode, episode, onExit }: { mode: Mode; episode: Episo
   const [k, setK] = useState(0)
   const [spoken, setSpoken] = useState(0)
   const [showPt, setShowPt] = useState(false)
+  const [review, setReview] = useState<{ said: string; fb?: Feedback; loading?: boolean; error?: string } | null>(null)
+  const key = geminiKey()
+  const listen = Boolean(key) && sttAvailable() // transcribe only when there is someone to correct it
   const prompts = promptsFor(new Date(), mode === 'quick' ? 1 : 3)
   const steps = tab === 'prompts' ? prompts.length : ROUNDS.length
   const finished = k >= steps
   const p = prompts[k]
 
-  const turnDone = async (sec: number) => {
+  const question = tab === 'prompts' ? p?.q : `Retell the story "${episode.title}".`
+  const next = () => {
+    setReview(null)
+    setShowPt(false)
+    setK((x) => x + 1)
+  }
+  const turnDone = async (sec: number, said: string) => {
     // A turn under 10 s doesn't count as a prompt answered, but its time still counts.
     await bumpLog({ speakSec: sec, prompts: sec >= 10 ? 1 : 0 })
     setSpoken((s) => s + sec)
-    setShowPt(false)
-    setK((x) => x + 1)
     navigator.vibrate?.(8)
+    if (said.trim()) setReview({ said })
+    else next()
+  }
+  const askCoach = async () => {
+    if (!review) return
+    setReview({ ...review, loading: true, error: undefined })
+    try {
+      setReview({ said: review.said, fb: await coach(key, question!, review.said) })
+    } catch (e) {
+      setReview({ said: review.said, error: (e as Error).message })
+    }
   }
   const switchTab = (t: typeof tab) => {
     setTab(t)
     setK(0)
+    setReview(null)
   }
 
   useEffect(() => () => void stopSpeaking(), [])
   useHotkeys({
     Escape: onExit,
     r: () => tab === 'prompts' && p && speak(p.q),
-    Enter: () => finished && onExit(),
+    Enter: () => (finished ? onExit() : review && !review.loading && next()),
   })
 
   return (
@@ -107,6 +135,24 @@ export function SpeakOut({ mode, episode, onExit }: { mode: Mode; episode: Episo
           <p className="muted tnum">{clock(spoken)} falando em inglês</p>
           <button className="btn btn-primary btn-lg" onClick={onExit}>Voltar <kbd>Enter</kbd></button>
         </div>
+      ) : review ? (
+        <section className="ep-body center">
+          <p className="eyebrow">O que eu entendi</p>
+          <p className="muted" lang="en">“{review.said}”</p>
+          {review.fb && (
+            <div className="dict-result">
+              {review.fb.better ? <p lang="en"><b>Mais natural:</b> {review.fb.better}</p> : <p className="notice-ok">Ficou natural. Nada a corrigir.</p>}
+              {review.fb.tip && <p className="small">{review.fb.tip}</p>}
+            </div>
+          )}
+          {review.error && <p className="notice notice-bad">{review.error}</p>}
+          <footer className="answer-bar">
+            {!review.fb && (
+              <button className="btn btn-lg btn-block" onClick={askCoach} disabled={review.loading}>{review.loading ? 'Corrigindo…' : 'Corrigir com Gemini'}</button>
+            )}
+            <button className="btn btn-primary btn-lg btn-block" onClick={next}>Próximo <kbd>Enter</kbd></button>
+          </footer>
+        </section>
       ) : tab === 'prompts' ? (
         <section key={`p${k}`} className="ep-body center">
           <p className="eyebrow">Responda em voz alta · {p.level} · até 1 min</p>
@@ -117,7 +163,7 @@ export function SpeakOut({ mode, episode, onExit }: { mode: Mode; episode: Episo
             {p.chunks.map((c) => <span key={c} className="chip">{c}</span>)}
           </div>
           <button className="link-btn" onClick={() => speak(p.q)}>Ouvir a pergunta <kbd>R</kbd></button>
-          <Turn limit={60} onDone={turnDone} />
+          <Turn limit={60} listen={listen} onDone={turnDone} />
         </section>
       ) : (
         <section key={`r${k}`} className="ep-body center">
@@ -126,7 +172,7 @@ export function SpeakOut({ mode, episode, onExit }: { mode: Mode; episode: Episo
           <p className="muted">
             {k === 0 ? 'Conte a história do episódio de hoje: quem, o quê, como terminou.' : 'A mesma história, com menos tempo. Fale mais rápido, sem pausas longas.'}
           </p>
-          <Turn limit={ROUNDS[k]} onDone={turnDone} />
+          <Turn limit={ROUNDS[k]} listen={listen} onDone={turnDone} />
         </section>
       )}
     </div>

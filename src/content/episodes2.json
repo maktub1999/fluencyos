@@ -1,0 +1,170 @@
+[
+  {
+    "id": "e09", "title": "Returning a jacket", "level": "B1", "topic": "daily-life",
+    "lines": [
+      {"s":0,"name":"Clerk","en":"Hi there, how can I help you today?","pt":"Olá, como posso ajudar hoje?"},
+      {"s":1,"name":"Ana","en":"Hi. I bought this jacket last week, but it's a little too small.","pt":"Oi. Comprei esta jaqueta semana passada, mas ficou um pouco pequena."},
+      {"s":0,"name":"Clerk","en":"No problem. Do you have the receipt with you?","pt":"Sem problema. Você está com o recibo?"},
+      {"s":1,"name":"Ana","en":"Yeah, here it is. I paid with my card.","pt":"Sim, aqui está. Paguei com cartão."},
+      {"s":0,"name":"Clerk","en":"Great. Would you like to exchange it or get a refund?","pt":"Ótimo. Quer trocar ou receber o reembolso?"},
+      {"s":1,"name":"Ana","en":"I'd rather exchange it, if you have it in a large.","pt":"Prefiro trocar, se tiver no tamanho G."},
+      {"s":0,"name":"Clerk","en":"Let me check in the back. Give me a second.","pt":"Deixa eu ver no estoque. Me dá um segundo."},
+      {"s":0,"name":"Clerk","en":"Sorry, we're out of large in black, but we've got it in navy.","pt":"Desculpe, acabou o G no preto, mas temos no azul-marinho."},
+      {"s":1,"name":"Ana","en":"Navy's fine, actually. Can I try it on?","pt":"Azul-marinho está ótimo, na verdade. Posso experimentar?"},
+      {"s":0,"name":"Clerk","en":"Sure, the fitting rooms are right over there.","pt":"Claro, os provadores ficam logo ali."}
+    ],
+    "questions": [
+      {"q":"What's wrong with the jacket?","options":["It's damaged.","It's too small.","She doesn't like the color."],"answer":1},
+      {"q":"What does Ana want?","options":["A refund","A different jacket style","The same jacket in a bigger size"],"answer":2},
+      {"q":"What color does she end up trying?","options":["Black","Navy","Gray"],"answer":1}
+    ],
+    "dictation": [1, 4, 7, 8], "shadow": [2, 5, 9]
+  },
+  {
+    "id": "e10", "title": "First day on the team", "level": "B1", "topic": "work",
+    "lines": [
+      {"s":0,"name":"Mark","en":"Hey, you must be Rafael. Welcome to the team!","pt":"Oi, você deve ser o Rafael. Bem-vindo ao time!"},
+      {"s":1,"name":"Rafael","en":"Thanks! I'm really excited to be here.","pt":"Obrigado! Estou muito animado de estar aqui."},
+      {"s":0,"name":"Mark","en":"Let me show you around. This is where most of us sit.","pt":"Deixa eu te mostrar o lugar. Aqui é onde a maioria de nós senta."},
+      {"s":1,"name":"Rafael","en":"Nice. Do people usually come in every day?","pt":"Legal. O pessoal costuma vir todo dia?"},
+      {"s":0,"name":"Mark","en":"Not really. Most of us work from home on Mondays and Fridays.","pt":"Na verdade não. A maioria trabalha de casa às segundas e sextas."},
+      {"s":1,"name":"Rafael","en":"That sounds great. Who should I talk to if I get stuck?","pt":"Ótimo. Com quem eu falo se eu travar em algo?"},
+      {"s":0,"name":"Mark","en":"Just ping me on chat. I'll be your buddy for the first month.","pt":"É só me chamar no chat. Vou ser seu padrinho no primeiro mês."},
+      {"s":1,"name":"Rafael","en":"Awesome. Is there anything I should read before tomorrow?","pt":"Ótimo. Tem algo que eu deva ler antes de amanhã?"},
+      {"s":0,"name":"Mark","en":"I'll send you a few docs, but don't stress about it.","pt":"Vou te mandar uns documentos, mas não se estresse."},
+      {"s":1,"name":"Rafael","en":"Got it. Thanks for making this so easy.","pt":"Entendi. Obrigado por facilitar tanto."}
+    ],
+    "questions": [
+      {"q":"When do most people work from home?","options":["Mondays and Fridays","Only Fridays","Every day"],"answer":0},
+      {"q":"What will Mark be for Rafael?","options":["His manager","His buddy for the first month","His client"],"answer":1},
+      {"q":"What will Mark send Rafael?","options":["A contract","Some documents","His schedule"],"answer":1}
+    ],
+    "dictation": [3, 4, 5, 8], "shadow": [1, 6, 9]
+  },
+  {
+    "id": "e11", "title": "At the doctor's", "level": "B1", "topic": "daily-life",
+    "lines": [
+      {"s":0,"name":"Doctor","en":"So, what brings you in today?","pt":"Então, o que te traz aqui hoje?"},
+      {"s":1,"name":"Paulo","en":"I've had a sore throat and a fever for about three days.","pt":"Estou com dor de garganta e febre há uns três dias."},
+      {"s":0,"name":"Doctor","en":"Any trouble swallowing or breathing?","pt":"Alguma dificuldade para engolir ou respirar?"},
+      {"s":1,"name":"Paulo","en":"Swallowing hurts a bit, but breathing is fine.","pt":"Engolir dói um pouco, mas respiro bem."},
+      {"s":0,"name":"Doctor","en":"Okay, let me take a look. Open wide and say ah.","pt":"Ok, deixa eu dar uma olhada. Abra bem a boca e diga ah."},
+      {"s":0,"name":"Doctor","en":"It looks like a mild infection. Nothing to worry about.","pt":"Parece uma infecção leve. Nada para se preocupar."},
+      {"s":1,"name":"Paulo","en":"That's a relief. Do I need antibiotics?","pt":"Que alívio. Preciso de antibiótico?"},
+      {"s":0,"name":"Doctor","en":"Not yet. Drink plenty of water and get some rest.","pt":"Ainda não. Beba bastante água e descanse."},
+      {"s":0,"name":"Doctor","en":"If you're not feeling better by Friday, come back and see me.","pt":"Se não melhorar até sexta, volte aqui."},
+      {"s":1,"name":"Paulo","en":"Will do. Thanks, doctor.","pt":"Pode deixar. Obrigado, doutor."}
+    ],
+    "questions": [
+      {"q":"How long has Paulo been sick?","options":["One day","About three days","A week"],"answer":1},
+      {"q":"What does the doctor think it is?","options":["A mild infection","An allergy","Something serious"],"answer":0},
+      {"q":"When should Paulo come back?","options":["Tomorrow","If he's not better by Friday","Next month"],"answer":1}
+    ],
+    "dictation": [1, 3, 7, 8], "shadow": [1, 6, 9]
+  },
+  {
+    "id": "e12", "title": "Planning a weekend trip", "level": "B1", "topic": "travel",
+    "lines": [
+      {"s":0,"name":"Julia","en":"So, are we still on for the beach this weekend?","pt":"E aí, ainda está de pé a praia neste fim de semana?"},
+      {"s":1,"name":"Ben","en":"I hope so, but the forecast says it might rain on Saturday.","pt":"Espero que sim, mas a previsão diz que pode chover no sábado."},
+      {"s":0,"name":"Julia","en":"Ugh. What if we leave Friday night instead?","pt":"Ah não. E se a gente sair sexta à noite?"},
+      {"s":1,"name":"Ben","en":"That could work. I can leave the office around five.","pt":"Pode dar certo. Consigo sair do escritório lá pelas cinco."},
+      {"s":0,"name":"Julia","en":"Perfect. I'll look for a place that lets us check in late.","pt":"Perfeito. Vou procurar um lugar que aceite check-in tarde."},
+      {"s":1,"name":"Ben","en":"Should we drive or take the bus?","pt":"A gente vai de carro ou de ônibus?"},
+      {"s":0,"name":"Julia","en":"Let's drive. It's cheaper if we split the gas.","pt":"Vamos de carro. Sai mais barato se dividirmos a gasolina."},
+      {"s":1,"name":"Ben","en":"Sounds good. I'll pack some snacks for the road.","pt":"Fechado. Vou levar uns lanches para a estrada."},
+      {"s":0,"name":"Julia","en":"And don't forget your sunscreen this time.","pt":"E não esquece o protetor solar dessa vez."},
+      {"s":1,"name":"Ben","en":"Haha, I learned my lesson last summer.","pt":"Haha, aprendi a lição no verão passado."}
+    ],
+    "questions": [
+      {"q":"Why do they want to leave earlier?","options":["It might rain on Saturday.","Ben has to work on Saturday.","The hotel is cheaper on Friday."],"answer":0},
+      {"q":"How will they get there?","options":["By bus","By car","By plane"],"answer":1},
+      {"q":"What happened to Ben last summer?","options":["He lost his bag.","He probably got sunburned.","He missed the bus."],"answer":1}
+    ],
+    "dictation": [1, 2, 4, 6], "shadow": [0, 3, 7]
+  },
+  {
+    "id": "e13", "title": "The release went wrong", "level": "B2", "topic": "tech",
+    "lines": [
+      {"s":0,"name":"Priya","en":"Hey, are you seeing the error alerts? Checkout's been failing since the release.","pt":"Ei, está vendo os alertas de erro? O checkout está falhando desde o deploy."},
+      {"s":1,"name":"Tom","en":"Yeah, I just saw them. How many users are affected?","pt":"Sim, acabei de ver. Quantos usuários foram afetados?"},
+      {"s":0,"name":"Priya","en":"About fifteen percent, mostly on mobile.","pt":"Uns quinze por cento, principalmente no celular."},
+      {"s":1,"name":"Tom","en":"Okay. Should we roll back first and investigate after?","pt":"Ok. Fazemos rollback primeiro e investigamos depois?"},
+      {"s":0,"name":"Priya","en":"I think so. We can't afford to lose sales on a Friday.","pt":"Acho que sim. Não podemos perder vendas numa sexta."},
+      {"s":1,"name":"Tom","en":"Agreed. I'm rolling it back now. It'll take about ten minutes.","pt":"Concordo. Estou fazendo o rollback agora. Leva uns dez minutos."},
+      {"s":0,"name":"Priya","en":"I'll let the support team know so they can reply to customers.","pt":"Vou avisar o suporte para eles responderem aos clientes."},
+      {"s":1,"name":"Tom","en":"Thanks. My guess is the new payment library isn't compatible with older phones.","pt":"Valeu. Meu palpite é que a nova biblioteca de pagamento não é compatível com celulares antigos."},
+      {"s":0,"name":"Priya","en":"That would explain it. Let's write up what happened on Monday.","pt":"Isso explicaria. Vamos documentar o que aconteceu na segunda."},
+      {"s":1,"name":"Tom","en":"Sure, and we should add a test for that so it doesn't happen again.","pt":"Claro, e devemos adicionar um teste para isso não acontecer de novo."}
+    ],
+    "questions": [
+      {"q":"What's the problem?","options":["The site is slow.","Checkout is failing.","Users can't log in."],"answer":1},
+      {"q":"What do they decide to do first?","options":["Roll back the release","Call the customers","Fix the code right away"],"answer":0},
+      {"q":"What does Tom think caused it?","options":["A server outage","The new payment library","A typo in the code"],"answer":1}
+    ],
+    "dictation": [1, 3, 5, 8], "shadow": [3, 4, 9]
+  },
+  {
+    "id": "e14", "title": "The job interview", "level": "B2", "topic": "work",
+    "lines": [
+      {"s":0,"name":"Karen","en":"Thanks for coming in. Why don't you start by telling me a bit about yourself?","pt":"Obrigada por vir. Por que você não começa falando um pouco sobre você?"},
+      {"s":1,"name":"Diego","en":"Sure. I'm a product designer, and I've been working in fintech for about six years.","pt":"Claro. Sou product designer e trabalho com fintech há uns seis anos."},
+      {"s":0,"name":"Karen","en":"What made you apply for this position?","pt":"O que te fez se candidatar a esta vaga?"},
+      {"s":1,"name":"Diego","en":"I've been following your product for a while, and I love how simple it is.","pt":"Acompanho o produto de vocês há um tempo e adoro como é simples."},
+      {"s":0,"name":"Karen","en":"Can you tell me about a time you disagreed with a developer?","pt":"Pode me contar de uma vez em que discordou de um desenvolvedor?"},
+      {"s":1,"name":"Diego","en":"Sure. We had different ideas about a feature, so we tested both with real users.","pt":"Claro. Tínhamos ideias diferentes sobre uma funcionalidade, então testamos as duas com usuários reais."},
+      {"s":1,"name":"Diego","en":"In the end, the data made the decision for us.","pt":"No fim, os dados decidiram por nós."},
+      {"s":0,"name":"Karen","en":"I like that. Do you have any questions for me?","pt":"Gostei. Você tem alguma pergunta para mim?"},
+      {"s":1,"name":"Diego","en":"Yes. What would success look like in the first three months?","pt":"Sim. Como seria o sucesso nos primeiros três meses?"},
+      {"s":0,"name":"Karen","en":"Great question. Mostly getting to know the team and shipping one small project.","pt":"Ótima pergunta. Principalmente conhecer o time e entregar um projeto pequeno."}
+    ],
+    "questions": [
+      {"q":"What's Diego's job?","options":["Developer","Product designer","Project manager"],"answer":1},
+      {"q":"How did Diego solve the disagreement?","options":["He asked his manager.","He tested both ideas with users.","He let the developer decide."],"answer":1},
+      {"q":"What does success look like in the first three months?","options":["Leading the team","Shipping one small project","Redesigning the product"],"answer":1}
+    ],
+    "dictation": [2, 3, 6, 8], "shadow": [1, 5, 8]
+  },
+  {
+    "id": "e15", "title": "The noisy neighbor", "level": "B2", "topic": "small-talk",
+    "lines": [
+      {"s":0,"name":"Lucas","en":"Hi, sorry to bother you. I live right below you, in 3B.","pt":"Oi, desculpe incomodar. Moro logo abaixo, no 3B."},
+      {"s":1,"name":"Emma","en":"Oh, hi! Is everything okay?","pt":"Ah, oi! Está tudo bem?"},
+      {"s":0,"name":"Lucas","en":"Mostly, yeah. It's just that the music has been pretty loud late at night.","pt":"Quase tudo, sim. É só que a música tem ficado bem alta tarde da noite."},
+      {"s":1,"name":"Emma","en":"Oh no, I'm so sorry. I had no idea you could hear it.","pt":"Ah não, desculpa mesmo. Eu não fazia ideia de que dava para ouvir."},
+      {"s":0,"name":"Lucas","en":"No worries. I wouldn't mind, but I start work at seven.","pt":"Sem problemas. Eu não ligaria, mas começo a trabalhar às sete."},
+      {"s":1,"name":"Emma","en":"Totally fair. I'll keep it down after ten, I promise.","pt":"Totalmente justo. Vou baixar depois das dez, prometo."},
+      {"s":0,"name":"Lucas","en":"Thanks, I really appreciate it.","pt":"Valeu, agradeço muito."},
+      {"s":1,"name":"Emma","en":"Actually, I'm having a few friends over on Saturday. Feel free to stop by.","pt":"Aliás, vou receber uns amigos no sábado. Fique à vontade para aparecer."},
+      {"s":0,"name":"Lucas","en":"That's really nice of you. I might just do that.","pt":"Muito gentil da sua parte. Talvez eu apareça."},
+      {"s":1,"name":"Emma","en":"Great. Bring earplugs, just in case.","pt":"Ótimo. Traga protetor de ouvido, só por garantia."}
+    ],
+    "questions": [
+      {"q":"Why is Lucas talking to Emma?","options":["The music is too loud at night.","He wants to borrow something.","He's inviting her to a party."],"answer":0},
+      {"q":"What does Emma promise?","options":["To move out","To turn it down after ten","To stop having parties"],"answer":1},
+      {"q":"What does Emma invite Lucas to?","options":["Dinner on Friday","A get-together on Saturday","A concert"],"answer":1}
+    ],
+    "dictation": [2, 3, 4, 7], "shadow": [0, 5, 8]
+  },
+  {
+    "id": "e16", "title": "Negotiating the budget", "level": "C1", "topic": "meetings",
+    "lines": [
+      {"s":0,"name":"Rachel","en":"I'll be upfront: the budget you proposed is about thirty percent over what we had in mind.","pt":"Vou ser direta: o orçamento que vocês propuseram está uns trinta por cento acima do que tínhamos em mente."},
+      {"s":1,"name":"Victor","en":"I appreciate you being straight with me. Which parts stood out as too expensive?","pt":"Agradeço a franqueza. Quais partes pareceram caras demais?"},
+      {"s":0,"name":"Rachel","en":"Mainly the support package. We're not sure we need round-the-clock coverage.","pt":"Principalmente o pacote de suporte. Não temos certeza se precisamos de cobertura 24 horas."},
+      {"s":1,"name":"Victor","en":"That's fair. We could scale it back to business hours and cut the cost significantly.","pt":"Justo. Podemos reduzir para horário comercial e cortar bastante o custo."},
+      {"s":0,"name":"Rachel","en":"How much would that bring it down?","pt":"Quanto isso baixaria?"},
+      {"s":1,"name":"Victor","en":"Roughly fifteen percent. I'd have to run the numbers to be sure.","pt":"Uns quinze por cento. Eu teria que fazer as contas para ter certeza."},
+      {"s":0,"name":"Rachel","en":"That's a step in the right direction, but we'd still be over.","pt":"É um passo na direção certa, mas ainda ficaríamos acima."},
+      {"s":1,"name":"Victor","en":"What if we phased the rollout and spread the payments over two quarters?","pt":"E se fizéssemos a implantação em fases e dividíssemos os pagamentos em dois trimestres?"},
+      {"s":0,"name":"Rachel","en":"Now that's something I could take to my director.","pt":"Isso sim é algo que eu poderia levar ao meu diretor."},
+      {"s":1,"name":"Victor","en":"Great. I'll put together a revised proposal by Wednesday.","pt":"Ótimo. Vou montar uma proposta revisada até quarta."}
+    ],
+    "questions": [
+      {"q":"What's Rachel's main concern?","options":["The timeline","The price","The quality of the team"],"answer":1},
+      {"q":"What does Victor offer to change first?","options":["Reduce support to business hours","Remove a feature","Hire more people"],"answer":0},
+      {"q":"What finally makes the deal workable for Rachel?","options":["A bigger discount","Phasing the rollout and spreading payments","A longer contract"],"answer":1}
+    ],
+    "dictation": [1, 3, 5, 6], "shadow": [3, 7, 8]
+  }
+]

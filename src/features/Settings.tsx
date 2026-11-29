@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { downloadBackup, exportBackup, importBackup, parseBackup } from '../data/backup'
 import { getMeta, setMeta } from '../data/db'
+import { gistToken, markSynced, pullGist, pushGist, setGistToken } from '../data/gist'
+import { geminiKey, setGeminiKey } from '../data/gemini'
 import { englishVoices, setPreferredVoice, speak, ttsAvailable } from '../speech/tts'
 
 type Msg = { tone: 'ok' | 'bad'; text: string } | null
@@ -11,6 +13,32 @@ export function Settings({ onDataChanged }: { onDataChanged: () => void }) {
   const [voice, setVoice] = useState<string>('')
   const [voices, setVoices] = useState(englishVoices())
   const fileRef = useRef<HTMLInputElement>(null)
+  const [token, setToken] = useState(gistToken())
+  const [saved, setSaved] = useState(gistToken())
+  const [sync, setSync] = useState<Msg>(null)
+  const [busy, setBusy] = useState(false)
+  const [gKey, setGKey] = useState(geminiKey())
+  const [gMsg, setGMsg] = useState('')
+
+  const runSync = async (job: () => Promise<string | null>) => {
+    setBusy(true)
+    try {
+      const text = await job()
+      if (text) setSync({ tone: 'ok', text })
+    } catch (e) {
+      setSync({ tone: 'bad', text: (e as Error).message })
+    } finally {
+      setBusy(false)
+    }
+  }
+  const onPull = async () => {
+    const { backup, at } = await pullGist(saved)
+    if (!confirm(`Substituir o progresso deste aparelho pelo do Gist (${new Date(at).toLocaleString('pt-BR')})?`)) return null
+    await importBackup(backup)
+    markSynced(at)
+    onDataChanged()
+    return `Progresso baixado: ${backup.cards.length} cards.`
+  }
 
   useEffect(() => {
     getMeta('rate', 1).then(setRate)
@@ -56,7 +84,41 @@ export function Settings({ onDataChanged }: { onDataChanged: () => void }) {
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => e.target.files?.[0] && onImport(e.target.files[0])} />
         </div>
         {msg && <p className={`notice notice-${msg.tone}`} role="status">{msg.text}</p>}
-        <p className="muted small">Sincronização automática via GitHub Gist chega na Fase 4.</p>
+      </section>
+
+      <section className="panel">
+        <div className="panel-head"><h2>Sincronizar entre aparelhos</h2></div>
+        <p className="muted">
+          Use um gist secreto do GitHub. Crie um token em github.com → Settings → Developer settings → Personal access tokens, com o escopo <b>gist</b>, e cole o mesmo token em cada aparelho. Depois de cada sessão, o progresso é enviado sozinho.
+        </p>
+        <form className="row" onSubmit={(e) => { e.preventDefault(); setGistToken(token.trim()); setSaved(token.trim()); setSync({ tone: 'ok', text: token.trim() ? 'Token salvo neste aparelho.' : 'Token removido.' }) }}>
+          <input className="text-input" type="password" autoComplete="off" placeholder="ghp_… ou github_pat_…" value={token} onChange={(e) => setToken(e.target.value)} aria-label="Token do GitHub" />
+          <button className="btn">Salvar</button>
+        </form>
+        {saved && (
+          <div className="row">
+            <button className="btn btn-primary" disabled={busy} onClick={() => runSync(async () => { await pushGist(saved); return 'Progresso enviado para o Gist.' })}>Enviar agora</button>
+            <button className="btn" disabled={busy} onClick={() => runSync(onPull)}>Baixar do Gist</button>
+          </div>
+        )}
+        {sync && <p className={`notice notice-${sync.tone}`} role="status">{sync.text}</p>}
+        {sync?.text.includes('mais novo') && (
+          <button className="link-btn" onClick={() => confirm('Substituir o Gist pelo progresso DESTE aparelho? O que estiver só no outro aparelho será perdido.') && runSync(async () => { await pushGist(saved, true); return 'Gist substituído pelo progresso deste aparelho.' })}>
+            Enviar mesmo assim (substituir o Gist)
+          </button>
+        )}
+        <p className="small">O token fica só neste aparelho e não entra no backup exportado.</p>
+      </section>
+
+      <section className="panel">
+        <div className="panel-head"><h2>Gemini (opcional)</h2></div>
+        <p className="muted">Com uma chave gratuita do Google AI Studio (aistudio.google.com → Get API key), você ganha o Free Talk e correções no Speak Out. Sem chave, todo o resto funciona igual.</p>
+        <form className="row" onSubmit={(e) => { e.preventDefault(); setGeminiKey(gKey.trim()); setGMsg(gKey.trim() ? 'Chave salva neste aparelho.' : 'Chave removida.') }}>
+          <input className="text-input" type="password" autoComplete="off" placeholder="AIza…" value={gKey} onChange={(e) => setGKey(e.target.value)} aria-label="Chave do Gemini" />
+          <button className="btn">Salvar</button>
+        </form>
+        {gMsg && <p className="notice notice-ok" role="status">{gMsg}</p>}
+        <p className="small">O que você fala no Free Talk e no Speak Out vai para o Google quando você usa o Gemini.</p>
       </section>
 
       <section className="panel">
@@ -106,6 +168,7 @@ export function Settings({ onDataChanged }: { onDataChanged: () => void }) {
           <div><dt><kbd>Espaço</kbd></dt><dd>Virar card / ouvir de novo</dd></div>
           <div><dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Errei · Difícil · Bom · Fácil</dd></div>
           <div><dt><kbd>R</kbd></dt><dd>Repetir áudio</dd></div>
+          <div><dt><kbd>M</kbd></dt><dd>Gravar / falar (shadowing, Speak Out, Free Talk)</dd></div>
           <div><dt><kbd>S</kbd></dt><dd>Alternar velocidade 1.0x / 0.8x</dd></div>
           <div><dt><kbd>Enter</kbd></dt><dd>Começar revisão</dd></div>
           <div><dt><kbd>Esc</kbd></dt><dd>Sair da revisão</dd></div>

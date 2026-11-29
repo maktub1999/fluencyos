@@ -26,9 +26,9 @@ describe('minedCard', () => {
 })
 
 describe('content', () => {
-  it('has 8 well-formed episodes', () => {
-    expect(EPISODES).toHaveLength(8)
-    expect(new Set(EPISODES.map((e) => e.id)).size).toBe(8)
+  it('has 16 well-formed episodes', () => {
+    expect(EPISODES).toHaveLength(16)
+    expect(new Set(EPISODES.map((e) => e.id)).size).toBe(16)
     for (const e of EPISODES) {
       expect(e.questions).toHaveLength(3)
       for (const q of e.questions) expect(q.answer).toBeLessThan(q.options.length)

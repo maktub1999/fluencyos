@@ -1,9 +1,8 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { db, ensureSeeded } from './db'
+import { SEEDS, db, ensureSeeded } from './db'
 import { exportBackup, importBackup, parseBackup } from './backup'
 import { rate } from '../core/srs'
-import seeds from '../content/cards.json'
 
 beforeEach(async () => {
   await db.delete()
@@ -11,10 +10,29 @@ beforeEach(async () => {
 })
 
 describe('seed', () => {
+  it('has 360 well-formed cards with unique ids and sentences', () => {
+    expect(SEEDS).toHaveLength(360)
+    expect(new Set(SEEDS.map((s) => s.id)).size).toBe(360)
+    expect(new Set(SEEDS.map((s) => s.en.toLowerCase())).size).toBe(360)
+    for (const s of SEEDS) {
+      expect(['listen', 'produce']).toContain(s.kind)
+      expect(['A2', 'B1', 'B2', 'C1']).toContain(s.level)
+      expect(s.pt.length).toBeGreaterThan(0)
+    }
+  })
   it('seeds once, even when called concurrently', async () => {
     await Promise.all([ensureSeeded(), ensureSeeded()])
     await ensureSeeded()
-    expect(await db.cards.count()).toBe(seeds.length)
+    expect(await db.cards.count()).toBe(SEEDS.length)
+  })
+  it('adds seed cards missing from an existing deck and keeps progress on the others', async () => {
+    await ensureSeeded()
+    const [first, second] = await db.cards.toArray()
+    await db.cards.put(rate(second, 3, new Date()))
+    await db.cards.delete(first.id)
+    await ensureSeeded()
+    expect(await db.cards.count()).toBe(SEEDS.length)
+    expect((await db.cards.get(second.id))!.srs.reps).toBe(1)
   })
 })
 
@@ -29,7 +47,7 @@ describe('backup', () => {
     const back = await db.cards.get(c.id)
     expect(back!.srs.due).toBeInstanceOf(Date)
     expect(back!.srs.reps).toBe(1)
-    expect(await db.cards.count()).toBe(seeds.length)
+    expect(await db.cards.count()).toBe(SEEDS.length)
   })
 
   it('rejects non-JSON', () => {
@@ -54,6 +72,6 @@ describe('backup', () => {
     const b = await exportBackup()
     b.cards = [b.cards[0], b.cards[0]] // duplicate id makes the write fail
     await expect(importBackup(b)).rejects.toThrow()
-    expect(await db.cards.count()).toBe(seeds.length)
+    expect(await db.cards.count()).toBe(SEEDS.length)
   })
 })
