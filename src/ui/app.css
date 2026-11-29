@@ -397,3 +397,12 @@ button.loop-btn:not(:disabled):hover .loop-name { color: var(--accent-2); }
 .chat-bar { position: sticky; bottom: 0; background: var(--bg); padding-top: var(--sp-2); }
 .icon-btn.big.is-rec { color: var(--bad); background: rgba(240, 122, 122, 0.12); }
 .answer-bar .btn + .btn { margin-top: var(--sp-2); }
+
+/* Aulas com Gemini */
+.seg-wrap { flex-wrap: wrap; border-radius: var(--r); }
+.seg button[aria-checked='true'] { background: var(--s3); color: var(--t1); }
+.text-input.lesson-text { flex: none; width: 100%; height: auto; padding: 10px 12px; font-family: inherit; resize: vertical; }
+.lesson-paste, .lesson-preview { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
+.lesson-preview { width: 100%; padding: var(--sp-3); border-radius: var(--r); background: var(--s2); }
+.lesson-phrases { margin: 0; padding-left: 18px; }
+.gemini-est { margin-top: var(--sp-2); }

@@ -3,6 +3,8 @@ import { withDefaults, type Prefs } from '../core/prefs'
 import { buildQueue, dayKey, newStudyCard, type CardSeed, type Rating, type StudyCard } from '../core/srs'
 import { EPISODES, pickEpisode, type EpisodeResult } from '../core/episodes'
 import { dayStatus, type DayLog, type Mode } from '../core/goals'
+import { hash, lessonId, type Lesson } from '../core/lesson'
+import { normalize } from '../core/dictation'
 import seeds from '../content/cards.json'
 import seeds2 from '../content/cards2.json'
 import seeds3 from '../content/cards3.json'
@@ -58,6 +60,25 @@ export const bumpLog = (add: Partial<Record<'mined' | 'speakSec' | 'prompts', nu
     const log = { ...EMPTY_LOG, ...((await db.meta.get(key))?.value as DayLog | undefined) }
     for (const [k, n] of Object.entries(add)) log[k as keyof typeof add] += n
     await db.meta.put({ key, value: log })
+  })
+
+export interface LessonRecord extends Omit<Lesson, 'phrases'> { id: string; at: number; added: number }
+export const getLessons = () => getMeta<LessonRecord[]>('lessons', [])
+
+/** Applies a pasted Gemini lesson: speaking time, new review cards, history. The same lesson counts once. */
+export const importLesson = (l: Lesson, now = new Date()) =>
+  db.transaction('rw', db.cards, db.meta, async () => {
+    const id = lessonId(l)
+    const lessons = await getLessons()
+    if (lessons.some((x) => x.id === id)) return { added: 0, duplicate: true }
+    const key = (en: string) => normalize(en).join(' ')
+    const have = new Set((await db.cards.toArray()).map((c) => key(c.en)))
+    const fresh = l.phrases.filter((p) => !have.has(key(p.en)) && have.add(key(p.en)))
+    await db.cards.bulkAdd(fresh.map((p) => newStudyCard({ id: `g-${hash(key(p.en))}`, en: p.en, pt: p.pt, kind: 'produce', level: l.levels.speaking ?? l.levels.writing ?? 'B1', tags: ['gemini', l.type] }, now)))
+    await bumpLog({ speakSec: l.speakingMinutes * 60, prompts: l.speakingMinutes > 0 ? 1 : 0, mined: fresh.length }, now)
+    const { phrases: _, ...rest } = l
+    await setMeta('lessons', [...lessons, { ...rest, id, at: now.getTime(), added: fresh.length }])
+    return { added: fresh.length, duplicate: false }
   })
 
 /** Single source of today's state for Today and Progress. Saves the day's status when it improves. */

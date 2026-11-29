@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { EPISODES, PATTERNS, pickEpisode, type EpisodeResult } from '../core/episodes'
 import { getEpisodeResults } from '../data/db'
+import { GeminiLessons } from './GeminiLessons'
 
 export function Train({ onEpisode, onLab, onTalk }: { onEpisode: (id: string) => void; onLab: () => void; onTalk: () => void }) {
   const [results, setResults] = useState<Record<string, EpisodeResult> | null>(null)
@@ -65,6 +66,8 @@ export function Train({ onEpisode, onLab, onTalk }: { onEpisode: (id: string) =>
           <button className="btn" onClick={onTalk}>Abrir</button>
         </div>
       </section>
+
+      <GeminiLessons />
     </div>
   )
 }

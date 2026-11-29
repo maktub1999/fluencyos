@@ -3,9 +3,9 @@ import { missionFor, streak, trackPosition, weekDays, type DayLog, type DayStatu
 import type { PlacementResult } from '../core/placement'
 import type { Prefs } from '../core/prefs'
 import { dayKey } from '../core/srs'
-import { computeToday, getLogs, getMeta, setMeta } from '../data/db'
+import { computeToday, getLessons, getLogs, getMeta, setMeta, type LessonRecord } from '../data/db'
 
-interface State { goals: Prefs['goals']; logs: Record<string, DayLog>; placements: PlacementResult[]; missionDone: boolean }
+interface State { goals: Prefs['goals']; logs: Record<string, DayLog>; placements: PlacementResult[]; missionDone: boolean; lessons: LessonRecord[] }
 const LETTERS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']
 
 export function Progress({ onPlacement }: { onPlacement: () => void }) {
@@ -16,7 +16,7 @@ export function Progress({ onPlacement }: { onPlacement: () => void }) {
   useEffect(() => {
     ;(async () => {
       const { prefs } = await computeToday() // saves today's status first, in case Progress opens before Today
-      setS({ goals: prefs.goals, logs: await getLogs(), placements: await getMeta<PlacementResult[]>('placements', []), missionDone: await getMeta(`mission:${mission.key}`, false) })
+      setS({ goals: prefs.goals, logs: await getLogs(), placements: await getMeta<PlacementResult[]>('placements', []), missionDone: await getMeta(`mission:${mission.key}`, false), lessons: await getLessons() })
     })()
   }, [mission.key])
 
@@ -33,7 +33,8 @@ export function Progress({ onPlacement }: { onPlacement: () => void }) {
   const track = trackPosition(doneDays - (days[today] ? 1 : 0)) // today, once done, is still "today's" day
   const last = s.placements[s.placements.length - 1]
   const prev = s.placements[s.placements.length - 2]
-  const daysSinceTest = last ? Math.floor((Date.now() - last.at) / 864e5) : 0
+  const gem = s.lessons.findLast((l) => l.levels.speaking || l.levels.writing)
+  const daysSinceTest =last ? Math.floor((Date.now() - last.at) / 864e5) : 0
 
   const toggleMission = async () => {
     await setMeta(`mission:${mission.key}`, !s.missionDone)
@@ -113,6 +114,12 @@ export function Progress({ onPlacement }: { onPlacement: () => void }) {
           </div>
         ) : (
           <p className="muted">Faça o teste (~15 min) para ver seu perfil por habilidade. Refazendo todo mês, a meta mensal é subir um degrau.</p>
+        )}
+        {gem && (
+          <p className="small gemini-est">
+            Estimativa do Gemini ({new Date(gem.at).toLocaleDateString('pt-BR')}): {[gem.levels.speaking && `fala ${gem.levels.speaking}`, gem.levels.writing && `escrita ${gem.levels.writing}`].filter(Boolean).join(' · ')}
+            {' · '}{s.lessons.length} {s.lessons.length === 1 ? 'aula registrada' : 'aulas registradas'}
+          </p>
         )}
       </section>
 
