@@ -1,5 +1,7 @@
 // Optional Gemini integration. The key lives in localStorage (never in backups) and travels in a header, not the URL.
-const URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent'
+// Google often answers 503 when Flash is overloaded; the Lite model usually has room.
+const MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest']
+const url = (model: string) => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`
 const KEY = 'fluency:gemini'
 
 export const geminiKey = () => localStorage.getItem(KEY) ?? ''
@@ -24,20 +26,21 @@ const CHAT_SYSTEM =
 const COACH_SYSTEM = 'You are an English speaking coach for a Brazilian professional who just answered a prompt out loud. ' + RULES
 
 async function askJson<T>(key: string, system: string, turns: ChatTurn[], schema: object): Promise<T> {
-  let r: Response
-  try {
-    r = await fetch(URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
-        generationConfig: { responseMimeType: 'application/json', responseSchema: schema },
-      }),
-    })
-  } catch {
-    throw new Error('Sem conexão com o Gemini. Tente de novo quando estiver online.')
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: system }] },
+    contents: turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
+    generationConfig: { responseMimeType: 'application/json', responseSchema: schema },
+  })
+  let r!: Response
+  for (const model of MODELS) {
+    try {
+      r = await fetch(url(model), { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body })
+    } catch {
+      throw new Error('Sem conexão com o Gemini. Tente de novo quando estiver online.')
+    }
+    if (r.status !== 503 && r.status !== 500) break
   }
+  if (r.status === 503 || r.status === 500) throw new Error('O Gemini está sobrecarregado agora. Espere um pouco e tente de novo.')
   if (r.status === 429) throw new Error('Limite gratuito do Gemini atingido. Espere um minuto e tente de novo.')
   if (r.status === 400 && (await r.clone().text()).includes('API_KEY_INVALID')) throw new Error('Chave do Gemini inválida. Confira em Ajustes.')
   if (r.status === 403) throw new Error('Esta chave não tem acesso ao Gemini. Gere outra no Google AI Studio.')

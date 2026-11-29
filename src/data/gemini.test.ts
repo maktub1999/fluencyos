@@ -20,4 +20,12 @@ describe('gemini', () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('{"error":{"details":[{"reason":"API_KEY_INVALID"}]}}', { status: 400 })))
     await expect(chat('k', [{ role: 'user', text: 'hi' }])).rejects.toThrow('Chave do Gemini inválida')
   })
+  it('falls back to a lighter model when the main one is overloaded (503)', async () => {
+    const fetch = vi.fn().mockResolvedValueOnce(new Response('{}', { status: 503 })).mockResolvedValueOnce(reply({ reply: 'Hi!', better: '', tip: '' }))
+    vi.stubGlobal('fetch', fetch)
+    expect((await chat('k', [{ role: 'user', text: 'hi' }])).reply).toBe('Hi!')
+    expect(fetch.mock.calls[1][0]).toContain('lite')
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 503 })))
+    await expect(chat('k', [{ role: 'user', text: 'hi' }])).rejects.toThrow('sobrecarregado')
+  })
 })
