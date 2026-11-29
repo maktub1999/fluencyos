@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react'
-import { FULL_SPEAK_SEC, REVIEW_CAP, streak, type DayStatus, type Mode } from '../core/goals'
+import { FULL_SPEAK_SEC, REVIEW_CAP, streak, trackPosition, type DayStatus, type Mode } from '../core/goals'
+import { greet } from '../core/prefs'
+import { Ring } from '../ui/Ring'
+import { CountUp } from '../ui/CountUp'
+import { Confetti } from '../ui/Confetti'
 import { nextDue } from '../core/srs'
 import type { Episode } from '../core/episodes'
 import { computeToday, getLogs, getMeta, setMeta } from '../data/db'
 import { formatWhen } from './format'
 import { useHotkeys } from '../ui/useHotkeys'
 
-type State = Awaited<ReturnType<typeof computeToday>> & { streak: number; placed: boolean }
+type State = Awaited<ReturnType<typeof computeToday>> & { streak: number; placed: boolean; doneDays: number }
 interface Item { key: 'review' | 'episode' | 'speak'; name: string; sub: string; meta: string; done: boolean; go: () => void }
 
-const greeting = (h: number) => (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite')
+const LEFT = { review: 'a revisão', episode: 'o episódio', speak: 'o Speak Out' }
 
 export function Today({ onReview, onEpisode, onSpeak, onPlacement }: {
   onReview: (limit: number | undefined) => void
@@ -26,7 +30,12 @@ export function Today({ onReview, onEpisode, onSpeak, onPlacement }: {
       const logs = await getLogs()
       const days = Object.fromEntries(Object.entries(logs).map(([k, l]) => [k, l.status])) as Record<string, DayStatus | undefined>
       if (t.upgraded) navigator.vibrate?.([10, 60, 10])
-      setS({ ...t, streak: streak(days, new Date()).current, placed: (await getMeta<unknown[]>('placements', [])).length > 0 })
+      setS({
+        ...t,
+        streak: streak(days, new Date()).current,
+        placed: (await getMeta<unknown[]>('placements', [])).length > 0,
+        doneDays: Object.values(days).filter(Boolean).length,
+      })
     })()
   }, [reload])
 
@@ -50,17 +59,33 @@ export function Today({ onReview, onEpisode, onSpeak, onPlacement }: {
 
   const now = new Date()
   const titles = { review: 'Agora: revisão', episode: 'Agora: episódio do dia', speak: 'Agora: falar' }
+  const left = items.filter((i) => !i.done)
+  const g = s && greet(now.getHours(), left.map((i) => LEFT[i.key]), items.length, s.prefs.name)
+  const lit = Boolean(s?.log.status)
+  const track = s && trackPosition(s.doneDays - (lit ? 1 : 0)) // same count as Progress
 
   return (
     <div className="page">
       <header className="page-head">
         <div className="row between">
           <p className="eyebrow">{now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-          {s && <span className={`chip tnum ${s.streak ? '' : 'chip-dim'}`} title="Dias seguidos (1 freeze por semana)">{s.streak} {s.streak === 1 ? 'dia seguido' : 'dias seguidos'}</span>}
+          {s && (
+            <span className={`chip tnum streak ${s.streak ? '' : 'chip-dim'} ${lit ? 'is-lit' : ''}`} title="Dias seguidos (1 freeze por semana)">
+              <span className="flame" aria-hidden>🔥</span> {s.streak} {s.streak === 1 ? 'dia seguido' : 'dias seguidos'}
+            </span>
+          )}
         </div>
-        <h1>{greeting(now.getHours())}.</h1>
+        <h1>{g?.title ?? ' '}</h1>
+        {g && <p className="greet-sub">{g.sub}</p>}
+        {track && (
+          <div className="trackline" title={track.focus}>
+            <span className="small tnum">Dia {track.day} de 90 · {track.phase}</span>
+            <div className="progress"><span style={{ width: `${(track.day / 90) * 100}%` }} /></div>
+          </div>
+        )}
       </header>
 
+      {s?.upgraded && <Confetti />}
       {s?.upgraded && (
         <p className="notice notice-ok celebrate">
           {s.log.status === 'full' ? 'Daily Loop completo. Meta do dia fechada!' : 'Modo 15 min feito. Seu streak está garantido hoje.'}
@@ -72,8 +97,9 @@ export function Today({ onReview, onEpisode, onSpeak, onPlacement }: {
           <div>
             <p className="eyebrow">{next ? titles[next.key] : 'Hoje'}</p>
             <p className="hero-title">{!s ? '…' : next ? next.name.replace('Episódio: ', '') : 'Dia completo. Bom trabalho!'}</p>
+            {next && <p className="muted small tnum">{next.meta}</p>}
           </div>
-          {next && <span className="muted small tnum">{next.meta}</span>}
+          {s && <Ring value={items.length - left.length} total={items.length} />}
         </div>
         {s && !next && (s.queue.length ? (
           <p className="muted tnum">Ainda há {s.queue.length} cards na fila, se quiser ir além.</p>
@@ -123,8 +149,8 @@ export function Today({ onReview, onEpisode, onSpeak, onPlacement }: {
 
       {s && (
         <section className="stat-row tnum">
-          <div className="stat"><b>{s.reviews}</b><span>revisados hoje</span></div>
-          <div className="stat"><b>{Math.round(s.log.speakSec / 60)} min</b><span>falando hoje</span></div>
+          <div className="stat"><b><CountUp to={s.reviews} /></b><span>revisados hoje</span></div>
+          <div className="stat"><b><CountUp to={Math.round(s.log.speakSec / 60)} suffix=" min" /></b><span>falando hoje</span></div>
         </section>
       )}
     </div>
