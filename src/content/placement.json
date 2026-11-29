@@ -1,0 +1,76 @@
+{
+  "lex": [
+    { "w": "window", "real": true },
+    { "w": "plintor", "real": false },
+    { "w": "borrow", "real": true },
+    { "w": "reluctant", "real": true },
+    { "w": "flendish", "real": false },
+    { "w": "thorough", "real": true },
+    { "w": "cabbage", "real": true },
+    { "w": "mabsive", "real": false },
+    { "w": "wholesome", "real": true },
+    { "w": "steadfast", "real": true },
+    { "w": "glorpen", "real": false },
+    { "w": "meander", "real": true },
+    { "w": "scrutiny", "real": true },
+    { "w": "trundle", "real": true },
+    { "w": "plimsy", "real": false },
+    { "w": "frugal", "real": true },
+    { "w": "quench", "real": true },
+    { "w": "dreftive", "real": false },
+    { "w": "uncanny", "real": true },
+    { "w": "loathe", "real": true },
+    { "w": "sprindle", "real": false },
+    { "w": "nimble", "real": true },
+    { "w": "candid", "real": true },
+    { "w": "vorlish", "real": false },
+    { "w": "hinder", "real": true },
+    { "w": "brazen", "real": true },
+    { "w": "crumpet", "real": true },
+    { "w": "obstrane", "real": false },
+    { "w": "squalid", "real": true },
+    { "w": "wistful", "real": true },
+    { "w": "gaddle", "real": false },
+    { "w": "ruthless", "real": true },
+    { "w": "plummet", "real": true },
+    { "w": "trevious", "real": false },
+    { "w": "smother", "real": true },
+    { "w": "fickle", "real": true },
+    { "w": "clandish", "real": false },
+    { "w": "dwindle", "real": true },
+    { "w": "unwieldy", "real": true },
+    { "w": "presting", "real": false }
+  ],
+  "listening": {
+    "A2": [
+      "I usually take the bus to work.",
+      "Can you tell me where the station is?",
+      "We're going to have dinner at seven."
+    ],
+    "B1": [
+      "I've been meaning to call you all week.",
+      "If it rains tomorrow, we'll stay in and watch a movie.",
+      "Do you want me to pick you up on the way?"
+    ],
+    "B2": [
+      "I'd have told you sooner, but I didn't wanna worry you.",
+      "We kinda ran out of time, so let's pick it up next week.",
+      "She's been working there for ages and she's still not happy."
+    ],
+    "C1": [
+      "Had we known about the delay, we would've booked another flight.",
+      "To be fair, it's not like they didn't give us a heads-up.",
+      "I'm not saying it's a bad idea, I just don't think it's worth the hassle."
+    ]
+  },
+  "read": [
+    "I'd like to talk about what we can improve next month.",
+    "Could you send me the details before the meeting?",
+    "It's been a long week, but I think we made real progress."
+  ],
+  "questions": [
+    { "q": "Tell me about your job. What do you do on a typical day?", "pt": "Fale do seu trabalho e de um dia típico." },
+    { "q": "What did you do last weekend?", "pt": "O que você fez no último fim de semana?" },
+    { "q": "Where would you like to travel next, and why?", "pt": "Para onde você gostaria de viajar, e por quê?" }
+  ]
+}

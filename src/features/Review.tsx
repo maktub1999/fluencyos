@@ -13,7 +13,7 @@ const RATINGS: { r: Rating; label: string; tone: string }[] = [
 ]
 const RELEARN_WINDOW = 20 * 60000 // cards due again within 20 min come back in this session
 
-export function Review({ onExit }: { onExit: () => void }) {
+export function Review({ onExit, limit }: { onExit: () => void; limit?: number }) {
   const [queue, setQueue] = useState<StudyCard[] | null>(null)
   const [flipped, setFlipped] = useState(false)
   const [slow, setSlow] = useState(false)
@@ -28,7 +28,7 @@ export function Review({ onExit }: { onExit: () => void }) {
       const cards = await db.cards.toArray()
       const introduced = cards.filter((c) => c.introducedOn === dayKey(now)).length
       setSlow((await getMeta('rate', 1)) < 1)
-      setQueue(buildQueue(cards, now, 20, introduced))
+      setQueue(buildQueue(cards, now, 20, introduced).slice(0, limit))
     })()
   }, [])
 

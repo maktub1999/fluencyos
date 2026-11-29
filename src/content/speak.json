@@ -1,0 +1,38 @@
+{
+  "prompts": [
+    { "id": "s01", "level": "A2", "q": "Describe your morning routine.", "pt": "Descreva sua rotina da manhã.", "chunks": ["first thing in the morning", "I usually grab", "before I head out"] },
+    { "id": "s02", "level": "B1", "q": "What do you do for work, and what do you like about it?", "pt": "O que você faz e do que gosta no trabalho?", "chunks": ["I'm in charge of", "what I like the most is", "it can be a bit"] },
+    { "id": "s03", "level": "B1", "q": "Tell me about a place you'd love to visit.", "pt": "Um lugar que você adoraria visitar.", "chunks": ["I've always wanted to", "it's supposed to be", "the main reason is"] },
+    { "id": "s04", "level": "B1", "q": "What did you do last weekend?", "pt": "O que fez no último fim de semana?", "chunks": ["I ended up", "it was pretty", "we didn't get to"] },
+    { "id": "s05", "level": "B2", "q": "Explain a project you're working on to someone outside your field.", "pt": "Explique um projeto seu para um leigo.", "chunks": ["basically, the idea is", "the tricky part is", "so that people can"] },
+    { "id": "s06", "level": "B1", "q": "What's your favorite meal, and how do you make it?", "pt": "Sua comida favorita e como prepará-la.", "chunks": ["you start by", "then you add", "the secret is"] },
+    { "id": "s07", "level": "B2", "q": "Tell me about a mistake you made at work and what you learned.", "pt": "Um erro no trabalho e o que aprendeu.", "chunks": ["I didn't realize", "looking back", "now I always make sure"] },
+    { "id": "s08", "level": "B1", "q": "How do you usually spend your evenings?", "pt": "Como costuma passar as noites?", "chunks": ["after work I tend to", "if I have time", "I try not to"] },
+    { "id": "s09", "level": "B2", "q": "Would you rather work from home or from an office? Why?", "pt": "Home office ou escritório? Por quê?", "chunks": ["on the one hand", "the downside is", "at the end of the day"] },
+    { "id": "s10", "level": "B1", "q": "Describe your city to someone who has never been there.", "pt": "Descreva sua cidade para quem nunca foi.", "chunks": ["it's known for", "you can't miss", "it gets really"] },
+    { "id": "s11", "level": "B2", "q": "What's a piece of technology you couldn't live without?", "pt": "Uma tecnologia sem a qual você não vive.", "chunks": ["I rely on it for", "I can't imagine", "it saves me a lot of"] },
+    { "id": "s12", "level": "B1", "q": "Tell me about your best friend.", "pt": "Fale do seu melhor amigo ou amiga.", "chunks": ["we've known each other since", "we get along because", "we're always"] },
+    { "id": "s13", "level": "B2", "q": "How would you handle a coworker who keeps missing deadlines?", "pt": "Colega que sempre perde prazos: o que faria?", "chunks": ["I'd probably start by", "I'd want to understand", "if that doesn't work"] },
+    { "id": "s14", "level": "B1", "q": "What's the last movie or series you watched? Would you recommend it?", "pt": "Último filme ou série. Recomendaria?", "chunks": ["it's about", "what I liked was", "I'd recommend it if"] },
+    { "id": "s15", "level": "C1", "q": "Is it better to be a specialist or a generalist? Defend your view.", "pt": "Especialista ou generalista? Defenda.", "chunks": ["I'd argue that", "that said", "it really depends on"] },
+    { "id": "s16", "level": "B1", "q": "Describe a typical weekend trip you like to take.", "pt": "Uma viagem de fim de semana que você curte.", "chunks": ["we usually drive to", "it takes about", "the best part is"] },
+    { "id": "s17", "level": "B2", "q": "Tell me about a time you had to learn something quickly.", "pt": "Quando precisou aprender algo rápido.", "chunks": ["I had no choice but to", "what helped me was", "in the end"] },
+    { "id": "s18", "level": "B2", "q": "What would you change about your job if you could?", "pt": "O que mudaria no seu trabalho?", "chunks": ["if it were up to me", "I'd get rid of", "it would make it easier to"] },
+    { "id": "s19", "level": "B1", "q": "What are your goals for the next few months?", "pt": "Seus objetivos para os próximos meses.", "chunks": ["I'm hoping to", "I'd really like to", "the plan is to"] },
+    { "id": "s20", "level": "C1", "q": "What's something most people get wrong about your profession?", "pt": "O que as pessoas entendem errado da sua profissão?", "chunks": ["people tend to assume", "the reality is", "it's a lot more about"] }
+  ],
+  "missions": [
+    { "title": "Explique seu trabalho em 2 min sem travar", "detail": "Grave-se explicando o que você faz. Use 'I'm in charge of' e 'basically'." },
+    { "title": "Peça algo num restaurante só em inglês", "detail": "Simule em voz alta: pedido, uma mudança no prato e a conta." },
+    { "title": "Conte um episódio do Treinar de memória", "detail": "Reconte em 2 minutos, sem olhar o transcript." },
+    { "title": "Assista 10 min de um vídeo sem legenda", "detail": "Anote 5 frases que você pegou e mande para o deck." },
+    { "title": "Faça uma reunião fictícia de status", "detail": "Diga o que fez ontem, o que fará hoje e um bloqueio." },
+    { "title": "Descreva sua cidade como um guia", "detail": "3 lugares, como chegar e uma dica local." },
+    { "title": "Discorde com educação", "detail": "Escolha um tema e defenda o lado oposto usando 'I see your point, but…'." },
+    { "title": "Narre o que você está fazendo por 5 min", "detail": "Cozinhando, arrumando, caminhando: tudo em voz alta, em inglês." },
+    { "title": "Resolva um problema no hotel", "detail": "Simule: quarto errado, barulho, pedido de troca." },
+    { "title": "Fale 1 min sobre uma notícia da semana", "detail": "Resuma e dê sua opinião com 'what strikes me is'." },
+    { "title": "Pratique small talk de elevador", "detail": "5 aberturas diferentes e como manter a conversa por 30 s." },
+    { "title": "Entreviste a si mesmo para uma vaga", "detail": "Responda: 'Tell me about yourself' e 'Why should we hire you?'." }
+  ]
+}

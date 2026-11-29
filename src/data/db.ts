@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie'
-import { newStudyCard, type CardSeed, type Rating, type StudyCard } from '../core/srs'
-import type { EpisodeResult } from '../core/episodes'
+import { buildQueue, dayKey, newStudyCard, type CardSeed, type Rating, type StudyCard } from '../core/srs'
+import { EPISODES, pickEpisode, type EpisodeResult } from '../core/episodes'
+import { dayStatus, type DayLog, type Mode } from '../core/goals'
 import seeds from '../content/cards.json'
 
 export interface ReviewRow { id?: number; cardId: string; rating: Rating; at: number }
@@ -31,7 +32,43 @@ export async function getMeta<T>(key: string, fallback: T): Promise<T> {
 }
 export const setMeta = (key: string, value: unknown) => db.meta.put({ key, value })
 
-export async function getEpisodeResults(): Promise<Record<string, EpisodeResult>> {
-  const rows = await db.meta.where('key').startsWith('episode:').toArray()
-  return Object.fromEntries(rows.map((r) => [r.key.slice('episode:'.length), r.value as EpisodeResult]))
+export async function getPrefixed<T>(prefix: string): Promise<Record<string, T>> {
+  const rows = await db.meta.where('key').startsWith(prefix).toArray()
+  return Object.fromEntries(rows.map((r) => [r.key.slice(prefix.length), r.value as T]))
+}
+export const getEpisodeResults = () => getPrefixed<EpisodeResult>('episode:')
+export const getLogs = () => getPrefixed<DayLog>('log:')
+
+const EMPTY_LOG: DayLog = { mined: 0, speakSec: 0, prompts: 0 }
+
+/** Adds to today's activity log in one transaction. */
+export const bumpLog = (add: Partial<Record<'mined' | 'speakSec' | 'prompts', number>>, now = new Date()) =>
+  db.transaction('rw', db.meta, async () => {
+    const key = `log:${dayKey(now)}`
+    const log = { ...EMPTY_LOG, ...((await db.meta.get(key))?.value as DayLog | undefined) }
+    for (const [k, n] of Object.entries(add)) log[k as keyof typeof add] += n
+    await db.meta.put({ key, value: log })
+  })
+
+/** Single source of today's state for Today and Progress. Saves the day's status when it improves. */
+export async function computeToday(now = new Date()) {
+  const today = dayKey(now)
+  const mode = await getMeta<Mode>('mode', 'full')
+  const cards = await db.cards.toArray()
+  const queue = buildQueue(cards, now, 20, cards.filter((c) => c.introducedOn === today).length)
+  const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+  const reviews = await db.reviews.where('at').aboveOrEqual(startOfDay).count()
+  const results = await getEpisodeResults()
+  const doneEp = Object.entries(results).find(([, r]) => r.at >= startOfDay)?.[0]
+  const log = { ...EMPTY_LOG, ...(await getMeta<DayLog | null>(`log:${today}`, null)) }
+  const status = dayStatus({ reviews, pending: queue.length, episode: Boolean(doneEp), prompts: log.prompts, speakSec: log.speakSec })
+  const upgraded = status !== null && status !== log.status && log.status !== 'full'
+  if (upgraded) await setMeta(`log:${today}`, { ...log, status })
+  return {
+    mode, cards, queue, reviews, results, log: { ...log, status: upgraded ? status : log.status },
+    episodeDone: Boolean(doneEp),
+    // Once an episode is finished today, keep showing it instead of jumping to the next one.
+    episode: doneEp ? EPISODES.find((e) => e.id === doneEp)! : pickEpisode(EPISODES, results),
+    upgraded,
+  }
 }

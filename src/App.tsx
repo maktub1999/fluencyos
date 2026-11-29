@@ -8,20 +8,19 @@ import { Settings } from './features/Settings'
 import { Train } from './features/Train'
 import { EpisodeView } from './features/Episode'
 import { Lab } from './features/Lab'
+import { SpeakOut } from './features/SpeakOut'
+import { Placement } from './features/Placement'
+import { Progress } from './features/Progress'
+import type { Mode } from './core/goals'
+import type { Episode } from './core/episodes'
 
-type Focus = null | { kind: 'review' } | { kind: 'episode'; id: string } | { kind: 'lab' }
-
-function Soon({ title, phase, text }: { title: string; phase: string; text: string }) {
-  return (
-    <div className="page">
-      <header className="page-head"><h1>{title}</h1></header>
-      <section className="panel empty">
-        <span className="chip">{phase}</span>
-        <p className="muted">{text}</p>
-      </section>
-    </div>
-  )
-}
+type Focus =
+  | null
+  | { kind: 'review'; limit?: number }
+  | { kind: 'episode'; id: string }
+  | { kind: 'lab' }
+  | { kind: 'speak'; mode: Mode; episode: Episode }
+  | { kind: 'placement' }
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -49,16 +48,27 @@ export default function App() {
   }
   const openEpisode = (id: string) => setFocus({ kind: 'episode', id })
 
-  if (focus?.kind === 'review') return <Review onExit={exit} />
+  const openPlacement = () => setFocus({ kind: 'placement' })
+
+  if (focus?.kind === 'review') return <Review onExit={exit} limit={focus.limit} />
   if (focus?.kind === 'episode') return <EpisodeView key={focus.id} id={focus.id} onExit={exit} />
   if (focus?.kind === 'lab') return <Lab onExit={exit} />
+  if (focus?.kind === 'speak') return <SpeakOut mode={focus.mode} episode={focus.episode} onExit={exit} />
+  if (focus?.kind === 'placement') return <Placement onExit={exit} />
 
   return (
     <Shell tab={tab} onTab={setTab}>
       <div key={`${tab}-${version}`} className="view">
-        {tab === 'today' && <Today onStart={() => setFocus({ kind: 'review' })} onEpisode={openEpisode} />}
+        {tab === 'today' && (
+          <Today
+            onReview={(limit) => setFocus({ kind: 'review', limit })}
+            onEpisode={openEpisode}
+            onSpeak={(mode, episode) => setFocus({ kind: 'speak', mode, episode })}
+            onPlacement={openPlacement}
+          />
+        )}
         {tab === 'train' && <Train onEpisode={openEpisode} onLab={() => setFocus({ kind: 'lab' })} />}
-        {tab === 'progress' && <Soon title="Progresso" phase="Fase 3" text="Metas diárias, semanais e mensais, streak e a trilha de 90 dias." />}
+        {tab === 'progress' && <Progress onPlacement={openPlacement} />}
         {tab === 'settings' && <Settings onDataChanged={() => setVersion((v) => v + 1)} />}
       </div>
     </Shell>

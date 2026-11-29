@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { compareWords, type Comparison } from '../core/dictation'
 import { EPISODES, minedCard, type Episode } from '../core/episodes'
 import { newStudyCard } from '../core/srs'
-import { db, getMeta, setMeta } from '../data/db'
+import { bumpLog, db, getMeta, setMeta } from '../data/db'
 import { recordingAvailable, startRecording } from '../speech/recorder'
 import { recognize, sttAvailable } from '../speech/stt'
 import { ttsAvailable } from '../speech/tts'
@@ -229,7 +229,10 @@ function Transcript({ ep, player, onNext }: { ep: Episode; player: Player; onNex
   const mine = async (i: number) => {
     const seed = minedCard(ep, i)
     if (mined.has(seed.id)) return
-    if (!(await db.cards.get(seed.id))) await db.cards.add(newStudyCard(seed))
+    if (!(await db.cards.get(seed.id))) {
+      await db.cards.add(newStudyCard(seed))
+      await bumpLog({ mined: 1 })
+    }
     setMined((m) => new Set(m).add(seed.id))
     navigator.vibrate?.(8)
   }
