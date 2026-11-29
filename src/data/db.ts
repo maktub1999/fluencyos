@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie'
+import { withDefaults, type Prefs } from '../core/prefs'
 import { buildQueue, dayKey, newStudyCard, type CardSeed, type Rating, type StudyCard } from '../core/srs'
 import { EPISODES, pickEpisode, type EpisodeResult } from '../core/episodes'
 import { dayStatus, type DayLog, type Mode } from '../core/goals'
@@ -42,6 +43,9 @@ export async function getPrefixed<T>(prefix: string): Promise<Record<string, T>>
   const rows = await db.meta.where('key').startsWith(prefix).toArray()
   return Object.fromEntries(rows.map((r) => [r.key.slice(prefix.length), r.value as T]))
 }
+export const getPrefs = async () => withDefaults(await getMeta<Partial<Prefs> | null>('prefs', null))
+export const setPrefs = (p: Prefs) => setMeta('prefs', p)
+
 export const getEpisodeResults = () => getPrefixed<EpisodeResult>('episode:')
 export const getLogs = () => getPrefixed<DayLog>('log:')
 
@@ -60,8 +64,9 @@ export const bumpLog = (add: Partial<Record<'mined' | 'speakSec' | 'prompts', nu
 export async function computeToday(now = new Date()) {
   const today = dayKey(now)
   const mode = await getMeta<Mode>('mode', 'full')
+  const prefs = await getPrefs()
   const cards = await db.cards.toArray()
-  const queue = buildQueue(cards, now, 20, cards.filter((c) => c.introducedOn === today).length)
+  const queue = buildQueue(cards, now, prefs.newPerDay, cards.filter((c) => c.introducedOn === today).length)
   const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
   const reviews = await db.reviews.where('at').aboveOrEqual(startOfDay).count()
   const results = await getEpisodeResults()
@@ -71,7 +76,7 @@ export async function computeToday(now = new Date()) {
   const upgraded = status !== null && status !== log.status && log.status !== 'full'
   if (upgraded) await setMeta(`log:${today}`, { ...log, status })
   return {
-    mode, cards, queue, reviews, results, log: { ...log, status: upgraded ? status : log.status },
+    mode, prefs, cards, queue, reviews, results, log: { ...log, status: upgraded ? status : log.status },
     episodeDone: Boolean(doneEp),
     // Once an episode is finished today, keep showing it instead of jumping to the next one.
     episode: doneEp ? EPISODES.find((e) => e.id === doneEp)! : pickEpisode(EPISODES, results),

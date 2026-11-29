@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { missionFor, streak, trackPosition, weekDays, type DayLog, type DayStatus } from '../core/goals'
 import type { PlacementResult } from '../core/placement'
+import type { Prefs } from '../core/prefs'
 import { dayKey } from '../core/srs'
 import { computeToday, getLogs, getMeta, setMeta } from '../data/db'
 
-interface State { logs: Record<string, DayLog>; placements: PlacementResult[]; missionDone: boolean }
-const WEEK_GOALS = { days: 5, mined: 30, speakMin: 30 }
+interface State { goals: Prefs['goals']; logs: Record<string, DayLog>; placements: PlacementResult[]; missionDone: boolean }
 const LETTERS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']
 
 export function Progress({ onPlacement }: { onPlacement: () => void }) {
@@ -15,8 +15,8 @@ export function Progress({ onPlacement }: { onPlacement: () => void }) {
 
   useEffect(() => {
     ;(async () => {
-      await computeToday() // saves today's status first, in case Progress opens before Today
-      setS({ logs: await getLogs(), placements: await getMeta<PlacementResult[]>('placements', []), missionDone: await getMeta(`mission:${mission.key}`, false) })
+      const { prefs } = await computeToday() // saves today's status first, in case Progress opens before Today
+      setS({ goals: prefs.goals, logs: await getLogs(), placements: await getMeta<PlacementResult[]>('placements', []), missionDone: await getMeta(`mission:${mission.key}`, false) })
     })()
   }, [mission.key])
 
@@ -67,9 +67,9 @@ export function Progress({ onPlacement }: { onPlacement: () => void }) {
 
       <section className="panel">
         <div className="panel-head"><h2>Metas da semana</h2></div>
-        <Goal label="Dias estudados" value={weekDone} goal={WEEK_GOALS.days} />
-        <Goal label="Frases mineradas" value={sum('mined')} goal={WEEK_GOALS.mined} />
-        <Goal label="Minutos falando" value={speakMin} goal={WEEK_GOALS.speakMin} />
+        <Goal label="Dias estudados" value={weekDone} goal={s.goals.days} />
+        <Goal label="Frases mineradas" value={sum('mined')} goal={s.goals.mined} />
+        <Goal label="Minutos falando" value={speakMin} goal={s.goals.speakMin} />
         <div className={`mission ${s.missionDone ? 'is-done' : ''}`}>
           <div>
             <p className="eyebrow">Missão da semana</p>

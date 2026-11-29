@@ -340,6 +340,15 @@ button.loop-btn:not(:disabled):hover .loop-name { color: var(--accent-2); }
 .heat span.is-full { background: var(--ok); }
 .heat span.is-future { background: transparent; }
 .stat-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Seu app */
+.swatches { display: flex; gap: 12px; }
+.swatch { width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px transparent; transition: transform var(--fast) var(--ease), box-shadow var(--fast); }
+.swatch:hover { transform: scale(1.08); }
+.swatch[aria-checked='true'] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--t1); }
+.goal-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.goal-inputs label { display: flex; flex-direction: column; gap: 4px; }
+.goal-inputs .text-input { width: 100%; }
 @media (max-width: 520px) { .stat-row.three { gap: var(--sp-2); } .stat-row.three .stat { padding: var(--sp-3); } }
 
 /* Fase 4: sync, Free Talk */

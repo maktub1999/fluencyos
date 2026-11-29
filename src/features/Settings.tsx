@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { downloadBackup, exportBackup, importBackup, parseBackup } from '../data/backup'
-import { getMeta, setMeta } from '../data/db'
+import { getMeta, getPrefs, setMeta, setPrefs } from '../data/db'
+import { ACCENTS, type AccentId, type Prefs } from '../core/prefs'
+import { applyAccent } from '../ui/theme'
 import { gistToken, markSynced, pullGist, pushGist, setGistToken } from '../data/gist'
 import { geminiKey, setGeminiKey } from '../data/gemini'
 import { englishVoices, setPreferredVoice, speak, ttsAvailable } from '../speech/tts'
@@ -19,6 +21,12 @@ export function Settings({ onDataChanged }: { onDataChanged: () => void }) {
   const [busy, setBusy] = useState(false)
   const [gKey, setGKey] = useState(geminiKey())
   const [gMsg, setGMsg] = useState('')
+  const [p, setP] = useState<Prefs | null>(null)
+  const save = (next: Prefs) => {
+    setP(next)
+    setPrefs(next)
+    applyAccent(next.accent)
+  }
 
   const runSync = async (job: () => Promise<string | null>) => {
     setBusy(true)
@@ -41,6 +49,7 @@ export function Settings({ onDataChanged }: { onDataChanged: () => void }) {
   }
 
   useEffect(() => {
+    getPrefs().then(setP)
     getMeta('rate', 1).then(setRate)
     getMeta<string>('voice', '').then(setVoice)
     if (!ttsAvailable()) return
@@ -74,6 +83,45 @@ export function Settings({ onDataChanged }: { onDataChanged: () => void }) {
       <header className="page-head">
         <h1>Ajustes</h1>
       </header>
+
+      {p && (
+        <section className="panel">
+          <div className="panel-head"><h2>Seu app</h2></div>
+          <label className="field">
+            <span>Seu nome</span>
+            <input className="text-input" value={p.name} maxLength={24} placeholder="Para a saudação" onChange={(e) => save({ ...p, name: e.target.value })} />
+          </label>
+          <div className="field">
+            <span>Cor de destaque</span>
+            <div className="swatches" role="radiogroup" aria-label="Cor de destaque">
+              {(Object.keys(ACCENTS) as AccentId[]).map((id) => (
+                <button key={id} role="radio" aria-checked={p.accent === id} aria-label={ACCENTS[id].label} title={ACCENTS[id].label}
+                  className="swatch" style={{ background: ACCENTS[id].accent }} onClick={() => save({ ...p, accent: id })} />
+              ))}
+            </div>
+          </div>
+          <label className="field">
+            <span>Cards novos por dia</span>
+            <select value={p.newPerDay} onChange={(e) => save({ ...p, newPerDay: Number(e.target.value) as Prefs['newPerDay'] })}>
+              <option value={10}>10 · leve</option>
+              <option value={20}>20 · padrão</option>
+              <option value={30}>30 · intenso</option>
+            </select>
+          </label>
+          <div className="field">
+            <span>Metas da semana</span>
+            <div className="goal-inputs">
+              {([['days', 'dias estudados', 7], ['mined', 'frases mineradas', 200], ['speakMin', 'minutos falando', 300]] as const).map(([k, label, max]) => (
+                <label key={k}>
+                  <input className="text-input tnum" type="number" min={1} max={max} value={p.goals[k]}
+                    onChange={(e) => save({ ...p, goals: { ...p.goals, [k]: Math.min(max, Math.max(1, Math.round(Number(e.target.value)) || 1)) } })} />
+                  <span className="small">{label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="panel">
         <div className="panel-head"><h2>Backup e sincronização</h2></div>

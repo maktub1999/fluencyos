@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ensureSeeded, getMeta } from './data/db'
+import { ensureSeeded, getMeta, getPrefs } from './data/db'
+import { applyAccent } from './ui/theme'
 import { setPreferredVoice } from './speech/tts'
 import { Shell, type Tab } from './ui/Shell'
 import { Today } from './features/Today'
@@ -34,7 +35,7 @@ export default function App() {
   const [syncNote, setSyncNote] = useState('')
 
   useEffect(() => {
-    Promise.all([ensureSeeded(), getMeta<string>('voice', '').then((v) => setPreferredVoice(v || null))])
+    Promise.all([ensureSeeded(), getMeta<string>('voice', '').then((v) => setPreferredVoice(v || null)), getPrefs().then((p) => applyAccent(p.accent))])
       .then(() => setReady(true))
       .catch(() => setError('Não foi possível abrir o banco local. Verifique se o navegador não está em modo privado.'))
     const token = gistToken()

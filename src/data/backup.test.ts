@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { SEEDS, db, ensureSeeded } from './db'
+import { SEEDS, computeToday, db, ensureSeeded, getPrefs, setPrefs } from './db'
+import { DEFAULT_PREFS } from '../core/prefs'
 import { exportBackup, importBackup, parseBackup } from './backup'
 import { rate } from '../core/srs'
 
@@ -33,6 +34,13 @@ describe('seed', () => {
     await ensureSeeded()
     expect(await db.cards.count()).toBe(SEEDS.length)
     expect((await db.cards.get(second.id))!.srs.reps).toBe(1)
+  })
+  it('introduces as many new cards per day as the preference says (20 by default)', async () => {
+    await ensureSeeded()
+    expect((await computeToday()).queue).toHaveLength(20)
+    await setPrefs({ ...DEFAULT_PREFS, newPerDay: 10 })
+    expect((await computeToday()).queue).toHaveLength(10)
+    expect((await getPrefs()).newPerDay).toBe(10)
   })
 })
 
