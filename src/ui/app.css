@@ -409,4 +409,11 @@ button.loop-btn:not(:disabled):hover .loop-name { color: var(--accent-2); }
 
 /* Treino ativo */
 .speeds { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.badges { list-style: none; margin: var(--sp-3) 0 var(--sp-2); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--sp-2); }
+.badges li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: var(--sp-2); border-radius: var(--r); background: var(--s2); text-align: center; opacity: 0.4; filter: grayscale(1); }
+[data-theme='light'] .nav { background: rgba(245, 246, 250, 0.9); }
+.xp-bar.progress { flex: none; height: 6px; }
+[data-theme='light'] .badges li:not(.is-on) { opacity: 0.55; }
+.badges li.is-on { opacity: 1; filter: none; background: var(--accent-soft); }
+.badges li > span:first-child { font-size: 22px; }
 .countdown { font-size: 20px; font-weight: 600; color: var(--accent); animation: pulse 1s ease-in-out infinite; }

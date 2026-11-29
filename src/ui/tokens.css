@@ -35,6 +35,22 @@
   --tabbar-h: 64px;
 }
 
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f6fa;
+  --s1: #ffffff;
+  --s2: #eceef5;
+  --s3: #dfe3ee;
+  --line: rgba(15, 18, 30, 0.08);
+  --line-2: rgba(15, 18, 30, 0.15);
+  --t1: #151a28;
+  --t2: #485068;
+  --t3: #737a92;
+  --ok: #17885b;
+  --warn: #a8690f;
+  --bad: #c93f3f;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --fast: 0ms;

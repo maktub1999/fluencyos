@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { downloadBackup, exportBackup, importBackup, parseBackup } from '../data/backup'
 import { getMeta, getPrefs, setMeta, setPrefs } from '../data/db'
 import { ACCENTS, type AccentId, type Prefs } from '../core/prefs'
-import { applyAccent } from '../ui/theme'
+import { applyLook } from '../ui/theme'
 import { gistToken, markSynced, pullGist, pushGist, setGistToken } from '../data/gist'
 import { geminiKey, setGeminiKey } from '../data/gemini'
 import { englishVoices, setPreferredVoice, speak, ttsAvailable } from '../speech/tts'
@@ -25,7 +25,7 @@ export function Settings({ onDataChanged }: { onDataChanged: () => void }) {
   const save = (next: Prefs) => {
     setP(next)
     setPrefs(next)
-    applyAccent(next.accent)
+    applyLook(next)
   }
 
   const runSync = async (job: () => Promise<string | null>) => {
@@ -91,6 +91,14 @@ export function Settings({ onDataChanged }: { onDataChanged: () => void }) {
             <span>Seu nome</span>
             <input className="text-input" value={p.name} maxLength={24} placeholder="Para a saudação" onChange={(e) => save({ ...p, name: e.target.value })} />
           </label>
+          <div className="field">
+            <span>Aparência</span>
+            <div className="seg" role="radiogroup" aria-label="Aparência">
+              {([['dark', 'Escuro'], ['light', 'Claro'], ['auto', 'Automático']] as const).map(([id, label]) => (
+                <button key={id} role="radio" aria-checked={p.theme === id} onClick={() => save({ ...p, theme: id })}>{label}</button>
+              ))}
+            </div>
+          </div>
           <div className="field">
             <span>Cor de destaque</span>
             <div className="swatches" role="radiogroup" aria-label="Cor de destaque">

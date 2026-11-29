@@ -1,20 +1,22 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { ensureSeeded, getMeta, getPrefs } from './data/db'
-import { applyAccent } from './ui/theme'
+import { applyLook } from './ui/theme'
 import { setPreferredVoice } from './speech/tts'
 import { Shell, type Tab } from './ui/Shell'
 import { Today } from './features/Today'
-import { Review } from './features/Review'
 import { Settings } from './features/Settings'
 import { Train } from './features/Train'
-import { EpisodeView } from './features/Episode'
-import { Lab } from './features/Lab'
-import { SpeakOut } from './features/SpeakOut'
-import { Placement } from './features/Placement'
 import { Progress } from './features/Progress'
 import type { Mode } from './core/goals'
 import type { Episode } from './core/episodes'
-import { FreeTalk } from './features/FreeTalk'
+
+// Full-screen activities load on first open, so the home screen starts faster. The service worker precaches them for offline.
+const Review = lazy(() => import('./features/Review').then((m) => ({ default: m.Review })))
+const EpisodeView = lazy(() => import('./features/Episode').then((m) => ({ default: m.EpisodeView })))
+const Lab = lazy(() => import('./features/Lab').then((m) => ({ default: m.Lab })))
+const SpeakOut = lazy(() => import('./features/SpeakOut').then((m) => ({ default: m.SpeakOut })))
+const Placement = lazy(() => import('./features/Placement').then((m) => ({ default: m.Placement })))
+const FreeTalk = lazy(() => import('./features/FreeTalk').then((m) => ({ default: m.FreeTalk })))
 import { gistToken, pushGist, remoteNewer } from './data/gist'
 
 type Focus =
@@ -35,7 +37,7 @@ export default function App() {
   const [syncNote, setSyncNote] = useState('')
 
   useEffect(() => {
-    Promise.all([ensureSeeded(), getMeta<string>('voice', '').then((v) => setPreferredVoice(v || null)), getPrefs().then((p) => applyAccent(p.accent))])
+    Promise.all([ensureSeeded(), getMeta<string>('voice', '').then((v) => setPreferredVoice(v || null)), getPrefs().then(applyLook)])
       .then(() => setReady(true))
       .catch(() => setError('Não foi possível abrir o banco local. Verifique se o navegador não está em modo privado.'))
     const token = gistToken()
@@ -60,12 +62,17 @@ export default function App() {
 
   const openPlacement = () => setFocus({ kind: 'placement' })
 
-  if (focus?.kind === 'review') return <Review onExit={exit} limit={focus.limit} />
-  if (focus?.kind === 'episode') return <EpisodeView key={focus.id} id={focus.id} onExit={exit} />
-  if (focus?.kind === 'lab') return <Lab onExit={exit} />
-  if (focus?.kind === 'speak') return <SpeakOut mode={focus.mode} episode={focus.episode} onExit={exit} startTab={focus.diary ? 'diary' : 'prompts'} />
-  if (focus?.kind === 'placement') return <Placement onExit={exit} />
-  if (focus?.kind === 'talk') return <FreeTalk onExit={exit} />
+  if (focus)
+    return (
+      <Suspense fallback={null}>
+        {focus.kind === 'review' && <Review onExit={exit} limit={focus.limit} />}
+        {focus.kind === 'episode' && <EpisodeView key={focus.id} id={focus.id} onExit={exit} />}
+        {focus.kind === 'lab' && <Lab onExit={exit} />}
+        {focus.kind === 'speak' && <SpeakOut mode={focus.mode} episode={focus.episode} onExit={exit} startTab={focus.diary ? 'diary' : 'prompts'} />}
+        {focus.kind === 'placement' && <Placement onExit={exit} />}
+        {focus.kind === 'talk' && <FreeTalk onExit={exit} />}
+      </Suspense>
+    )
 
   return (
     <Shell tab={tab} onTab={setTab}>

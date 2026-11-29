@@ -3,9 +3,12 @@ import { missionFor, streak, trackPosition, weekDays, type DayLog, type DayStatu
 import type { PlacementResult } from '../core/placement'
 import type { Prefs } from '../core/prefs'
 import { dayKey } from '../core/srs'
-import { computeToday, getLessons, getLogs, getMeta, setMeta, type LessonRecord } from '../data/db'
+import { computeToday, db, getEpisodeResults, getLessons, getLogs, getMeta, setMeta, type LessonRecord } from '../data/db'
+import { BADGES, levelFor, newBadges, xpFor, type Stats } from '../core/xp'
+import { Confetti } from '../ui/Confetti'
+import { CountUp } from '../ui/CountUp'
 
-interface State { goals: Prefs['goals']; logs: Record<string, DayLog>; placements: PlacementResult[]; missionDone: boolean; lessons: LessonRecord[] }
+interface State { goals: Prefs['goals']; logs: Record<string, DayLog>; placements: PlacementResult[]; missionDone: boolean; lessons: LessonRecord[]; xp: number; badges: Record<string, number>; fresh: string[] }
 const LETTERS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']
 
 export function Progress({ onPlacement }: { onPlacement: () => void }) {
@@ -16,7 +19,26 @@ export function Progress({ onPlacement }: { onPlacement: () => void }) {
   useEffect(() => {
     ;(async () => {
       const { prefs } = await computeToday() // saves today's status first, in case Progress opens before Today
-      setS({ goals: prefs.goals, logs: await getLogs(), placements: await getMeta<PlacementResult[]>('placements', []), missionDone: await getMeta(`mission:${mission.key}`, false), lessons: await getLessons() })
+      const logs = await getLogs()
+      const lessons = await getLessons()
+      const days = Object.fromEntries(Object.entries(logs).map(([k, l]) => [k, l.status])) as Record<string, DayStatus | undefined>
+      const total = (f: 'mined' | 'speakSec') => Object.values(logs).reduce((a, l) => a + (l[f] ?? 0), 0)
+      const stats: Stats = {
+        reviews: await db.reviews.count(),
+        mined: total('mined'),
+        speakMin: Math.round(total('speakSec') / 60),
+        episodes: Object.keys(await getEpisodeResults()).length,
+        lessons: lessons.length,
+        streak: streak(days, new Date()).current,
+        doneDays: Object.values(days).filter(Boolean).length,
+      }
+      const badges = await getMeta<Record<string, number>>('badges', {})
+      const fresh = newBadges(stats, badges)
+      if (fresh.length) {
+        for (const id of fresh) badges[id] = Date.now()
+        await setMeta('badges', badges)
+      }
+      setS({ goals: prefs.goals, logs, placements: await getMeta<PlacementResult[]>('placements', []), missionDone: await getMeta(`mission:${mission.key}`, false), lessons, xp: xpFor(stats), badges, fresh })
     })()
   }, [mission.key])
 
@@ -33,6 +55,7 @@ export function Progress({ onPlacement }: { onPlacement: () => void }) {
   const track = trackPosition(doneDays - (days[today] ? 1 : 0)) // today, once done, is still "today's" day
   const last = s.placements[s.placements.length - 1]
   const prev = s.placements[s.placements.length - 2]
+  const lv = levelFor(s.xp)
   const gem = s.lessons.findLast((l) => l.levels.speaking || l.levels.writing)
   const daysSinceTest =last ? Math.floor((Date.now() - last.at) / 864e5) : 0
 
@@ -64,6 +87,33 @@ export function Progress({ onPlacement }: { onPlacement: () => void }) {
             })}
           </ol>
         </div>
+      </section>
+
+      {s.fresh.length > 0 && <Confetti />}
+      {s.fresh.length > 0 && (
+        <p className="notice notice-ok celebrate">
+          {s.fresh.length === 1 ? 'Conquista nova' : 'Conquistas novas'}: {s.fresh.map((id) => BADGES.find((b) => b.id === id)!.title).join(', ')}!
+        </p>
+      )}
+
+      <section className="panel">
+        <div className="panel-head">
+          <div>
+            <h2>Nível {lv.level}</h2>
+            <p className="muted small tnum"><CountUp to={s.xp} /> XP no total · faltam {lv.need - lv.into} para o nível {lv.level + 1}</p>
+          </div>
+          <span className="chip tnum">{Object.keys(s.badges).length}/{BADGES.length} conquistas</span>
+        </div>
+        <div className="progress xp-bar"><span style={{ width: `${(lv.into / lv.need) * 100}%` }} /></div>
+        <ul className="badges">
+          {BADGES.map((b) => (
+            <li key={b.id} className={s.badges[b.id] ? 'is-on' : ''} title={s.badges[b.id] ? `Conquistada em ${new Date(s.badges[b.id]).toLocaleDateString('pt-BR')}` : 'Ainda não'}>
+              <span aria-hidden>{b.icon}</span>
+              <span className="small">{b.title}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="small">XP vem de tudo o que você faz: falar e fazer aulas valem mais que revisar.</p>
       </section>
 
       <section className="panel">

@@ -1,10 +1,18 @@
-import { ACCENTS, type AccentId } from '../core/prefs'
+import { ACCENTS, type AccentId, type ThemeId } from '../core/prefs'
 
-/** Repaints the whole app by swapping the accent variables from tokens.css. */
-export function applyAccent(id: AccentId) {
-  const a = ACCENTS[id] ?? ACCENTS.blue
-  const s = document.documentElement.style
-  s.setProperty('--accent', a.accent)
-  s.setProperty('--accent-2', a.accent2)
-  s.setProperty('--accent-soft', `${a.accent}24`) // ~14% alpha, same as the default
+const lightQuery = matchMedia('(prefers-color-scheme: light)')
+let last: { accent: AccentId; theme: ThemeId } = { accent: 'blue', theme: 'dark' }
+lightQuery.addEventListener?.('change', () => last.theme === 'auto' && applyLook(last))
+
+/** Repaints the whole app: light/dark tokens from tokens.css plus the accent variables. */
+export function applyLook(p: { accent: AccentId; theme: ThemeId }) {
+  last = p
+  const light = p.theme === 'light' || (p.theme === 'auto' && lightQuery.matches)
+  const a = ACCENTS[p.accent] ?? ACCENTS.blue
+  const root = document.documentElement
+  root.dataset.theme = light ? 'light' : 'dark'
+  root.style.setProperty('--accent', a.accent)
+  root.style.setProperty('--accent-2', light ? a.deep : a.accent2)
+  root.style.setProperty('--accent-soft', `${a.accent}${light ? '33' : '24'}`) // ~20% / ~14% alpha
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f5f6fa' : '#0f1218')
 }

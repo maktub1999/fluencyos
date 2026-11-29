@@ -1,21 +1,24 @@
 export type AccentId = 'blue' | 'green' | 'amber' | 'pink' | 'violet'
 
+export type ThemeId = 'dark' | 'light' | 'auto'
+
 export interface Prefs {
   name: string
   accent: AccentId
+  theme: ThemeId
   newPerDay: 10 | 20 | 30
   goals: { days: number; mined: number; speakMin: number }
 }
 
-export const DEFAULT_PREFS: Prefs = { name: '', accent: 'blue', newPerDay: 20, goals: { days: 5, mined: 30, speakMin: 30 } }
+export const DEFAULT_PREFS: Prefs = { name: '', accent: 'blue', theme: 'dark', newPerDay: 20, goals: { days: 5, mined: 30, speakMin: 30 } }
 
-// Preset colors only: each pair keeps contrast on the graphite background.
-export const ACCENTS: Record<AccentId, { label: string; accent: string; accent2: string }> = {
-  blue: { label: 'Azul', accent: '#7c8cff', accent2: '#b7c0ff' },
-  green: { label: 'Verde', accent: '#4fd1a5', accent2: '#a6ecd3' },
-  amber: { label: 'Âmbar', accent: '#f2b85b', accent2: '#f8d9a3' },
-  pink: { label: 'Rosa', accent: '#ff7eb6', accent2: '#ffc2dc' },
-  violet: { label: 'Violeta', accent: '#a78bfa', accent2: '#d4c6fd' },
+// Preset colors only: each pair keeps contrast on the graphite background; `deep` replaces accent2 as text color in light mode.
+export const ACCENTS: Record<AccentId, { label: string; accent: string; accent2: string; deep: string }> = {
+  blue: { label: 'Azul', accent: '#7c8cff', accent2: '#b7c0ff', deep: '#4453c9' },
+  green: { label: 'Verde', accent: '#4fd1a5', accent2: '#a6ecd3', deep: '#137a57' },
+  amber: { label: 'Âmbar', accent: '#f2b85b', accent2: '#f8d9a3', deep: '#94590b' },
+  pink: { label: 'Rosa', accent: '#ff7eb6', accent2: '#ffc2dc', deep: '#b02a6a' },
+  violet: { label: 'Violeta', accent: '#a78bfa', accent2: '#d4c6fd', deep: '#6441c9' },
 }
 
 export const withDefaults = (p: Partial<Prefs> | null): Prefs => ({ ...DEFAULT_PREFS, ...p, goals: { ...DEFAULT_PREFS.goals, ...p?.goals } })
