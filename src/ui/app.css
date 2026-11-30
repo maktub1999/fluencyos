@@ -417,3 +417,16 @@ button.loop-btn:not(:disabled):hover .loop-name { color: var(--accent-2); }
 .badges li.is-on { opacity: 1; filter: none; background: var(--accent-soft); }
 .badges li > span:first-child { font-size: 22px; }
 .countdown { font-size: 20px; font-weight: 600; color: var(--accent); animation: pulse 1s ease-in-out infinite; }
+
+/* Explicação (folha de baixo) */
+.sheet-back { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.5); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 640px; max-height: 85vh; overflow-y: auto; background: var(--s1); border-radius: var(--r-lg) var(--r-lg) 0 0; padding: var(--sp-4) var(--sp-4) calc(var(--sp-5) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: var(--sp-2); text-align: left; animation: sheet-up var(--med) var(--ease); }
+@keyframes sheet-up { from { transform: translateY(30%); opacity: 0; } }
+.sheet h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--t3); margin: var(--sp-2) 0 0; }
+.sheet ul { margin: 0; padding-left: var(--sp-4); display: flex; flex-direction: column; gap: 4px; }
+.sheet-head { display: flex; align-items: flex-start; gap: var(--sp-1); }
+.sheet-phrase { flex: 1; margin: 0; font-size: 18px; line-height: 1.6; }
+.word { background: none; border: 0; padding: 0 2px; margin: 0 1px; border-radius: 4px; color: inherit; font: inherit; border-bottom: 1px dashed var(--line-2); }
+.word.is-on { background: var(--accent-soft); color: var(--accent-2); }
+.word-note { margin: 0; padding: var(--sp-2) var(--sp-3); background: var(--s2); border-radius: var(--r-sm); }
+.sheet .fast { font-style: italic; color: var(--accent-2); }

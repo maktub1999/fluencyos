@@ -4,6 +4,7 @@ import { db, getMeta } from '../data/db'
 import { speak, ttsAvailable } from '../speech/tts'
 import { useHotkeys } from '../ui/useHotkeys'
 import { formatInterval, formatWhen } from './format'
+import { Explain } from './Explain'
 
 const RATINGS: { r: Rating; label: string; tone: string }[] = [
   { r: 1, label: 'Errei', tone: 'bad' },
@@ -16,6 +17,7 @@ const RELEARN_WINDOW = 20 * 60000 // cards due again within 20 min come back in 
 export function Review({ onExit, limit }: { onExit: () => void; limit?: number }) {
   const [queue, setQueue] = useState<StudyCard[] | null>(null)
   const [flipped, setFlipped] = useState(false)
+  const [explain, setExplain] = useState(false)
   const [slow, setSlow] = useState(false)
   const [done, setDone] = useState(0)
   const [next, setNext] = useState<Date | null>(null)
@@ -62,6 +64,7 @@ export function Review({ onExit, limit }: { onExit: () => void; limit?: number }
     setQueue(again ? [...rest, updated] : rest)
     setDone((d) => d + 1)
     setFlipped(false)
+    setExplain(false)
     if (rest.length === 0 && !again) setNext(nextDue(await db.cards.toArray()))
   }
 
@@ -126,12 +129,14 @@ export function Review({ onExit, limit }: { onExit: () => void; limit?: number }
             {flipped && (
               <div className="card-tools">
                 <button className="link-btn" onClick={play}>Ouvir de novo <kbd>R</kbd></button>
+                <button className="link-btn" onClick={() => setExplain(true)}>💡 Explicar</button>
                 <a className="link-btn" href={`https://youglish.com/pronounce/${encodeURIComponent(card.en.replace(/[.?!…]+$/, ''))}/english/us`} target="_blank" rel="noreferrer">
                   Ouvir no mundo real ↗
                 </a>
               </div>
             )}
           </article>
+          {explain && <Explain en={card.en} pt={card.pt} onClose={() => setExplain(false)} />}
 
           <footer className="answer-bar">
             {!flipped ? (

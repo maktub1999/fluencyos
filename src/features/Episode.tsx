@@ -8,6 +8,7 @@ import { recognize, sttAvailable } from '../speech/stt'
 import { ttsAvailable } from '../speech/tts'
 import { useHotkeys } from '../ui/useHotkeys'
 import { usePlayer } from './usePlayer'
+import { Explain } from './Explain'
 
 type Step = 'listen' | 'quiz' | 'dictation' | 'transcript' | 'shadow' | 'done'
 const STEPS: [Step, string][] = [
@@ -150,6 +151,7 @@ function Dictation({ ep, rate, player, onNext }: { ep: Episode; rate: number; pl
   const [k, setK] = useState(0)
   const [text, setText] = useState('')
   const [res, setRes] = useState<Comparison | null>(null)
+  const [explain, setExplain] = useState(false)
   const [scores, setScores] = useState<number[]>([])
   const input = useRef<HTMLInputElement>(null)
   const i = ep.dictation[k]
@@ -213,8 +215,10 @@ function Dictation({ ep, rate, player, onNext }: { ep: Episode; rate: number; pl
           <Tokens c={res} />
           <p className="muted">{ep.lines[i].en}</p>
           <p className="small">{ep.lines[i].pt}</p>
+          <button type="button" className="link-btn" onClick={() => setExplain(true)}>💡 Explicar</button>
         </div>
       )}
+      {explain && <Explain en={ep.lines[i].en} pt={ep.lines[i].pt} onClose={() => setExplain(false)} />}
       <footer className="answer-bar">
         <button className="btn btn-primary btn-lg btn-block" onClick={submit}>
           {!res ? (text ? 'Conferir' : 'Não sei — mostrar') : k + 1 < ep.dictation.length ? 'Próxima' : 'Ver o transcript'} <kbd>Enter</kbd>
@@ -227,6 +231,7 @@ function Dictation({ ep, rate, player, onNext }: { ep: Episode; rate: number; pl
 function Transcript({ ep, player, onNext }: { ep: Episode; player: Player; onNext: () => void }) {
   const [showPt, setShowPt] = useState(false)
   const [mined, setMined] = useState<Set<string>>(new Set())
+  const [explain, setExplain] = useState<number | null>(null)
 
   useEffect(() => {
     const ids = ep.lines.map((_, i) => minedCard(ep, i).id)
@@ -249,7 +254,7 @@ function Transcript({ ep, player, onNext }: { ep: Episode; player: Player; onNex
   return (
     <section className="ep-body">
       <div className="row between">
-        <p className="muted">Toque numa fala para ouvir. Use <b>+</b> para mandar a frase para o seu deck.</p>
+        <p className="muted">Toque numa fala para ouvir. <b>💡</b> explica a frase e <b>+</b> manda para o seu deck.</p>
         <button className="link-btn" onClick={() => setShowPt((v) => !v)}>{showPt ? 'Ocultar tradução' : 'Mostrar tradução'}</button>
       </div>
       <ol className="script">
@@ -262,6 +267,7 @@ function Transcript({ ep, player, onNext }: { ep: Episode; player: Player; onNex
                 <span className="script-en">{l.en}</span>
                 {showPt && <span className="script-pt">{l.pt}</span>}
               </button>
+              <button className="mine" onClick={() => setExplain(i)} aria-label="Explicar a frase">💡</button>
               <button className={`mine ${isMined ? 'is-mined' : ''}`} onClick={() => mine(i)} aria-label={isMined ? 'Já está no deck' : 'Adicionar ao deck'} disabled={isMined}>
                 {isMined ? '✓' : '+'}
               </button>
@@ -269,6 +275,7 @@ function Transcript({ ep, player, onNext }: { ep: Episode; player: Player; onNex
           )
         })}
       </ol>
+      {explain !== null && <Explain en={ep.lines[explain].en} pt={ep.lines[explain].pt} onClose={() => setExplain(null)} />}
       <footer className="answer-bar">
         <button className="btn btn-primary btn-lg btn-block" onClick={onNext}>Ir para o shadowing <kbd>Enter</kbd></button>
       </footer>
