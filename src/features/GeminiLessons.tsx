@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { LESSON_TYPES, buildPrompt, parseLesson, type Lesson, type LessonType } from '../core/lesson'
+import { copyText } from '../ui/copy'
+import { GEM_INSTRUCTIONS, LESSON_TYPES, buildPrompt, parseLesson, type Lesson, type LessonType } from '../core/lesson'
 import { missionFor, trackPosition } from '../core/goals'
 import type { PlacementResult } from '../core/placement'
 import { db, getLogs, getMeta, importLesson } from '../data/db'
@@ -29,16 +30,10 @@ export function GeminiLessons() {
   const [preview, setPreview] = useState<Lesson | null>(null)
   const [error, setError] = useState('')
 
-  const copy = async () => {
-    const p = await promptFor(type, topic)
-    try {
-      await navigator.clipboard.writeText(p)
-      setManual('')
-      setStatus('Prompt copiado. Cole no Gemini Pro e faça a aula. No fim, cole aqui o bloco que ele devolver.')
-    } catch {
-      setManual(p)
-      setStatus('Não consegui copiar sozinho. Selecione o texto abaixo e copie.')
-    }
+  const copy = async (p: string, ok: string) => {
+    const done = await copyText(p)
+    setManual(done ? '' : p)
+    setStatus(done ? ok : 'Não consegui copiar sozinho. Selecione o texto abaixo e copie.')
   }
 
   const check = () => {
@@ -79,9 +74,14 @@ export function GeminiLessons() {
         <input className="text-input" value={topic} maxLength={80} placeholder="ex.: entrevista de emprego, viagem" onChange={(e) => setTopic(e.target.value)} />
       </label>
       <div className="row">
-        <button className="btn btn-primary" onClick={copy}>Copiar prompt</button>
+        <button className="btn btn-primary" onClick={async () => copy(await promptFor(type, topic), 'Prompt copiado. Cole no Gemini Pro e faça a aula. No fim, cole aqui o bloco que ele devolver.')}>Copiar prompt</button>
         <button className="btn" onClick={() => { setPasting(!pasting); setError(''); setPreview(null) }} aria-expanded={pasting}>Colar resultado da aula</button>
       </div>
+      <details className="small">
+        <summary>Gem para corrigir o Speak Out (criar uma vez)</summary>
+        <p>No Gemini, vá em Gems › Nova Gem, dê o nome "FluencyOS Speak" e cole estas instruções. Depois, no Speak Out, toque em "Copiar para a Gem" e cole a transcrição lá.</p>
+        <button className="btn" onClick={() => copy(GEM_INSTRUCTIONS, 'Instruções copiadas. Cole no campo de instruções da nova Gem e salve.')}>Copiar instruções da Gem</button>
+      </details>
       {status && <p className="notice notice-ok" role="status">{status}</p>}
       {manual && <textarea className="text-input lesson-text" readOnly value={manual} rows={8} onFocus={(e) => e.target.select()} aria-label="Prompt para copiar" />}
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LESSON_TYPES, buildPrompt, lessonId, parseLesson } from './lesson'
+import { GEM_INSTRUCTIONS, LESSON_TYPES, buildPrompt, gemMessage, lessonId, parseLesson } from './lesson'
 
 const block = (o: object) => `FLUENCYOS-LESSON ${JSON.stringify(o)}`
 const base = { type: 'conversation', minutes: 25, speakingMinutes: 18, phrases: [{ en: 'I was wondering if', pt: 'eu estava pensando se' }], levels: { speaking: 'B1' }, mistakes: ['said "I am agree"'], summary: 'Talked about work.' }
@@ -50,5 +50,17 @@ describe('buildPrompt', () => {
       expect(p).toContain('travel')
       expect(p).toContain('"wrong"')
     }
+  })
+})
+
+describe('Gem for Speak Out', () => {
+  it('asks for a block the app can import, without counting speaking time twice', () => {
+    expect(GEM_INSTRUCTIONS).toContain('FLUENCYOS-LESSON {"type":"conversation","minutes":0,"speakingMinutes":0')
+    const reply = `Versão natural: ...\n${block({ type: 'conversation', minutes: 0, speakingMinutes: 0, phrases: [{ en: 'to be honest', pt: 'para ser sincero' }], levels: { speaking: 'B1' }, mistakes: [{ wrong: 'I have 30 years', right: "I'm 30" }], summary: 'Falou do trabalho.' })}`
+    expect(parseLesson(reply)).toMatchObject({ type: 'conversation', speakingMinutes: 0, mistakes: [{ wrong: 'I have 30 years', right: "I'm 30" }] })
+  })
+
+  it('packs the question and the transcript', () => {
+    expect(gemMessage('What did you do today?', '  i went to work  ', 42)).toBe('Question: What did you do today?\nMy answer (42 s, automatic transcript): i went to work')
   })
 })

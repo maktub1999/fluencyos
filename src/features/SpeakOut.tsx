@@ -6,6 +6,8 @@ import { coach, geminiKey, type Coaching } from '../data/gemini'
 import { recognize, sttAvailable } from '../speech/stt'
 import { speak, stopSpeaking } from '../speech/tts'
 import { useHotkeys } from '../ui/useHotkeys'
+import { copyText } from '../ui/copy'
+import { gemMessage } from '../core/lesson'
 
 const clock = (s: number) => {
   const t = Math.max(0, Math.ceil(s))
@@ -86,9 +88,9 @@ export function SpeakOut({ mode, episode, onExit, startTab = 'prompts' }: { mode
   const [spoken, setSpoken] = useState(0)
   const [showPt, setShowPt] = useState(false)
   const [fast, setFast] = useState(false)
-  const [review, setReview] = useState<{ said: string; fb?: Coaching; loading?: boolean; error?: string; added?: number } | null>(null)
+  const [review, setReview] = useState<{ said: string; sec: number; fb?: Coaching; loading?: boolean; error?: string; added?: number; copied?: boolean; manual?: string } | null>(null)
   const key = geminiKey()
-  const listen = Boolean(key) && sttAvailable() // transcribe only when there is someone to correct it
+  const listen = sttAvailable() // without a key the transcript still goes to the Gem by copy and paste
   const prompts = promptsFor(new Date(), mode === 'quick' ? 1 : 3)
   const steps = tab === 'prompts' ? prompts.length : tab === '432' ? ROUNDS.length : 1
   const finished = k >= steps
@@ -117,17 +119,22 @@ export function SpeakOut({ mode, episode, onExit, startTab = 'prompts' }: { mode
     await bumpLog({ speakSec: sec, prompts: sec >= 10 ? 1 : 0 })
     setSpoken((s) => s + sec)
     navigator.vibrate?.(8)
-    if (said.trim()) setReview({ said })
+    if (said.trim()) setReview({ said, sec })
     else next()
   }
   const askCoach = async () => {
     if (!review) return
     setReview({ ...review, loading: true, error: undefined })
     try {
-      setReview({ said: review.said, fb: await coach(key, question!, review.said) })
+      setReview({ ...review, loading: false, fb: await coach(key, question!, review.said) })
     } catch (e) {
-      setReview({ said: review.said, error: (e as Error).message })
+      setReview({ ...review, loading: false, error: (e as Error).message })
     }
+  }
+  const toGem = async () => {
+    if (!review) return
+    const text = gemMessage(question!, review.said, review.sec)
+    setReview({ ...review, ...((await copyText(text)) ? { copied: true, manual: undefined } : { copied: false, manual: text }) })
   }
   const switchTab = (t: typeof tab) => {
     setTab(t)
@@ -186,8 +193,16 @@ export function SpeakOut({ mode, episode, onExit, startTab = 'prompts' }: { mode
             </div>
           )}
           {review.error && <p className="notice notice-bad">{review.error}</p>}
+          {review.copied && <p className="notice notice-ok" role="status">Copiado. Cole na sua Gem do Gemini. O bloco que ela devolver no fim você cola em Treino › Aulas com Gemini › Colar resultado.</p>}
+          {review.manual && (
+            <>
+              <p className="notice" role="status">Não consegui copiar sozinho. Selecione o texto abaixo e copie.</p>
+              <textarea className="text-input lesson-text" readOnly value={review.manual} rows={4} onFocus={(e) => e.target.select()} aria-label="Texto para a Gem" />
+            </>
+          )}
           <footer className="answer-bar">
-            {!review.fb && (
+            <button className="btn btn-lg btn-block" onClick={toGem}>Copiar para a Gem</button>
+            {key && !review.fb && (
               <button className="btn btn-lg btn-block" onClick={askCoach} disabled={review.loading}>{review.loading ? 'Corrigindo…' : 'Corrigir com Gemini'}</button>
             )}
             <button className="btn btn-primary btn-lg btn-block" onClick={next}>Próximo <kbd>Enter</kbd></button>
@@ -211,7 +226,7 @@ export function SpeakOut({ mode, episode, onExit, startTab = 'prompts' }: { mode
           <p className="eyebrow">Diário falado · até 1 min 30</p>
           <p className="card-en">{DIARY_Q}</p>
           <p className="muted">Fale sobre o seu dia sem parar para pensar em português. Depois o Gemini mostra a versão natural e as frases que valem guardar.</p>
-          {!listen && <p className="notice">{sttAvailable() ? 'Para a correção, coloque a chave do Gemini em Ajustes. O tempo de fala conta mesmo assim.' : 'Este navegador não reconhece voz, então não há correção. O tempo de fala conta mesmo assim.'}</p>}
+          {!listen && <p className="notice">Este navegador não reconhece voz, então não há transcrição para corrigir. Use o Chrome. O tempo de fala conta mesmo assim.</p>}
           <Turn limit={90} listen={listen} onDone={turnDone} />
         </section>
       ) : (
