@@ -16,7 +16,7 @@ const clock = (s: number) => {
 const ROUNDS = [240, 180, 120] // 4/3/2 (Nation & Maurice)
 
 /** A timed speaking turn. M starts/stops; calls onDone once with the seconds spoken (and the transcript when listening). */
-function Turn({ limit, listen, onDone, autoStartIn }: { limit: number; listen: boolean; onDone: (sec: number, said: string) => void; autoStartIn?: number }) {
+export function Turn({ limit, listen, onDone, autoStartIn }: { limit: number; listen: boolean; onDone: (sec: number, said: string) => void; autoStartIn?: number }) {
   const [start, setStart] = useState<number | null>(null)
   const [now, setNow] = useState(0)
   const [wait, setWait] = useState(autoStartIn ?? 0)

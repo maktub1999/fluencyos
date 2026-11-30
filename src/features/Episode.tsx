@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { compareWords, type Comparison } from '../core/dictation'
 import { EPISODES, minedCard, type Episode } from '../core/episodes'
 import { newStudyCard } from '../core/srs'
@@ -9,31 +9,46 @@ import { ttsAvailable } from '../speech/tts'
 import { useHotkeys } from '../ui/useHotkeys'
 import { usePlayer } from './usePlayer'
 import { Explain } from './Explain'
+import { Turn } from './SpeakOut'
+import { advanceCycle, cycleDone, hardLines, startCycle, type Cycle } from '../core/cycle'
+import { retellMessage } from '../core/lesson'
+import { copyText } from '../ui/copy'
+import { formatWhen } from './format'
 
-type Step = 'listen' | 'quiz' | 'dictation' | 'transcript' | 'shadow' | 'done'
+type Step = 'listen' | 'quiz' | 'dictation' | 'transcript' | 'shadow' | 'retell' | 'done'
 const STEPS: [Step, string][] = [
   ['listen', 'Ouvir'],
   ['quiz', 'Perguntas'],
   ['dictation', 'Ditado'],
   ['transcript', 'Transcript'],
   ['shadow', 'Shadowing'],
+  ['retell', 'Reconto'],
+]
+// A spaced review drills only the hard lines, then retells.
+const REVIEW_STEPS: [Step, string][] = [
+  ['listen', 'Ouvir'],
+  ['shadow', 'Frases difíceis'],
+  ['retell', 'Reconto'],
 ]
 const SPEEDS = [0.8, 1, 1.25, 1.5]
 const pct = (x: number) => `${Math.round(x * 100)}%`
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0)
 
-export function EpisodeView({ id, onExit }: { id: string; onExit: () => void }) {
+export function EpisodeView({ id, onExit, review }: { id: string; onExit: () => void; review?: boolean }) {
   const ep = EPISODES.find((e) => e.id === id) ?? EPISODES[0]
   const [step, setStep] = useState<Step>('listen')
   const [rate, setRate] = useState(1)
   const [comp, setComp] = useState(0)
   const [dict, setDict] = useState<number[]>([])
   const [shadow, setShadow] = useState<number[]>([])
+  const [loop, setLoop] = useState<Cycle | null>(null)
+  const steps = review ? REVIEW_STEPS : STEPS
   const player = usePlayer(rate)
   const cycle = () => setRate((r) => SPEEDS[(SPEEDS.indexOf(r) + 1) % SPEEDS.length])
 
   useEffect(() => {
     getMeta('rate', 1).then((r) => setRate(SPEEDS.includes(r) ? r : 1))
+    getMeta<Cycle | null>(`cycle:${ep.id}`, null).then(setLoop)
   }, [])
 
   const go = (s: Step) => {
@@ -43,7 +58,8 @@ export function EpisodeView({ id, onExit }: { id: string; onExit: () => void }) 
 
   useHotkeys({ Escape: onExit, s: cycle })
 
-  const stepIdx = STEPS.findIndex(([s]) => s === step)
+  const stepIdx = steps.findIndex(([s]) => s === step)
+  if (review && !loop) return <div className="focus" />
 
   return (
     <div className="focus">
@@ -52,7 +68,7 @@ export function EpisodeView({ id, onExit }: { id: string; onExit: () => void }) 
           <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
         <ol className="steps" aria-label="Etapas">
-          {STEPS.map(([s, label], i) => (
+          {steps.map(([s, label], i) => (
             <li key={s} className={i < stepIdx || step === 'done' ? 'is-done' : i === stepIdx ? 'is-now' : ''}>
               <span>{label}</span>
             </li>
@@ -64,18 +80,19 @@ export function EpisodeView({ id, onExit }: { id: string; onExit: () => void }) 
       </header>
 
       <div className="ep-head">
-        <p className="eyebrow">{ep.level} · {ep.topic}</p>
+        <p className="eyebrow">{review && loop ? `Revisão ${loop.stage + 1} de 6 · ` : ''}{ep.level} · {ep.topic}</p>
         <h1>{ep.title}</h1>
       </div>
 
       {!ttsAvailable() && <p className="notice">Áudio indisponível neste navegador. Use Chrome, Edge ou Safari para os episódios.</p>}
 
-      {step === 'listen' && <Listen ep={ep} player={player} onNext={() => go('quiz')} />}
+      {step === 'listen' && <Listen ep={ep} player={player} next={review ? 'Já ouvi — frases difíceis' : 'Já ouvi — responder perguntas'} onNext={() => go(review ? 'shadow' : 'quiz')} />}
       {step === 'quiz' && <Quiz ep={ep} onNext={(score) => { setComp(score); go('dictation') }} />}
       {step === 'dictation' && <Dictation ep={ep} rate={rate} player={player} onNext={(scores) => { setDict(scores); go('transcript') }} />}
       {step === 'transcript' && <Transcript ep={ep} player={player} onNext={() => go('shadow')} />}
-      {step === 'shadow' && <Shadow ep={ep} player={player} onNext={(scores) => { setShadow(scores); go('done') }} />}
-      {step === 'done' && <Done ep={ep} comp={comp} dict={avg(dict)} shadow={shadow.length ? avg(shadow) : null} onExit={onExit} />}
+      {step === 'shadow' && <Shadow ep={ep} idx={review ? loop!.hard : ep.shadow} player={player} onNext={(scores) => { setShadow(scores); go('retell') }} />}
+      {step === 'retell' && <Retell ep={ep} player={player} onNext={() => go('done')} />}
+      {step === 'done' && (review ? <ReviewDone ep={ep} cycle={loop!} shadow={shadow} onExit={onExit} /> : <Done ep={ep} comp={comp} dict={dict} shadow={shadow} onExit={onExit} />)}
     </div>
   )
 }
@@ -83,7 +100,7 @@ export function EpisodeView({ id, onExit }: { id: string; onExit: () => void }) 
 type Player = ReturnType<typeof usePlayer>
 const all = (ep: Episode) => ep.lines.map((_, i) => i)
 
-function Listen({ ep, player, onNext }: { ep: Episode; player: Player; onNext: () => void }) {
+function Listen({ ep, player, next, onNext }: { ep: Episode; player: Player; next: string; onNext: () => void }) {
   const toggle = () => (player.playing !== null ? player.stop() : player.play(ep.lines, all(ep)))
   useHotkeys({ Space: toggle, Enter: onNext, r: () => player.play(ep.lines, all(ep)) })
   const line = player.playing !== null ? ep.lines[player.playing] : null
@@ -99,7 +116,7 @@ function Listen({ ep, player, onNext }: { ep: Episode; player: Player; onNext: (
       </button>
       <p className="tnum muted small speaking">{line ? `${line.name} · fala ${player.playing! + 1} de ${ep.lines.length}` : `${ep.lines.length} falas`}</p>
       <footer className="answer-bar">
-        <button className="btn btn-primary btn-lg btn-block" onClick={onNext}>Já ouvi — responder perguntas <kbd>Enter</kbd></button>
+        <button className="btn btn-primary btn-lg btn-block" onClick={onNext}>{next} <kbd>Enter</kbd></button>
       </footer>
     </section>
   )
@@ -285,12 +302,12 @@ function Transcript({ ep, player, onNext }: { ep: Episode; player: Player; onNex
 
 type Take = { state: 'idle' | 'recording' | 'result'; heard?: Comparison; url?: string; error?: string }
 
-function Shadow({ ep, player, onNext }: { ep: Episode; player: Player; onNext: (scores: number[]) => void }) {
+function Shadow({ ep, idx, player, onNext }: { ep: Episode; idx: number[]; player: Player; onNext: (scores: number[]) => void }) {
   const [k, setK] = useState(0)
   const [take, setTake] = useState<Take>({ state: 'idle' })
   const [scores, setScores] = useState<number[]>([])
   const stopRef = useRef<(() => void) | null>(null)
-  const i = ep.shadow[k]
+  const i = idx[k]
   const line = ep.lines[i]
   const canStt = sttAvailable()
   const canRec = recordingAvailable()
@@ -334,7 +351,7 @@ function Shadow({ ep, player, onNext }: { ep: Episode; player: Player; onNext: (
     const next = [...scores, score]
     setScores(next)
     if (take.url) URL.revokeObjectURL(take.url)
-    if (k + 1 < ep.shadow.length) {
+    if (k + 1 < idx.length) {
       setK(k + 1)
       setTake({ state: 'idle' })
     } else onNext(next)
@@ -350,7 +367,7 @@ function Shadow({ ep, player, onNext }: { ep: Episode; player: Player; onNext: (
 
   return (
     <section className="ep-body center">
-      <p className="muted">Ouça, depois repita junto, copiando ritmo e entonação. <span className="tnum">{k + 1}/{ep.shadow.length}</span></p>
+      <p className="muted">Ouça, depois repita junto, copiando ritmo e entonação. <span className="tnum">{k + 1}/{idx.length}</span></p>
       <p className="card-en shadow-line">{line.en}</p>
       {!canStt && <p className="notice">Este navegador não reconhece voz. Grave, compare com o original e avalie você mesmo.</p>}
       {take.error && <p className="notice notice-bad">{take.error}</p>}
@@ -381,7 +398,7 @@ function Shadow({ ep, player, onNext }: { ep: Episode; player: Player; onNext: (
           </div>
         ) : (
           <button className="btn btn-primary btn-lg btn-block" disabled={take.state !== 'result'} onClick={() => take.heard && accept(take.heard.score)}>
-            {take.state === 'result' ? (k + 1 < ep.shadow.length ? 'Próxima frase' : 'Concluir episódio') : 'Grave para continuar'} {take.state === 'result' && <kbd>Enter</kbd>}
+            {take.state === 'result' ? (k + 1 < idx.length ? 'Próxima frase' : 'Ir para o reconto') : 'Grave para continuar'} {take.state === 'result' && <kbd>Enter</kbd>}
           </button>
         )}
       </footer>
@@ -389,23 +406,91 @@ function Shadow({ ep, player, onNext }: { ep: Episode; player: Player; onNext: (
   )
 }
 
-function Done({ ep, comp, dict, shadow, onExit }: { ep: Episode; comp: number; dict: number; shadow: number | null; onExit: () => void }) {
-  useEffect(() => {
-    setMeta(`episode:${ep.id}`, { at: Date.now(), comp, dict, shadow })
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+function Retell({ ep, player, onNext }: { ep: Episode; player: Player; onNext: () => void }) {
+  const [res, setRes] = useState<{ said: string; sec: number; copied?: boolean; manual?: string } | null>(null)
+  const done = async (sec: number, said: string) => {
+    await bumpLog({ speakSec: sec, prompts: sec >= 10 ? 1 : 0 })
+    navigator.vibrate?.(8)
+    if (said.trim()) setRes({ said, sec })
+    else onNext()
+  }
+  const toGem = async () => {
+    if (!res) return
+    const text = retellMessage(ep.title, ep.lines, res.said, res.sec)
+    setRes({ ...res, ...((await copyText(text)) ? { copied: true, manual: undefined } : { copied: false, manual: text }) })
+  }
+  useHotkeys({ Enter: () => res && onNext() })
+
+  if (!res)
+    return (
+      <section className="ep-body center">
+        <p className="muted">Conte a história com as suas palavras, em até 1 minuto. Se quiser, ouça de novo sem ler antes.</p>
+        <button className="btn" onClick={() => (player.playing !== null ? player.stop() : player.play(ep.lines, all(ep)))}>
+          {player.playing !== null ? 'Parar o áudio' : 'Ouvir de novo sem ler'}
+        </button>
+        {!sttAvailable() && <p className="notice">Este navegador não transcreve a fala. O tempo falado conta mesmo assim.</p>}
+        <Turn limit={60} listen={sttAvailable()} onDone={done} />
+      </section>
+    )
+  return (
+    <section className="ep-body">
+      <div className="dict-result">
+        <p className="eyebrow tnum">Seu reconto · {res.sec} s</p>
+        <p lang="en">{res.said}</p>
+      </div>
+      <p className="small muted">A Gem compara com o diálogo original: o que ficou natural, as ideias que faltaram e os blocos para usar de novo.</p>
+      <button className="btn" onClick={toGem}>Copiar para a Gem</button>
+      {res.copied && <p className="notice notice-ok" role="status">Copiado. Cole na sua Gem do Gemini.</p>}
+      {res.manual && <textarea className="text-input lesson-text" readOnly value={res.manual} rows={4} onFocus={(e) => e.target.select()} aria-label="Texto para a Gem" />}
+      <footer className="answer-bar">
+        <button className="btn btn-primary btn-lg btn-block" onClick={onNext}>Concluir <kbd>Enter</kbd></button>
+      </footer>
+    </section>
+  )
+}
+
+function Finish({ title, children, onExit }: { title: string; children: ReactNode; onExit: () => void }) {
   useHotkeys({ Enter: onExit })
   return (
     <div className="finish">
       <div className="finish-mark" aria-hidden>
         <svg viewBox="0 0 24 24" width={28} height={28} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
       </div>
-      <h1>Episódio concluído</h1>
-      <div className="stat-row three tnum">
-        <div className="stat"><b>{pct(comp)}</b><span>compreensão</span></div>
-        <div className="stat"><b>{pct(dict)}</b><span>ditado</span></div>
-        <div className="stat"><b>{shadow === null ? '—' : pct(shadow)}</b><span>shadowing</span></div>
-      </div>
+      <h1>{title}</h1>
+      {children}
       <button className="btn btn-primary btn-lg" onClick={onExit}>Voltar <kbd>Enter</kbd></button>
     </div>
+  )
+}
+
+function Done({ ep, comp, dict, shadow, onExit }: { ep: Episode; comp: number; dict: number[]; shadow: number[]; onExit: () => void }) {
+  const sh = shadow.length ? avg(shadow) : null
+  useEffect(() => {
+    const now = Date.now()
+    setMeta(`episode:${ep.id}`, { at: now, comp, dict: avg(dict), shadow: sh })
+    setMeta(`cycle:${ep.id}`, startCycle(now, hardLines(ep, dict, shadow)))
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <Finish title="Episódio concluído" onExit={onExit}>
+      <div className="stat-row three tnum">
+        <div className="stat"><b>{pct(comp)}</b><span>compreensão</span></div>
+        <div className="stat"><b>{pct(avg(dict))}</b><span>ditado</span></div>
+        <div className="stat"><b>{sh === null ? '—' : pct(sh)}</b><span>shadowing</span></div>
+      </div>
+      <p className="muted">Primeira revisão em 6 horas, com as frases que você errou. Ela aparece em Hoje.</p>
+    </Finish>
+  )
+}
+
+function ReviewDone({ ep, cycle, shadow, onExit }: { ep: Episode; cycle: Cycle; shadow: number[]; onExit: () => void }) {
+  const [next] = useState(() => advanceCycle(cycle, Date.now()))
+  useEffect(() => {
+    setMeta(`cycle:${ep.id}`, next)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <Finish title={cycleDone(next) ? 'Ciclo completo!' : `Revisão ${next.stage} de 6 feita`} onExit={onExit}>
+      {shadow.length > 0 && <p className="tnum muted">Frases difíceis: {pct(avg(shadow))}</p>}
+      <p className="muted">{cycleDone(next) ? 'Você revisou este episódio 6 vezes em 28 dias.' : `Próxima revisão ${formatWhen(new Date(next.due))}.`}</p>
+    </Finish>
   )
 }

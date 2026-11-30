@@ -5,19 +5,21 @@ import { Ring } from '../ui/Ring'
 import { CountUp } from '../ui/CountUp'
 import { Confetti } from '../ui/Confetti'
 import { nextDue } from '../core/srs'
-import type { Episode } from '../core/episodes'
-import { computeToday, getLogs, getMeta, setMeta } from '../data/db'
+import { EPISODES, type Episode } from '../core/episodes'
+import { dueCycles, type Cycle } from '../core/cycle'
+import { computeToday, getLogs, getMeta, getPrefixed, setMeta } from '../data/db'
 import { formatWhen } from './format'
 import { useHotkeys } from '../ui/useHotkeys'
 
-type State = Awaited<ReturnType<typeof computeToday>> & { streak: number; placed: boolean; doneDays: number }
+type State = Awaited<ReturnType<typeof computeToday>> & { streak: number; placed: boolean; doneDays: number; cycles: Record<string, Cycle> }
 interface Item { key: 'review' | 'episode' | 'speak'; name: string; sub: string; meta: string; done: boolean; go: () => void }
 
 const LEFT = { review: 'a revisão', episode: 'o episódio', speak: 'o Speak Out' }
 
-export function Today({ onReview, onEpisode, onSpeak, onPlacement }: {
+export function Today({ onReview, onEpisode, onEpisodeReview, onSpeak, onPlacement }: {
   onReview: (limit: number | undefined) => void
   onEpisode: (id: string) => void
+  onEpisodeReview: (id: string) => void
   onSpeak: (mode: Mode, episode: Episode) => void
   onPlacement: () => void
 }) {
@@ -35,6 +37,7 @@ export function Today({ onReview, onEpisode, onSpeak, onPlacement }: {
         streak: streak(days, new Date()).current,
         placed: (await getMeta<unknown[]>('placements', [])).length > 0,
         doneDays: Object.values(days).filter(Boolean).length,
+        cycles: await getPrefixed<Cycle>('cycle:'),
       })
     })()
   }, [reload])
@@ -132,6 +135,31 @@ export function Today({ onReview, onEpisode, onSpeak, onPlacement }: {
             ))}
           </ol>
           {s.mode === 'quick' && <p className="small">O modo 15 min mantém o seu streak. O episódio fica para amanhã.</p>}
+        </section>
+      )}
+
+      {s && dueCycles(s.cycles, now.getTime()).length > 0 && (
+        <section className="panel">
+          <div className="panel-head">
+            <div>
+              <h2>Revisar episódios</h2>
+              <p className="muted small">Ouvir sem ler, repetir as frases que você errou e recontar. ~5 min cada.</p>
+            </div>
+          </div>
+          <ul className="list">
+            {dueCycles(s.cycles, now.getTime()).map((id) => {
+              const e = EPISODES.find((x) => x.id === id)
+              return e && (
+                <li key={id}>
+                  <button className="list-row" onClick={() => onEpisodeReview(id)}>
+                    <span className="list-dot" />
+                    <span className="list-main"><span>{e.title}</span><span className="small">{s.cycles[id].hard.length} frases difíceis</span></span>
+                    <span className="list-meta tnum">{s.cycles[id].stage + 1}/6</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
         </section>
       )}
 

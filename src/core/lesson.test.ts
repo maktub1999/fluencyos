@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { GEM_INSTRUCTIONS, LESSON_TYPES, buildPrompt, gemMessage, lessonId, parseLesson } from './lesson'
+import { GEM_INSTRUCTIONS, LESSON_TYPES, buildPrompt, gemMessage, retellMessage, lessonId, parseLesson } from './lesson'
 
 const block = (o: object) => `FLUENCYOS-LESSON ${JSON.stringify(o)}`
 const base = { type: 'conversation', minutes: 25, speakingMinutes: 18, phrases: [{ en: 'I was wondering if', pt: 'eu estava pensando se' }], levels: { speaking: 'B1' }, mistakes: ['said "I am agree"'], summary: 'Talked about work.' }
@@ -62,5 +62,13 @@ describe('Gem for Speak Out', () => {
 
   it('packs the question and the transcript', () => {
     expect(gemMessage('What did you do today?', '  i went to work  ', 42)).toBe('Question: What did you do today?\nMy answer (42 s, automatic transcript): i went to work')
+  })
+
+  it('packs the original dialogue with the retelling', () => {
+    const m = retellMessage('At the cafe', [{ name: 'Ana', en: 'Hi there.' }, { name: 'Ben', en: 'Hey!' }], ' she said hi ', 30)
+    expect(m).toContain('"At the cafe"')
+    expect(m).toContain('Ana: Hi there.\nBen: Hey!')
+    expect(m).toContain('My retelling (30 s, automatic transcript): she said hi\n')
+    expect(m).toContain('Ideias que faltaram')
   })
 })

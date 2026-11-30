@@ -85,6 +85,10 @@ Don't put recognition errors in "mistakes".`
 export const gemMessage = (question: string, said: string, sec: number) =>
   `Question: ${question}\nMy answer (${sec} s, automatic transcript): ${said.trim()}`
 
+/** A retelling of an episode, with the original dialogue so the Gem can compare. */
+export const retellMessage = (title: string, lines: { name: string; en: string }[], said: string, sec: number) =>
+  `Retelling exercise. I listened to the dialogue "${title}" and retold it in my own words.\n\nOriginal dialogue:\n${lines.map((l) => `${l.name}: ${l.en}`).join('\n')}\n\nMy retelling (${sec} s, automatic transcript): ${said.trim()}\n\nAlso add a section "Ideias que faltaram" (main points of the dialogue I left out), and take the "Para usar de novo" chunks from the original dialogue.`
+
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 const mins = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(240, Math.max(0, Math.round(v))) : 0)
 const level = (v: unknown) => {

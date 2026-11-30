@@ -23,7 +23,7 @@ import { gistToken, pushGist, remoteNewer } from './data/gist'
 type Focus =
   | null
   | { kind: 'review'; limit?: number }
-  | { kind: 'episode'; id: string }
+  | { kind: 'episode'; id: string; review?: boolean }
   | { kind: 'lab' }
   | { kind: 'speak'; mode: Mode; episode: Episode; diary?: boolean }
   | { kind: 'placement' }
@@ -67,7 +67,7 @@ export default function App() {
     return (
       <Suspense fallback={null}>
         {focus.kind === 'review' && <Review onExit={exit} limit={focus.limit} />}
-        {focus.kind === 'episode' && <EpisodeView key={focus.id} id={focus.id} onExit={exit} />}
+        {focus.kind === 'episode' && <EpisodeView key={focus.id} id={focus.id} review={focus.review} onExit={exit} />}
         {focus.kind === 'lab' && <Lab onExit={exit} />}
         {focus.kind === 'speak' && <SpeakOut mode={focus.mode} episode={focus.episode} onExit={exit} startTab={focus.diary ? 'diary' : 'prompts'} />}
         {focus.kind === 'placement' && <Placement onExit={exit} />}
@@ -88,6 +88,7 @@ export default function App() {
           <Today
             onReview={(limit) => setFocus({ kind: 'review', limit })}
             onEpisode={openEpisode}
+            onEpisodeReview={(id) => setFocus({ kind: 'episode', id, review: true })}
             onSpeak={(mode, episode) => setFocus({ kind: 'speak', mode, episode })}
             onPlacement={openPlacement}
           />
