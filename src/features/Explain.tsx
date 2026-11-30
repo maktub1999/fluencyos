@@ -39,7 +39,7 @@ export function Explain({ en, pt, onClose }: { en: string; pt: string; onClose: 
           <button className="icon-btn" onClick={() => speak(en)} aria-label="Ouvir a frase">🔊</button>
           <button className="icon-btn" onClick={onClose} aria-label="Fechar (Esc)">✕</button>
         </div>
-        <p><b>Natural:</b> {pt}{e?.lit && <><br /><span className="muted">Literal: {e.lit}</span></>}</p>
+        {(pt || e?.lit) && <p>{pt && <><b>Natural:</b> {pt}</>}{e?.lit && <><br /><span className="muted">Literal: {e.lit}</span></>}</p>}
 
         {e === undefined && <p className="muted">Carregando…</p>}
         {e === null && (

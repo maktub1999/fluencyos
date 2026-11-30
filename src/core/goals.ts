@@ -15,7 +15,7 @@ export const missionFor = (d: Date) => {
 }
 
 export type DayStatus = 'quick' | 'full'
-export interface DayLog { mined: number; speakSec: number; prompts: number; status?: DayStatus }
+export interface DayLog { mined: number; speakSec: number; prompts: number; listenSec?: number; status?: DayStatus }
 export type Mode = 'full' | 'quick'
 
 /** Daily review limit per mode, so a pile of overdue cards can't eat the whole day. */

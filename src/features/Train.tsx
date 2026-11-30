@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { EPISODES, PATTERNS, pickEpisode, type Episode, type EpisodeResult } from '../core/episodes'
 import { getEpisodeResults } from '../data/db'
 import { GeminiLessons } from './GeminiLessons'
+import { MyTexts } from './MyTexts'
 
-export function Train({ onEpisode, onLab, onTalk, onDiary }: { onEpisode: (id: string) => void; onLab: () => void; onTalk: () => void; onDiary: (episode: Episode) => void }) {
+export function Train({ onEpisode, onLab, onTalk, onDiary, onSounds, onText }: { onEpisode: (id: string) => void; onLab: () => void; onTalk: () => void; onDiary: (episode: Episode) => void; onSounds: () => void; onText: (ep: Episode) => void }) {
   const [results, setResults] = useState<Record<string, EpisodeResult> | null>(null)
   useEffect(() => {
     getEpisodeResults().then(setResults)
@@ -56,6 +57,18 @@ export function Train({ onEpisode, onLab, onTalk, onDiary }: { onEpisode: (id: s
           <button className="btn" onClick={onLab}>Abrir</button>
         </div>
       </section>
+
+      <section className="panel">
+        <div className="panel-head">
+          <div>
+            <h2>Pares de sons</h2>
+            <p className="muted small">Ouça e diga qual foi: ship/sheep, think/sink, can/can't, -ed… os sons que o brasileiro confunde.</p>
+          </div>
+          <button className="btn" onClick={onSounds}>Abrir</button>
+        </div>
+      </section>
+
+      <MyTexts onOpen={onText} />
 
       <section className="panel">
         <div className="panel-head">

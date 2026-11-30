@@ -54,11 +54,11 @@ export const getLogs = () => getPrefixed<DayLog>('log:')
 const EMPTY_LOG: DayLog = { mined: 0, speakSec: 0, prompts: 0 }
 
 /** Adds to today's activity log in one transaction. */
-export const bumpLog = (add: Partial<Record<'mined' | 'speakSec' | 'prompts', number>>, now = new Date()) =>
+export const bumpLog = (add: Partial<Record<'mined' | 'speakSec' | 'prompts' | 'listenSec', number>>, now = new Date()) =>
   db.transaction('rw', db.meta, async () => {
     const key = `log:${dayKey(now)}`
     const log = { ...EMPTY_LOG, ...((await db.meta.get(key))?.value as DayLog | undefined) }
-    for (const [k, n] of Object.entries(add)) log[k as keyof typeof add] += n
+    for (const [k, n] of Object.entries(add)) log[k as keyof typeof add] = (log[k as keyof typeof add] ?? 0) + n
     await db.meta.put({ key, value: log })
   })
 

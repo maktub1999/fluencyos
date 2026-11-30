@@ -17,13 +17,15 @@ const Lab = lazy(() => import('./features/Lab').then((m) => ({ default: m.Lab })
 const SpeakOut = lazy(() => import('./features/SpeakOut').then((m) => ({ default: m.SpeakOut })))
 const Placement = lazy(() => import('./features/Placement').then((m) => ({ default: m.Placement })))
 const Theory = lazy(() => import('./features/Theory').then((m) => ({ default: m.Theory })))
+const Sounds = lazy(() => import('./features/Sounds').then((m) => ({ default: m.Sounds })))
 const FreeTalk = lazy(() => import('./features/FreeTalk').then((m) => ({ default: m.FreeTalk })))
 import { gistToken, pushGist, remoteNewer } from './data/gist'
 
 type Focus =
   | null
   | { kind: 'review'; limit?: number }
-  | { kind: 'episode'; id: string; review?: boolean }
+  | { kind: 'episode'; id: string; review?: boolean; custom?: Episode }
+  | { kind: 'sounds' }
   | { kind: 'lab' }
   | { kind: 'speak'; mode: Mode; episode: Episode; diary?: boolean }
   | { kind: 'placement' }
@@ -67,11 +69,12 @@ export default function App() {
     return (
       <Suspense fallback={null}>
         {focus.kind === 'review' && <Review onExit={exit} limit={focus.limit} />}
-        {focus.kind === 'episode' && <EpisodeView key={focus.id} id={focus.id} review={focus.review} onExit={exit} />}
+        {focus.kind === 'episode' && <EpisodeView key={focus.id} id={focus.id} review={focus.review} custom={focus.custom} onExit={exit} />}
         {focus.kind === 'lab' && <Lab onExit={exit} />}
         {focus.kind === 'speak' && <SpeakOut mode={focus.mode} episode={focus.episode} onExit={exit} startTab={focus.diary ? 'diary' : 'prompts'} />}
         {focus.kind === 'placement' && <Placement onExit={exit} />}
         {focus.kind === 'talk' && <FreeTalk onExit={exit} />}
+        {focus.kind === 'sounds' && <Sounds onExit={exit} />}
       </Suspense>
     )
 
@@ -93,7 +96,7 @@ export default function App() {
             onPlacement={openPlacement}
           />
         )}
-        {tab === 'train' && <Train onEpisode={openEpisode} onLab={() => setFocus({ kind: 'lab' })} onTalk={() => setFocus({ kind: 'talk' })} onDiary={(episode) => setFocus({ kind: 'speak', mode: 'full', episode, diary: true })} />}
+        {tab === 'train' && <Train onEpisode={openEpisode} onLab={() => setFocus({ kind: 'lab' })} onTalk={() => setFocus({ kind: 'talk' })} onSounds={() => setFocus({ kind: 'sounds' })} onText={(ep) => setFocus({ kind: 'episode', id: ep.id, custom: ep })} onDiary={(episode) => setFocus({ kind: 'speak', mode: 'full', episode, diary: true })} />}
         {tab === 'theory' && <Suspense fallback={null}><Theory /></Suspense>}
         {tab === 'progress' && <Progress onPlacement={openPlacement} />}
         {tab === 'settings' && <Settings onDataChanged={() => setVersion((v) => v + 1)} />}

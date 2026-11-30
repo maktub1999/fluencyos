@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { copyText } from '../ui/copy'
-import { GEM_INSTRUCTIONS, LESSON_TYPES, buildPrompt, parseLesson, type Lesson, type LessonType } from '../core/lesson'
+import { GEM_INSTRUCTIONS, LESSON_TYPES, SCENARIOS, buildPrompt, parseLesson, type Lesson, type LessonType } from '../core/lesson'
 import { missionFor, trackPosition } from '../core/goals'
 import type { PlacementResult } from '../core/placement'
 import { db, getLogs, getMeta, importLesson } from '../data/db'
@@ -69,6 +69,15 @@ export function GeminiLessons() {
         ))}
       </div>
       <p className="small">{LESSON_TYPES.find((t) => t.id === type)!.desc}</p>
+      {type === 'roleplay' && (
+        <label className="field">
+          <span className="small">Cenário</span>
+          <select className="text-input" value={topic} onChange={(e) => setTopic(e.target.value)}>
+            <option value="">O Gemini escolhe</option>
+            {SCENARIOS.map(([pt, en]) => <option key={en} value={en}>{pt}</option>)}
+          </select>
+        </label>
+      )}
       <label className="field">
         <span className="small">Tema (opcional)</span>
         <input className="text-input" value={topic} maxLength={80} placeholder="ex.: entrevista de emprego, viagem" onChange={(e) => setTopic(e.target.value)} />

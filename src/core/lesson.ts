@@ -7,6 +7,40 @@ export const LESSON_TYPES: { id: LessonType; label: string; desc: string }[] = [
   { id: 'class', label: 'Aula', desc: 'Explica um ponto e passa exercícios.' },
 ]
 
+/** Ready-made role-play situations: Portuguese label, English topic for the prompt. */
+export const SCENARIOS: [string, string][] = [
+  ['Pedir num restaurante', 'ordering food at a restaurant and asking about the menu'],
+  ['Cafeteria', 'ordering coffee with special requests at a busy coffee shop'],
+  ['Check-in no hotel', 'checking in at a hotel, with a problem with the reservation'],
+  ['Imigração no aeroporto', 'answering questions at airport immigration'],
+  ['Voo atrasado', 'rebooking a cancelled flight at the airline desk'],
+  ['Pedir informação na rua', 'asking a stranger for directions in a city'],
+  ['Médico', 'describing symptoms to a doctor'],
+  ['Farmácia', 'buying medicine and asking the pharmacist for advice'],
+  ['Entrevista de emprego', 'a job interview for a position in my field'],
+  ['Reunião de trabalho', 'giving a status update and disagreeing politely in a team meeting'],
+  ['Small talk com colega', 'small talk with a coworker on Monday morning'],
+  ['Conhecer alguém numa festa', 'meeting someone new at a party'],
+  ['Alugar apartamento', 'asking a landlord about renting an apartment'],
+  ['Reclamar de um produto', 'returning a broken product and asking for a refund'],
+  ['Atendimento por telefone', 'calling customer service about a wrong charge on my bill'],
+  ['Loja de roupas', 'shopping for clothes and asking for another size'],
+  ['Supermercado', 'asking a supermarket employee where to find things'],
+  ['Táxi ou Uber', 'chatting with a taxi driver and giving directions'],
+  ['Alugar um carro', 'renting a car and understanding the insurance options'],
+  ['Banco', 'opening a bank account'],
+  ['Academia', 'signing up at a gym and asking about classes'],
+  ['Marcar um encontro', 'making plans with a friend and changing the time'],
+  ['Pedir um favor ao vizinho', 'asking a neighbor for a favor'],
+  ['Conversa sobre séries', 'talking about favorite TV shows and movies with a friend'],
+  ['Opinar num debate', 'a friendly debate: remote work vs. office work'],
+  ['Contar uma história engraçada', 'telling a friend about something funny that happened to me'],
+  ['Apresentação pessoal', 'introducing myself and my background in a new class'],
+  ['Pedir aumento', 'asking my manager for a raise'],
+  ['Barbeiro ou salão', 'explaining the haircut I want'],
+  ['Emergência', 'reporting a lost passport at the police station'],
+]
+
 export interface Lesson {
   type: LessonType
   minutes: number

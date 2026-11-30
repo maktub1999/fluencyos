@@ -26,7 +26,16 @@ export function pickEpisode(eps: Episode[], results: Record<string, EpisodeResul
   return eps.find((e) => !results[e.id]) ?? [...eps].sort((a, b) => results[a.id].at - results[b.id].at)[0]
 }
 
-export const minedCard = (ep: Episode, i: number): CardSeed => ({
+/** Turns pasted English text into a practice episode: one line per sentence, no quiz, no translations. */
+export function textToEpisode(id: string, title: string, text: string): Episode {
+  const sentences = text.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]*["')\]]*/g)?.map((x) => x.trim()).filter((x) => /[a-z]/i.test(x)).slice(0, 40) ?? []
+  const lines: Line[] = sentences.map((en, i) => ({ s: (i % 2) as 0 | 1, name: '', en, pt: '' }))
+  const long = lines.map((_, i) => i).filter((i) => lines[i].en.split(' ').length >= 4)
+  const spread = (n: number, from: number[]) => (from.length <= n ? from : Array.from({ length: n }, (_, k) => from[Math.floor((k * from.length) / n)]))
+  return { id, title: title.trim() || sentences[0]?.slice(0, 40) || 'Meu texto', level: 'Seu texto', topic: 'texto próprio', lines, questions: [], dictation: spread(5, long), shadow: spread(3, long.length ? long : lines.map((_, i) => i)) }
+}
+
+export const minedCard =(ep: Episode, i: number): CardSeed => ({
   id: `m-${ep.id}-${i}`,
   en: ep.lines[i].en,
   pt: ep.lines[i].pt,

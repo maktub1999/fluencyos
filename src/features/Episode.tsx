@@ -9,11 +9,13 @@ import { ttsAvailable } from '../speech/tts'
 import { useHotkeys } from '../ui/useHotkeys'
 import { usePlayer } from './usePlayer'
 import { Explain } from './Explain'
+import { Tokens } from '../ui/Tokens'
 import { Turn } from './SpeakOut'
 import { advanceCycle, cycleDone, hardLines, startCycle, type Cycle } from '../core/cycle'
 import { retellMessage } from '../core/lesson'
 import { copyText } from '../ui/copy'
 import { formatWhen } from './format'
+import { senseGroups } from '../core/chunks'
 
 type Step = 'listen' | 'quiz' | 'dictation' | 'transcript' | 'shadow' | 'retell' | 'done'
 const STEPS: [Step, string][] = [
@@ -31,25 +33,48 @@ const REVIEW_STEPS: [Step, string][] = [
   ['retell', 'Reconto'],
 ]
 const SPEEDS = [0.8, 1, 1.25, 1.5]
+// Shadowing speed ladder: a line climbs a step each time you get 80% or more.
+const LADDER = [0.75, 1, 1.15]
 const pct = (x: number) => `${Math.round(x * 100)}%`
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0)
 
-export function EpisodeView({ id, onExit, review }: { id: string; onExit: () => void; review?: boolean }) {
-  const ep = EPISODES.find((e) => e.id === id) ?? EPISODES[0]
+interface Resume { step: Step; comp: number; dict: number[]; shadow: number[] }
+
+export function EpisodeView({ id, onExit, review, custom }: { id: string; onExit: () => void; review?: boolean; custom?: Episode }) {
+  const ep = custom ?? EPISODES.find((e) => e.id === id) ?? EPISODES[0]
   const [step, setStep] = useState<Step>('listen')
   const [rate, setRate] = useState(1)
   const [comp, setComp] = useState(0)
   const [dict, setDict] = useState<number[]>([])
   const [shadow, setShadow] = useState<number[]>([])
   const [loop, setLoop] = useState<Cycle | null>(null)
-  const steps = review ? REVIEW_STEPS : STEPS
+  const [ready, setReady] = useState(Boolean(review)) // false until a saved position is restored
+  const [resumed, setResumed] = useState(false)
+  const steps = review ? REVIEW_STEPS : ep.questions.length ? STEPS : STEPS.filter(([s]) => s !== 'quiz')
   const player = usePlayer(rate)
   const cycle = () => setRate((r) => SPEEDS[(SPEEDS.indexOf(r) + 1) % SPEEDS.length])
 
   useEffect(() => {
     getMeta('rate', 1).then((r) => setRate(SPEEDS.includes(r) ? r : 1))
     getMeta<Cycle | null>(`cycle:${ep.id}`, null).then(setLoop)
+    if (!review)
+      getMeta<Resume | null>(`resume:${ep.id}`, null).then((r) => {
+        if (r && r.step !== 'listen' && r.step !== 'done') {
+          setComp(r.comp)
+          setDict(r.dict)
+          setShadow(r.shadow)
+          setStep(r.step)
+          setResumed(true)
+        }
+        setReady(true)
+      })
   }, [])
+
+  // Remember where you stopped, so a 5-minute gap in the day can pick it up.
+  useEffect(() => {
+    if (!ready || review) return
+    setMeta(`resume:${ep.id}`, step === 'listen' || step === 'done' ? null : { step, comp, dict, shadow })
+  }, [step, ready]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const go = (s: Step) => {
     player.stop()
@@ -59,7 +84,14 @@ export function EpisodeView({ id, onExit, review }: { id: string; onExit: () => 
   useHotkeys({ Escape: onExit, s: cycle })
 
   const stepIdx = steps.findIndex(([s]) => s === step)
-  if (review && !loop) return <div className="focus" />
+  if ((review && !loop) || !ready) return <div className="focus" />
+  const restart = () => {
+    setComp(0)
+    setDict([])
+    setShadow([])
+    setResumed(false)
+    go('listen')
+  }
 
   return (
     <div className="focus">
@@ -82,17 +114,18 @@ export function EpisodeView({ id, onExit, review }: { id: string; onExit: () => 
       <div className="ep-head">
         <p className="eyebrow">{review && loop ? `Revisão ${loop.stage + 1} de 6 · ` : ''}{ep.level} · {ep.topic}</p>
         <h1>{ep.title}</h1>
+        {resumed && step !== 'done' && <p className="small muted">Continuando de onde você parou. <button className="link-btn" onClick={restart}>Recomeçar</button></p>}
       </div>
 
       {!ttsAvailable() && <p className="notice">Áudio indisponível neste navegador. Use Chrome, Edge ou Safari para os episódios.</p>}
 
-      {step === 'listen' && <Listen ep={ep} player={player} next={review ? 'Já ouvi — frases difíceis' : 'Já ouvi — responder perguntas'} onNext={() => go(review ? 'shadow' : 'quiz')} />}
+      {step === 'listen' && <Listen ep={ep} player={player} next={review ? 'Já ouvi — frases difíceis' : 'Já ouvi — responder perguntas'} onNext={() => go(review ? 'shadow' : ep.questions.length ? 'quiz' : 'dictation')} />}
       {step === 'quiz' && <Quiz ep={ep} onNext={(score) => { setComp(score); go('dictation') }} />}
       {step === 'dictation' && <Dictation ep={ep} rate={rate} player={player} onNext={(scores) => { setDict(scores); go('transcript') }} />}
       {step === 'transcript' && <Transcript ep={ep} player={player} onNext={() => go('shadow')} />}
       {step === 'shadow' && <Shadow ep={ep} idx={review ? loop!.hard : ep.shadow} player={player} onNext={(scores) => { setShadow(scores); go('retell') }} />}
       {step === 'retell' && <Retell ep={ep} player={player} onNext={() => go('done')} />}
-      {step === 'done' && (review ? <ReviewDone ep={ep} cycle={loop!} shadow={shadow} onExit={onExit} /> : <Done ep={ep} comp={comp} dict={dict} shadow={shadow} onExit={onExit} />)}
+      {step === 'done' && (review ? <ReviewDone ep={ep} cycle={loop!} shadow={shadow} onExit={onExit} /> : <Done ep={ep} comp={comp} dict={dict} shadow={shadow} custom={Boolean(custom)} onExit={onExit} />)}
     </div>
   )
 }
@@ -151,16 +184,6 @@ function Quiz({ ep, onNext }: { ep: Episode; onNext: (score: number) => void }) 
         </button>
       </footer>
     </section>
-  )
-}
-
-function Tokens({ c }: { c: Comparison }) {
-  return (
-    <p className="tokens">
-      {c.tokens.map((t, i) => (
-        <span key={i} className={t.ok ? 'tok-ok' : 'tok-miss'}>{t.word}</span>
-      ))}
-    </p>
   )
 }
 
@@ -224,6 +247,7 @@ function Dictation({ ep, rate, player, onNext }: { ep: Episode; rate: number; pl
         {[1, 1.25, 1.5].map((r) => (
           <button key={r} type="button" className="chip chip-btn tnum" onClick={() => player.play(ep.lines, [i], r)}>{r}×</button>
         ))}
+        <button type="button" className="chip chip-btn" onClick={() => player.chunks(ep.lines[i], senseGroups(ep.lines[i].en), 0.9)}>Em blocos</button>
       </div>
       <p className="small hide-touch">Ctrl+Espaço ouve de novo · S alterna a velocidade fora do campo</p>
       {res && (
@@ -285,9 +309,11 @@ function Transcript({ ep, player, onNext }: { ep: Episode; player: Player; onNex
                 {showPt && <span className="script-pt">{l.pt}</span>}
               </button>
               <button className="mine" onClick={() => setExplain(i)} aria-label="Explicar a frase">💡</button>
-              <button className={`mine ${isMined ? 'is-mined' : ''}`} onClick={() => mine(i)} aria-label={isMined ? 'Já está no deck' : 'Adicionar ao deck'} disabled={isMined}>
-                {isMined ? '✓' : '+'}
-              </button>
+              {l.pt && (
+                <button className={`mine ${isMined ? 'is-mined' : ''}`} onClick={() => mine(i)} aria-label={isMined ? 'Já está no deck' : 'Adicionar ao deck'} disabled={isMined}>
+                  {isMined ? '✓' : '+'}
+                </button>
+              )}
             </li>
           )
         })}
@@ -306,15 +332,17 @@ function Shadow({ ep, idx, player, onNext }: { ep: Episode; idx: number[]; playe
   const [k, setK] = useState(0)
   const [take, setTake] = useState<Take>({ state: 'idle' })
   const [scores, setScores] = useState<number[]>([])
+  const [rung, setRung] = useState(0)
   const stopRef = useRef<(() => void) | null>(null)
   const i = idx[k]
+  const speed = LADDER[rung]
   const line = ep.lines[i]
   const canStt = sttAvailable()
   const canRec = recordingAvailable()
 
   useEffect(() => {
-    player.play(ep.lines, [i])
-  }, [k]) // eslint-disable-line react-hooks/exhaustive-deps
+    player.play(ep.lines, [i], speed)
+  }, [k, rung]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => () => stopRef.current?.(), [])
 
@@ -347,10 +375,17 @@ function Shadow({ ep, idx, player, onNext }: { ep: Episode; idx: number[]; playe
     setTake({ state: 'result', heard, url, error })
   }
 
-  const accept = (score: number) => {
+  // A good take climbs the ladder on the same line; otherwise (or at the top) the line is scored and we move on.
+  const accept = (score: number, skip = false) => {
+    if (take.url) URL.revokeObjectURL(take.url)
+    if (!skip && score >= 0.8 && rung < LADDER.length - 1) {
+      setRung(rung + 1)
+      setTake({ state: 'idle' })
+      return
+    }
     const next = [...scores, score]
     setScores(next)
-    if (take.url) URL.revokeObjectURL(take.url)
+    setRung(0)
     if (k + 1 < idx.length) {
       setK(k + 1)
       setTake({ state: 'idle' })
@@ -359,7 +394,7 @@ function Shadow({ ep, idx, player, onNext }: { ep: Episode; idx: number[]; playe
 
   useHotkeys({
     m: record,
-    r: () => player.play(ep.lines, [i]),
+    r: () => player.play(ep.lines, [i], speed),
     Enter: () => take.state === 'result' && take.heard && accept(take.heard.score),
   })
 
@@ -368,12 +403,17 @@ function Shadow({ ep, idx, player, onNext }: { ep: Episode; idx: number[]; playe
   return (
     <section className="ep-body center">
       <p className="muted">Ouça, depois repita junto, copiando ritmo e entonação. <span className="tnum">{k + 1}/{idx.length}</span></p>
+      <div className="speeds" aria-label="Escada de velocidade: acerte 80% para subir">
+        {LADDER.map((r, n) => <span key={r} className={`chip tnum ${n === rung ? 'is-on' : n < rung ? '' : 'chip-dim'}`}>{n < rung ? '✓ ' : ''}{r}×</span>)}
+      </div>
+      {rung > 0 && take.state === 'idle' && <p className="notice notice-ok" role="status">Boa! Agora a mesma frase em {speed}×.</p>}
       <p className="card-en shadow-line">{line.en}</p>
       {!canStt && <p className="notice">Este navegador não reconhece voz. Grave, compare com o original e avalie você mesmo.</p>}
       {take.error && <p className="notice notice-bad">{take.error}</p>}
 
       <div className="shadow-ctrls">
-        <button className="btn" onClick={() => player.play(ep.lines, [i])}>Ouvir original <kbd>R</kbd></button>
+        <button className="btn" onClick={() => player.play(ep.lines, [i], speed)}>Ouvir original <kbd>R</kbd></button>
+        <button className="btn" onClick={() => player.chunks(line, senseGroups(line.en), speed)}>Em blocos</button>
         {(canRec || canStt) && (
           <button className={`btn rec-btn ${take.state === 'recording' ? 'is-rec' : ''}`} onClick={record}>
             <span className="rec-dot" /> {take.state === 'recording' ? 'Parar' : take.state === 'result' ? 'Gravar de novo' : 'Gravar'} <kbd>M</kbd>
@@ -398,9 +438,10 @@ function Shadow({ ep, idx, player, onNext }: { ep: Episode; idx: number[]; playe
           </div>
         ) : (
           <button className="btn btn-primary btn-lg btn-block" disabled={take.state !== 'result'} onClick={() => take.heard && accept(take.heard.score)}>
-            {take.state === 'result' ? (k + 1 < idx.length ? 'Próxima frase' : 'Ir para o reconto') : 'Grave para continuar'} {take.state === 'result' && <kbd>Enter</kbd>}
+            {take.state !== 'result' ? 'Grave para continuar' : take.heard && take.heard.score >= 0.8 && rung < LADDER.length - 1 ? `Subir para ${LADDER[rung + 1]}×` : k + 1 < idx.length ? 'Próxima frase' : 'Ir para o reconto'} {take.state === 'result' && <kbd>Enter</kbd>}
           </button>
         )}
+        {rung > 0 && <button className="link-btn" onClick={() => accept(take.heard?.score ?? 0.8, true)}>Pular para a próxima frase</button>}
       </footer>
     </section>
   )
@@ -463,21 +504,22 @@ function Finish({ title, children, onExit }: { title: string; children: ReactNod
   )
 }
 
-function Done({ ep, comp, dict, shadow, onExit }: { ep: Episode; comp: number; dict: number[]; shadow: number[]; onExit: () => void }) {
+function Done({ ep, comp, dict, shadow, custom, onExit }: { ep: Episode; comp: number; dict: number[]; shadow: number[]; custom: boolean; onExit: () => void }) {
   const sh = shadow.length ? avg(shadow) : null
   useEffect(() => {
     const now = Date.now()
+    if (custom) return // own texts don't count as the day's episode and have no review cycle
     setMeta(`episode:${ep.id}`, { at: now, comp, dict: avg(dict), shadow: sh })
     setMeta(`cycle:${ep.id}`, startCycle(now, hardLines(ep, dict, shadow)))
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <Finish title="Episódio concluído" onExit={onExit}>
       <div className="stat-row three tnum">
-        <div className="stat"><b>{pct(comp)}</b><span>compreensão</span></div>
+        <div className="stat"><b>{ep.questions.length ? pct(comp) : '—'}</b><span>compreensão</span></div>
         <div className="stat"><b>{pct(avg(dict))}</b><span>ditado</span></div>
         <div className="stat"><b>{sh === null ? '—' : pct(sh)}</b><span>shadowing</span></div>
       </div>
-      <p className="muted">Primeira revisão em 6 horas, com as frases que você errou. Ela aparece em Hoje.</p>
+      {!custom && <p className="muted">Primeira revisão em 6 horas, com as frases que você errou. Ela aparece em Hoje.</p>}
     </Finish>
   )
 }

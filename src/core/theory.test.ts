@@ -1,5 +1,27 @@
 import { describe, expect, it } from 'vitest'
-import { TRACKS, type MapNode } from './theory'
+import { TRACKS, quizFrom, type MapNode } from './theory'
+
+describe('quizFrom', () => {
+  const map: MapNode = { en: 'up', pt: 'p', kids: [{ en: 'a', pt: 'A', kids: [{ en: 'a1', pt: 'A1' }, { en: 'a2', pt: 'A2' }] }, { en: 'b', pt: 'B' }, { en: 'c', pt: 'C' }] }
+
+  it('asks about leaves only, with the right answer among 3 distinct options', () => {
+    const qs = quizFrom(map, 4)
+    expect(qs).toHaveLength(4)
+    for (const q of qs) {
+      expect(['A1', 'A2', 'B', 'C']).toContain(q.q)
+      expect(new Set(q.options).size).toBe(3)
+      expect(q.options[q.answer].toUpperCase()).toBe(q.q)
+    }
+  })
+
+  it('gives no quiz when the map has fewer than 3 leaves', () => {
+    expect(quizFrom({ en: 'x', pt: 'x', kids: [{ en: 'y', pt: 'y' }, { en: 'z', pt: 'z' }] })).toEqual([])
+  })
+
+  it('works for every lesson', () => {
+    for (const l of TRACKS.flatMap((t) => t.lessons)) expect(quizFrom(l.map).length, l.id).toBeGreaterThanOrEqual(3)
+  })
+})
 
 const nodes = (n: MapNode): MapNode[] => [n, ...(n.kids ?? []).flatMap(nodes)]
 

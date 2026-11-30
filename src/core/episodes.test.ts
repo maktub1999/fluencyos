@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EPISODES, PATTERNS, minedCard, pickEpisode, type EpisodeResult } from './episodes'
+import { EPISODES, PATTERNS, minedCard, pickEpisode, textToEpisode, type EpisodeResult } from './episodes'
 
 const done = (at: number): EpisodeResult => ({ at, comp: 1, dict: 1, shadow: null })
 
@@ -40,5 +40,23 @@ describe('content', () => {
   it('has 20 connected-speech patterns with 3 examples each', () => {
     expect(PATTERNS).toHaveLength(20)
     for (const p of PATTERNS) expect(p.examples).toHaveLength(3)
+  })
+})
+
+describe('textToEpisode', () => {
+  it('splits sentences and picks dictation and shadowing lines among the longer ones', () => {
+    const ep = textToEpisode('my-1', '', 'Hi. I went to the store yesterday. It was closed, so I came back home! Why? Nobody told me about the holiday.')
+    expect(ep.lines.map((l) => l.en)).toEqual(['Hi.', 'I went to the store yesterday.', 'It was closed, so I came back home!', 'Why?', 'Nobody told me about the holiday.'])
+    expect(ep.title).toBe('Hi.')
+    expect(ep.questions).toEqual([])
+    expect(ep.dictation).toEqual([1, 2, 4])
+    expect(ep.shadow).toEqual([1, 2, 4])
+  })
+
+  it('caps long texts at 40 lines and spreads 5 dictation lines', () => {
+    const ep = textToEpisode('my-2', 'Long', Array.from({ length: 60 }, (_, i) => `This is sentence number ${i}.`).join(' '))
+    expect(ep.lines).toHaveLength(40)
+    expect(ep.dictation).toEqual([0, 8, 16, 24, 32])
+    expect(ep.shadow).toHaveLength(3)
   })
 })

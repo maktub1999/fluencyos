@@ -5,6 +5,8 @@ import { speak, ttsAvailable } from '../speech/tts'
 import { useHotkeys } from '../ui/useHotkeys'
 import { formatInterval, formatWhen } from './format'
 import { Explain } from './Explain'
+import { compareWords } from '../core/dictation'
+import { Tokens } from '../ui/Tokens'
 
 const RATINGS: { r: Rating; label: string; tone: string }[] = [
   { r: 1, label: 'Errei', tone: 'bad' },
@@ -18,6 +20,7 @@ export function Review({ onExit, limit }: { onExit: () => void; limit?: number }
   const [queue, setQueue] = useState<StudyCard[] | null>(null)
   const [flipped, setFlipped] = useState(false)
   const [explain, setExplain] = useState(false)
+  const [typed, setTyped] = useState('')
   const [slow, setSlow] = useState(false)
   const [done, setDone] = useState(0)
   const [next, setNext] = useState<Date | null>(null)
@@ -65,6 +68,7 @@ export function Review({ onExit, limit }: { onExit: () => void; limit?: number }
     setDone((d) => d + 1)
     setFlipped(false)
     setExplain(false)
+    setTyped('')
     if (rest.length === 0 && !again) setNext(nextDue(await db.cards.toArray()))
   }
 
@@ -116,6 +120,12 @@ export function Review({ onExit, limit }: { onExit: () => void; limit?: number }
             <p className="eyebrow">{card.kind === 'listen' ? 'Ouça e entenda' : 'Diga em inglês, em voz alta'} · {card.level}</p>
 
             {card.kind === 'produce' && <p className="card-pt">{card.pt}</p>}
+            {card.kind === 'produce' && !flipped && (
+              <form onSubmit={(e) => { e.preventDefault(); setFlipped(true) }}>
+                <input className="dict-input" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Diga em voz alta ou digite (opcional)" lang="en" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-label="Digite a frase em inglês" />
+              </form>
+            )}
+            {card.kind === 'produce' && flipped && typed.trim() && <Tokens c={compareWords(card.en, typed)} />}
 
             {card.kind === 'listen' && !flipped && hasTts && (
               <button className="listen-btn" onClick={play} aria-label="Ouvir de novo (R)">

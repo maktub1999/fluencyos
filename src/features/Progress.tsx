@@ -51,6 +51,7 @@ export function Progress({ onPlacement }: { onPlacement: () => void }) {
   const sum = (f: keyof Omit<DayLog, 'status'>) => week.reduce((a, k) => a + (s.logs[k]?.[f] ?? 0), 0)
   const weekDone = week.filter((k) => days[k]).length
   const speakMin = Math.round(sum('speakSec') / 60)
+  const listenMin = Math.round(sum('listenSec') / 60)
   const doneDays = Object.values(days).filter(Boolean).length
   const track = trackPosition(doneDays - (days[today] ? 1 : 0)) // today, once done, is still "today's" day
   const last = s.placements[s.placements.length - 1]
@@ -121,6 +122,7 @@ export function Progress({ onPlacement }: { onPlacement: () => void }) {
         <Goal label="Dias estudados" value={weekDone} goal={s.goals.days} />
         <Goal label="Frases mineradas" value={sum('mined')} goal={s.goals.mined} />
         <Goal label="Minutos falando" value={speakMin} goal={s.goals.speakMin} />
+        <p className="small muted tnum">Esta semana: {listenMin} min ouvindo · {speakMin} min falando{listenMin > 0 && speakMin > 0 ? ` (1 min de fala a cada ${Math.max(1, Math.round(listenMin / speakMin))} de escuta)` : ''}. Quem só ouve trava na hora de falar: mantenha a fala perto de 1 para 2.</p>
         <div className={`mission ${s.missionDone ? 'is-done' : ''}`}>
           <div>
             <p className="eyebrow">Missão da semana</p>
