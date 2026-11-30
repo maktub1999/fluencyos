@@ -1,0 +1,89 @@
+[
+  {"id":"f1","title":"Palavras que se fundem: wanna, gonna, gotta","rule":"Na fala rápida, \"to\" perde força e gruda no verbo de antes. \"Want to\" vira \"wanna\", \"going to\" vira \"gonna\". Você não precisa falar assim, mas precisa reconhecer.","map":{"en":"verbo + to","pt":"o \"to\" vira \"a\" e cola no verbo","kids":[
+    {"en":"want to → wanna","pt":"querer","ex":"I wanna go home."},
+    {"en":"going to → gonna","pt":"ir (futuro)","ex":"It's gonna rain."},
+    {"en":"got to → gotta","pt":"ter que (urgente)","ex":"I gotta go."},
+    {"en":"have to → hafta","pt":"ter que","ex":"We hafta leave at six."},
+    {"en":"ought to → oughta","pt":"deveria","ex":"You oughta try it."}]},
+  "ex":[{"en":"Do you want to come with us?","pt":"Quer vir com a gente?"},{"en":"I'm going to call you later.","pt":"Vou te ligar mais tarde."},{"en":"I've got to finish this today.","pt":"Tenho que terminar isso hoje."},{"en":"You have to see this.","pt":"Você tem que ver isso."}],
+  "err":"Esperar ouvir \"want\" e \"to\" separados. Na fala real quase nunca vêm assim: treine o ouvido para \"wanna\" e \"gonna\"."},
+
+  {"id":"f2","title":"D ou T + you: didja, dontcha, gotcha","rule":"Quando uma palavra termina em D ou T e a próxima é \"you\", os sons se misturam. D + Y vira \"dj\" e T + Y vira \"tch\".","map":{"en":"D/T + you","pt":"dois sons viram um","kids":[
+    {"en":"D + you → dj","pt":"som de \"dj\"","kids":[
+      {"en":"did you → didja","pt":"você (passado)?","ex":"Didja see that?"},
+      {"en":"would you → wouldja","pt":"você poderia?","ex":"Wouldja help me?"},
+      {"en":"could you → couldja","pt":"você conseguiria?","ex":"Couldja open the door?"}]},
+    {"en":"T + you → tch","pt":"som de \"tch\"","kids":[
+      {"en":"don't you → dontcha","pt":"você não…?","ex":"Dontcha remember?"},
+      {"en":"got you → gotcha","pt":"entendi / te peguei","ex":"Gotcha!"},
+      {"en":"what are you → whatcha","pt":"o que você…","ex":"Whatcha doing?"}]}]},
+  "ex":[{"en":"Did you get my message?","pt":"Você recebeu minha mensagem?"},{"en":"Would you like some coffee?","pt":"Quer um café?"},{"en":"Why don't you sit down?","pt":"Por que você não senta?"},{"en":"I'll meet you there.","pt":"Te encontro lá."}],
+  "err":"Procurar o som de \"you\" separado. Ele some dentro do \"dja\" ou \"tcha\"."},
+
+  {"id":"f3","title":"O T que vira D ou desaparece","rule":"No inglês americano, o T entre vogais vira um D rápido (\"water\" soa \"wóder\"). No fim da palavra, antes de consoante, o T muitas vezes só trava o ar e não soa.","map":{"en":"o T","pt":"muda conforme a posição","kids":[
+    {"en":"entre vogais → D rápido","pt":"flap T","kids":[
+      {"en":"water → wóder","pt":"água","ex":"Can I get some water?"},
+      {"en":"better → béder","pt":"melhor","ex":"That's much better."},
+      {"en":"a lot of → alóda","pt":"muito","ex":"A lot of people came."},
+      {"en":"get it → guédit","pt":"entender","ex":"Did you get it?"}]},
+    {"en":"fim da palavra → some","pt":"T preso","kids":[
+      {"en":"don't know → dõn know","pt":"não sei","ex":"I don't know."},
+      {"en":"that one → thaa one","pt":"aquele","ex":"I want that one."},
+      {"en":"can't → kæn'","pt":"não posso","ex":"I can't go."}]},
+    {"en":"depois de N → some","pt":"NT vira N","kids":[
+      {"en":"internet → innernet","pt":"internet","ex":"The internet is down."},
+      {"en":"twenty → twenny","pt":"vinte","ex":"It's twenty dollars."}]}]},
+  "ex":[{"en":"What a beautiful city!","pt":"Que cidade linda!"},{"en":"Put it on the table.","pt":"Coloca na mesa."},{"en":"I wanted to talk to you.","pt":"Eu queria falar com você."},{"en":"Let's get out of here.","pt":"Vamos sair daqui."}],
+  "err":"Confundir \"can\" e \"can't\": como o T some, a diferença está na vogal. \"Can\" é curto e fraco (kən); \"can't\" é longo e forte (kæn')."},
+
+  {"id":"f4","title":"Ligação: consoante + vogal","rule":"Quando uma palavra termina em consoante e a próxima começa com vogal, elas se ligam como se fossem uma só. Por isso você não acha onde uma palavra acaba.","map":{"en":"consoante + vogal","pt":"a consoante pula para a próxima palavra","kids":[
+    {"en":"pick it up → pi-ki-dup","pt":"pegar","ex":"Can you pick it up?"},
+    {"en":"turn off → tur-noff","pt":"desligar","ex":"Turn off the light."},
+    {"en":"check it out → che-ki-dout","pt":"dá uma olhada","ex":"Check it out!"},
+    {"en":"an apple → a-napple","pt":"uma maçã","ex":"I ate an apple."},
+    {"en":"not at all → no-da-dall","pt":"de jeito nenhum","ex":"Not at all."}]},
+  "ex":[{"en":"Hold on a second.","pt":"Espera um segundo."},{"en":"Come on in.","pt":"Pode entrar."},{"en":"Is it over?","pt":"Acabou?"},{"en":"Take it easy.","pt":"Vai com calma."}],
+  "err":"Ouvir \"a napple\" e pensar que existe a palavra \"napple\". Quando não reconhecer uma palavra, tente mover a primeira letra para a palavra anterior."},
+
+  {"id":"f5","title":"Palavras fracas: o som \"ə\"","rule":"Palavras pequenas (to, for, and, of, can, them) quase não têm vogal na fala: viram um \"ə\" murmurado. As palavras importantes ficam fortes; as pequenas, fracas e rápidas.","map":{"en":"forma fraca","pt":"a vogal vira \"ə\"","kids":[
+    {"en":"to → tə","pt":"para","ex":"I need tə go."},
+    {"en":"for → fər","pt":"para / por","ex":"This is fər you."},
+    {"en":"and → ən / n","pt":"e","ex":"rock 'n' roll, salt 'n' pepper"},
+    {"en":"of → ə","pt":"de","ex":"a cup ə coffee"},
+    {"en":"can → kən","pt":"pode / consegue","ex":"I kən do it."},
+    {"en":"them → əm","pt":"eles / elas","ex":"Tell 'əm."}]},
+  "ex":[{"en":"I'll wait for you.","pt":"Vou te esperar."},{"en":"Bread and butter.","pt":"Pão com manteiga."},{"en":"Most of them are here.","pt":"A maioria deles está aqui."},{"en":"I can speak English.","pt":"Eu sei falar inglês."}],
+  "err":"Pronunciar cada palavra pequena com vogal cheia (\"tu\", \"for\", \"end\"). Soa robótico e faz você esperar esses sons quando ouve."},
+
+  {"id":"f6","title":"O H que some: him, her, have","rule":"Em palavras fracas como him, her, his, he e have, o H costuma sumir no meio da frase. \"Tell him\" soa \"tellim\".","map":{"en":"H inicial fraco","pt":"some no meio da frase","kids":[
+    {"en":"tell him → tellim","pt":"diga a ele","ex":"Tell him I said hi."},
+    {"en":"ask her → asker","pt":"pergunte a ela","ex":"Ask her."},
+    {"en":"is he → izee","pt":"ele é / está?","ex":"Is he okay?"},
+    {"en":"should have → shoulda","pt":"deveria ter","ex":"You shoulda told me."},
+    {"en":"what has → what's","pt":"o que tem…","ex":"What's he done?"}]},
+  "ex":[{"en":"I saw him yesterday.","pt":"Eu vi ele ontem."},{"en":"Give her the keys.","pt":"Dá as chaves para ela."},{"en":"Where's his phone?","pt":"Cadê o celular dele?"},{"en":"I could have helped.","pt":"Eu poderia ter ajudado."}],
+  "err":"Não reconhecer \"him\" e \"her\" porque espera o som do H. Se ouvir \"-im\" ou \"-er\" grudado num verbo, provavelmente é him ou her."},
+
+  {"id":"f7","title":"Contrações do dia a dia","rule":"Nativos contraem quase sempre: I am → I'm, I would → I'd, could have → could've (soa \"coulda\"). O contexto diz qual palavra está escondida.","map":{"en":"contrações","pt":"duas palavras em uma","kids":[
+    {"en":"'m 're 's","pt":"am / are / is","ex":"I'm late. You're right. It's fine."},
+    {"en":"'ll","pt":"will (futuro)","ex":"I'll call you."},
+    {"en":"'d","pt":"would ou had","kids":[
+      {"en":"I'd like…","pt":"would: eu gostaria","ex":"I'd like a coffee."},
+      {"en":"I'd already…","pt":"had: eu já tinha","ex":"I'd already left."}]},
+    {"en":"'ve → a","pt":"have","kids":[
+      {"en":"could've → coulda","pt":"poderia ter","ex":"I coulda won."},
+      {"en":"would've → woulda","pt":"teria","ex":"I woulda gone."},
+      {"en":"should've → shoulda","pt":"deveria ter","ex":"You shoulda called."}]}]},
+  "ex":[{"en":"I'll be there in five minutes.","pt":"Chego aí em cinco minutos."},{"en":"I'd love to.","pt":"Eu adoraria."},{"en":"We've been here before.","pt":"A gente já esteve aqui."},{"en":"She'd never seen snow.","pt":"Ela nunca tinha visto neve."}],
+  "err":"Escrever \"could of\" ou achar que \"coulda\" é outra palavra. É sempre \"could have\" + particípio."},
+
+  {"id":"f8","title":"Perguntas comprimidas","rule":"O começo das perguntas (\"what do you\", \"how are you\", \"do you want to\") é dito tão rápido que vira um bloco só. Decore o som do bloco inteiro.","map":{"en":"começo de pergunta","pt":"vira um bloco","kids":[
+    {"en":"what do you → whaddaya","pt":"o que você…","ex":"Whaddaya think?"},
+    {"en":"what are you → whaddaya","pt":"o que você está…","ex":"Whaddaya doing?"},
+    {"en":"how are you → howya","pt":"como você está","ex":"Howya doing?"},
+    {"en":"do you want to → d'ya wanna","pt":"você quer…","ex":"D'ya wanna grab lunch?"},
+    {"en":"what is up → wassup","pt":"e aí","ex":"Wassup?"},
+    {"en":"let me → lemme","pt":"deixa eu","ex":"Lemme see."}]},
+  "ex":[{"en":"What do you want to do tonight?","pt":"O que você quer fazer hoje à noite?"},{"en":"Where are you going?","pt":"Aonde você vai?"},{"en":"Do you know what I mean?","pt":"Sabe o que eu quero dizer?"},{"en":"Let me know.","pt":"Me avisa."}],
+  "err":"Tentar ouvir palavra por palavra. Nessas perguntas, a informação está no fim (\"…think?\", \"…doing?\"); o começo é só o molde."}
+]

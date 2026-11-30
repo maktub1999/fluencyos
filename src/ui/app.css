@@ -430,3 +430,16 @@ button.loop-btn:not(:disabled):hover .loop-name { color: var(--accent-2); }
 .word.is-on { background: var(--accent-soft); color: var(--accent-2); }
 .word-note { margin: 0; padding: var(--sp-2) var(--sp-3); background: var(--s2); border-radius: var(--r-sm); }
 .sheet .fast { font-style: italic; color: var(--accent-2); }
+/* Teoria: mapa mental em árvore vertical */
+.theory p { line-height: 1.55; }
+.mind-root { display: inline-block; padding: 8px 12px; border-radius: var(--r); background: var(--s2); border: 1px solid var(--accent); }
+.mind { list-style: none; margin: 0 0 0 14px; padding: 4px 0 0 14px; border-left: 2px solid var(--line); display: grid; gap: 6px; }
+.mind > li { position: relative; }
+.mind > li::before { content: ''; position: absolute; left: -14px; top: 18px; width: 12px; border-top: 2px solid var(--line); }
+.mind-node { display: block; width: 100%; text-align: left; margin: 0; padding: 8px 10px; border-radius: var(--r); border: 1px solid var(--line); background: var(--s1); color: var(--t1); font: inherit; line-height: 1.4; }
+.mind-node.is-group { background: transparent; border-style: dashed; }
+.mind-node.is-on { border-color: var(--accent); }
+.mind-node .muted { font-size: 13px; }
+.mind-ex { margin: 4px 0 0 10px; font-size: 14px; }
+.theory-ex { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.theory-ex li { display: flex; gap: 8px; align-items: flex-start; }

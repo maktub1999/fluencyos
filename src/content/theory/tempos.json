@@ -1,0 +1,132 @@
+[
+  {"id":"t0","title":"Mapa: a mesma frase em todos os tempos","rule":"Todo tempo verbal responde a duas perguntas: QUANDO (presente, passado, futuro) e COMO (simples = fato; contínuo = em andamento; perfeito = com ligação a outro momento). Toque nos galhos para ver \"work\" em cada um.","map":{"en":"work","pt":"trabalhar","kids":[
+    {"en":"Presente","pt":"agora / sempre","kids":[
+      {"en":"I work","pt":"eu trabalho (rotina)","ex":"I work from home."},
+      {"en":"I'm working","pt":"estou trabalhando (agora)","ex":"I'm working right now."},
+      {"en":"I've worked","pt":"já trabalhei (até hoje)","ex":"I've worked here for two years."},
+      {"en":"I've been working","pt":"venho trabalhando","ex":"I've been working all day."}]},
+    {"en":"Passado","pt":"terminou","kids":[
+      {"en":"I worked","pt":"eu trabalhei","ex":"I worked late yesterday."},
+      {"en":"I was working","pt":"eu estava trabalhando","ex":"I was working when you called."},
+      {"en":"I had worked","pt":"eu tinha trabalhado","ex":"I had worked there before."}]},
+    {"en":"Futuro","pt":"ainda vai acontecer","kids":[
+      {"en":"I'll work","pt":"vou trabalhar (decisão agora)","ex":"Okay, I'll work on Saturday."},
+      {"en":"I'm going to work","pt":"vou trabalhar (plano)","ex":"I'm going to work harder."},
+      {"en":"I'll be working","pt":"estarei trabalhando","ex":"I'll be working at 9."}]},
+    {"en":"Hipótese","pt":"se…","kids":[
+      {"en":"I would work","pt":"eu trabalharia","ex":"I would work less if I could."},
+      {"en":"I would have worked","pt":"eu teria trabalhado","ex":"I would have worked, but I was sick."}]}]},
+  "ex":[{"en":"She lives in São Paulo.","pt":"Ela mora em São Paulo."},{"en":"She's living with her parents for now.","pt":"Ela está morando com os pais por enquanto."},{"en":"She's lived here since 2020.","pt":"Ela mora aqui desde 2020."},{"en":"She lived in Rio before.","pt":"Ela morou no Rio antes."}],
+  "err":"Traduzir \"eu moro aqui há dois anos\" como \"I live here for two years\". Tempo até hoje pede present perfect: \"I've lived here for two years\"."},
+
+  {"id":"t1","title":"Present simple: rotina e fatos","rule":"Use para hábitos, rotina, fatos e coisas permanentes. Com he/she/it, o verbo ganha -s. Negativa e pergunta usam do/does.","map":{"en":"Present simple","pt":"rotina e fatos","kids":[
+    {"en":"I / you / we / they work","pt":"afirmativa","ex":"They work downtown."},
+    {"en":"he / she / it works","pt":"terceira pessoa ganha -s","ex":"She works at a bank."},
+    {"en":"don't / doesn't work","pt":"negativa","ex":"He doesn't work on Sundays."},
+    {"en":"Do you…? / Does he…?","pt":"pergunta","ex":"Does she like coffee?"},
+    {"en":"always, usually, never","pt":"palavras que acompanham","ex":"I usually wake up at 7."}]},
+  "ex":[{"en":"I don't drink coffee.","pt":"Eu não tomo café."},{"en":"What do you do?","pt":"Com o que você trabalha?"},{"en":"The store opens at nine.","pt":"A loja abre às nove."},{"en":"He never calls me.","pt":"Ele nunca me liga."}],
+  "err":"Esquecer o -s (\"she work\") ou usar \"does\" com o -s (\"does she works?\"). O -s vai para o \"does\": \"Does she work?\"."},
+
+  {"id":"t2","title":"Present continuous: agora e planos","rule":"am/is/are + verbo-ing. Use para o que está acontecendo agora, situações temporárias e planos já combinados para o futuro.","map":{"en":"am / is / are + -ing","pt":"em andamento","kids":[
+    {"en":"agora","pt":"acontecendo neste momento","ex":"I'm cooking dinner."},
+    {"en":"temporário","pt":"nesta fase","ex":"I'm staying with a friend this week."},
+    {"en":"futuro combinado","pt":"plano com hora marcada","ex":"I'm meeting Ana tomorrow."},
+    {"en":"reclamação","pt":"com always: irritação","ex":"He's always complaining."}]},
+  "ex":[{"en":"What are you doing?","pt":"O que você está fazendo?"},{"en":"It's raining again.","pt":"Está chovendo de novo."},{"en":"We're leaving on Friday.","pt":"A gente vai embora na sexta."},{"en":"I'm not feeling well.","pt":"Não estou me sentindo bem."}],
+  "err":"Usar com verbos de estado: \"I'm knowing\", \"I'm wanting\". Verbos como know, want, like, need e understand ficam no simples: \"I know\"."},
+
+  {"id":"t3","title":"Past simple: o que terminou","rule":"Ação concluída num momento do passado. Regulares ganham -ed; irregulares têm forma própria. Negativa e pergunta usam did + verbo na forma base.","map":{"en":"Past simple","pt":"passado acabado","kids":[
+    {"en":"regular: -ed","pt":"worked, played, wanted","ex":"I played soccer yesterday."},
+    {"en":"irregular","pt":"forma própria","kids":[
+      {"en":"go → went","pt":"ir","ex":"We went to the beach."},
+      {"en":"get → got","pt":"conseguir / receber","ex":"I got your message."},
+      {"en":"say → said","pt":"dizer","ex":"She said no."},
+      {"en":"buy → bought","pt":"comprar","ex":"I bought a new phone."}]},
+    {"en":"didn't + base","pt":"negativa","ex":"I didn't see him."},
+    {"en":"Did you…?","pt":"pergunta","ex":"Did you sleep well?"},
+    {"en":"o -ed soa t, d ou id","pt":"walked (t), played (d), wanted (id)","ex":"I walked home."}]},
+  "ex":[{"en":"I lost my keys last night.","pt":"Perdi minhas chaves ontem à noite."},{"en":"Where did you go?","pt":"Aonde você foi?"},{"en":"We didn't have time.","pt":"A gente não teve tempo."},{"en":"It was great.","pt":"Foi ótimo."}],
+  "err":"Passado duas vezes: \"Did you went?\". Depois de did, o verbo volta para a base: \"Did you go?\". E pronunciar \"walked\" como \"uól-ked\": é \"uókt\"."},
+
+  {"id":"t4","title":"Past continuous: estava fazendo","rule":"was/were + -ing. Mostra uma ação em andamento no passado, muitas vezes interrompida por outra no past simple.","map":{"en":"was / were + -ing","pt":"estava fazendo","kids":[
+    {"en":"cenário","pt":"o que acontecia","ex":"It was raining."},
+    {"en":"interrupção (when)","pt":"…quando algo aconteceu","ex":"I was sleeping when you called."},
+    {"en":"ao mesmo tempo (while)","pt":"enquanto","ex":"She was cooking while I was cleaning."}]},
+  "ex":[{"en":"What were you doing at 10?","pt":"O que você estava fazendo às 10?"},{"en":"I was just leaving.","pt":"Eu já estava saindo."},{"en":"We were talking about you.","pt":"A gente estava falando de você."},{"en":"He wasn't listening.","pt":"Ele não estava prestando atenção."}],
+  "err":"Trocar os dois: \"When I arrived, she cooked\" quer dizer que ela começou a cozinhar ao você chegar. Para \"estava cozinhando\", use \"she was cooking\"."},
+
+  {"id":"t5","title":"Present perfect: passado ligado ao agora","rule":"have/has + particípio. Use quando o momento não importa ou não terminou: experiências, resultado que vale agora, e algo que começou no passado e continua (com for/since).","map":{"en":"have / has + particípio","pt":"passado com efeito no presente","kids":[
+    {"en":"experiência (ever / never)","pt":"já fez alguma vez?","ex":"Have you ever been to London?"},
+    {"en":"resultado agora","pt":"o efeito importa","ex":"I've lost my keys."},
+    {"en":"até hoje (for / since)","pt":"há… / desde…","ex":"I've known her for ten years."},
+    {"en":"just / already / yet","pt":"acabou de / já / ainda","kids":[
+      {"en":"just","pt":"acabou de","ex":"I've just arrived."},
+      {"en":"already","pt":"já","ex":"I've already eaten."},
+      {"en":"yet","pt":"ainda (negativa e pergunta)","ex":"Have you finished yet?"}]}]},
+  "ex":[{"en":"I've never seen this movie.","pt":"Nunca vi esse filme."},{"en":"She's gone home.","pt":"Ela foi para casa (e está lá)."},{"en":"We've lived here since 2019.","pt":"Moramos aqui desde 2019."},{"en":"How long have you been here?","pt":"Há quanto tempo você está aqui?"}],
+  "err":"Usar present perfect com momento terminado: \"I've seen him yesterday\". Com yesterday, last week ou in 2010, use past simple: \"I saw him yesterday\"."},
+
+  {"id":"t6","title":"Present perfect continuous: venho fazendo","rule":"have/has been + -ing. Destaca a duração de algo que começou no passado e continua (ou acabou de parar e deixou marcas).","map":{"en":"have been + -ing","pt":"há quanto tempo","kids":[
+    {"en":"duração até agora","pt":"for / since","ex":"I've been waiting for an hour."},
+    {"en":"marca visível","pt":"acabou agora, dá pra ver","ex":"You look tired. Have you been running?"},
+    {"en":"How long…?","pt":"pergunta típica","ex":"How long have you been studying English?"}]},
+  "ex":[{"en":"It's been raining all day.","pt":"Está chovendo o dia todo."},{"en":"I've been thinking about it.","pt":"Fiquei pensando nisso."},{"en":"She's been working too much.","pt":"Ela anda trabalhando demais."},{"en":"What have you been up to?","pt":"O que você tem feito?"}],
+  "err":"Traduzir \"estou esperando há uma hora\" como \"I'm waiting for an hour\". Duração até agora pede \"I've been waiting\"."},
+
+  {"id":"t7","title":"Past perfect: o passado do passado","rule":"had + particípio. Use quando conta uma história no passado e precisa voltar para algo que aconteceu antes.","map":{"en":"had + particípio","pt":"eu já tinha…","kids":[
+    {"en":"antes de outra ação","pt":"ordem dos fatos","ex":"When I got there, the movie had started."},
+    {"en":"never… before","pt":"nunca tinha","ex":"I had never flown before."},
+    {"en":"I'd","pt":"contração (= I had)","ex":"I'd already eaten."}]},
+  "ex":[{"en":"She had left when I called.","pt":"Ela já tinha saído quando eu liguei."},{"en":"I realized I'd forgotten my wallet.","pt":"Percebi que tinha esquecido a carteira."},{"en":"Had you met him before?","pt":"Você já tinha conhecido ele?"},{"en":"They hadn't eaten all day.","pt":"Eles não tinham comido o dia todo."}],
+  "err":"Usar past perfect para tudo que é \"muito passado\". Se a ordem já está clara (\"I ate and left\"), past simple basta."},
+
+  {"id":"t8","title":"Futuro: will, going to ou -ing?","rule":"will = decisão na hora, promessa, previsão de opinião. going to = plano já decidido ou previsão com evidência. Presente contínuo = compromisso marcado.","map":{"en":"Futuro","pt":"três jeitos","kids":[
+    {"en":"will","pt":"decidi agora / prometo","ex":"I'll get the door."},
+    {"en":"going to","pt":"já tinha planejado","ex":"I'm going to study tonight."},
+    {"en":"going to (evidência)","pt":"dá pra ver que vai","ex":"Look at those clouds. It's going to rain."},
+    {"en":"am / is / are + -ing","pt":"compromisso marcado","ex":"I'm seeing the doctor at 3."},
+    {"en":"will be + -ing","pt":"em andamento no futuro","ex":"This time tomorrow I'll be flying."}]},
+  "ex":[{"en":"I'll call you back.","pt":"Te ligo de volta."},{"en":"We're going to buy a car.","pt":"Vamos comprar um carro."},{"en":"I think she'll like it.","pt":"Acho que ela vai gostar."},{"en":"What are you doing this weekend?","pt":"O que você vai fazer no fim de semana?"}],
+  "err":"Usar will para plano antigo: \"I will travel next month\" soa como decisão de agora. Para plano, prefira \"I'm going to travel\" ou \"I'm traveling\"."},
+
+  {"id":"t9","title":"If: condicional real (zero e primeira)","rule":"Zero: if + presente, presente (sempre verdade). Primeira: if + presente, will (possível no futuro). Depois de \"if\" nunca vem will.","map":{"en":"if + presente","pt":"real / possível","kids":[
+    {"en":"zero: if + presente, presente","pt":"sempre acontece","ex":"If you heat ice, it melts."},
+    {"en":"primeira: if + presente, will","pt":"pode acontecer","ex":"If it rains, I'll stay home."},
+    {"en":"unless","pt":"a menos que (= if not)","ex":"I won't go unless you come."},
+    {"en":"when / as soon as","pt":"mesma regra","ex":"I'll call you when I get home."}]},
+  "ex":[{"en":"If you need help, let me know.","pt":"Se precisar de ajuda, me avisa."},{"en":"If I'm late, start without me.","pt":"Se eu me atrasar, comecem sem mim."},{"en":"What will you do if you don't get the job?","pt":"O que você vai fazer se não conseguir o emprego?"},{"en":"If you mix red and blue, you get purple.","pt":"Se misturar vermelho e azul, dá roxo."}],
+  "err":"\"If it will rain…\" é o erro clássico (do português \"se chover\"). Depois de if, when e as soon as, use presente: \"If it rains\"."},
+
+  {"id":"t10","title":"If: hipótese (segunda e terceira)","rule":"Segunda: if + passado, would (imaginário agora). Terceira: if + had + particípio, would have (passado que não aconteceu, arrependimento).","map":{"en":"would","pt":"hipótese","kids":[
+    {"en":"segunda: if + passado, would","pt":"imaginário no presente","kids":[
+      {"en":"If I had money…","pt":"se eu tivesse dinheiro","ex":"If I had money, I'd travel."},
+      {"en":"If I were you…","pt":"se eu fosse você","ex":"If I were you, I'd say yes."}]},
+    {"en":"terceira: if + had done, would have","pt":"passado que não aconteceu","kids":[
+      {"en":"If I had known…","pt":"se eu soubesse (na época)","ex":"If I'd known, I would've come."},
+      {"en":"wouldn't have","pt":"não teria","ex":"I wouldn't have done that."}]},
+    {"en":"I wish…","pt":"queria que","ex":"I wish I spoke English better."}]},
+  "ex":[{"en":"What would you do if you won the lottery?","pt":"O que você faria se ganhasse na loteria?"},{"en":"It would be nice.","pt":"Seria legal."},{"en":"If I'd left earlier, I wouldn't have missed the bus.","pt":"Se eu tivesse saído antes, não teria perdido o ônibus."},{"en":"I'd love to, but I can't.","pt":"Eu adoraria, mas não posso."}],
+  "err":"\"If I would have known…\". O would fica só na outra metade: \"If I had known, I would have…\". Na fala soa \"If I'd known, I woulda…\"."},
+
+  {"id":"t11","title":"Used to, would e be used to","rule":"used to + verbo = costumava (não faz mais). be used to + -ing = estar acostumado. get used to = se acostumar. São três ideias diferentes.","map":{"en":"used to","pt":"três sentidos","kids":[
+    {"en":"used to + verbo","pt":"costumava","ex":"I used to smoke."},
+    {"en":"would + verbo","pt":"costumava (ações repetidas, ao contar história)","ex":"We would play outside every day."},
+    {"en":"be used to + -ing","pt":"estar acostumado","ex":"I'm used to waking up early."},
+    {"en":"get used to + -ing","pt":"se acostumar","ex":"You'll get used to it."}]},
+  "ex":[{"en":"I didn't use to like coffee.","pt":"Eu não gostava de café."},{"en":"Did you use to live here?","pt":"Você morava aqui?"},{"en":"She's not used to the cold.","pt":"Ela não está acostumada com o frio."},{"en":"It takes time to get used to it.","pt":"Leva tempo para se acostumar."}],
+  "err":"Usar \"I use to\" para o presente (\"eu costumo\"). Para hábito atual, use present simple com usually: \"I usually walk to work\"."},
+
+  {"id":"t12","title":"Modais: can, should, must, might","rule":"Modais mudam o tom da frase: capacidade, conselho, obrigação, possibilidade. Vêm antes do verbo na forma base, sem \"to\" e sem -s.","map":{"en":"modais","pt":"o tom da frase","kids":[
+    {"en":"can / could","pt":"conseguir, poder, pedido","ex":"Could you help me?"},
+    {"en":"should","pt":"conselho: deveria","ex":"You should rest."},
+    {"en":"must / have to","pt":"obrigação","kids":[
+      {"en":"have to","pt":"regra de fora","ex":"I have to work tomorrow."},
+      {"en":"must","pt":"forte, ou certeza","ex":"You must be tired."},
+      {"en":"don't have to","pt":"não precisa","ex":"You don't have to come."},
+      {"en":"mustn't","pt":"proibido","ex":"You mustn't smoke here."}]},
+    {"en":"might / may","pt":"talvez","ex":"I might be late."},
+    {"en":"modal + have + particípio","pt":"sobre o passado","ex":"You should have told me."}]},
+  "ex":[{"en":"Can I ask you something?","pt":"Posso te perguntar uma coisa?"},{"en":"You should try it.","pt":"Você devia experimentar."},{"en":"It might rain later.","pt":"Pode ser que chova mais tarde."},{"en":"I couldn't sleep last night.","pt":"Não consegui dormir ontem à noite."}],
+  "err":"Confundir \"don't have to\" (não precisa) com \"mustn't\" (é proibido). E colocar \"to\" depois do modal: \"I can to go\"."}
+]

@@ -16,6 +16,7 @@ const EpisodeView = lazy(() => import('./features/Episode').then((m) => ({ defau
 const Lab = lazy(() => import('./features/Lab').then((m) => ({ default: m.Lab })))
 const SpeakOut = lazy(() => import('./features/SpeakOut').then((m) => ({ default: m.SpeakOut })))
 const Placement = lazy(() => import('./features/Placement').then((m) => ({ default: m.Placement })))
+const Theory = lazy(() => import('./features/Theory').then((m) => ({ default: m.Theory })))
 const FreeTalk = lazy(() => import('./features/FreeTalk').then((m) => ({ default: m.FreeTalk })))
 import { gistToken, pushGist, remoteNewer } from './data/gist'
 
@@ -92,6 +93,7 @@ export default function App() {
           />
         )}
         {tab === 'train' && <Train onEpisode={openEpisode} onLab={() => setFocus({ kind: 'lab' })} onTalk={() => setFocus({ kind: 'talk' })} onDiary={(episode) => setFocus({ kind: 'speak', mode: 'full', episode, diary: true })} />}
+        {tab === 'theory' && <Suspense fallback={null}><Theory /></Suspense>}
         {tab === 'progress' && <Progress onPlacement={openPlacement} />}
         {tab === 'settings' && <Settings onDataChanged={() => setVersion((v) => v + 1)} />}
       </div>

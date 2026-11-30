@@ -1,0 +1,111 @@
+[
+  {"id":"ph1","title":"UP: completar, aumentar, aparecer","rule":"\"Up\" soma ideia de subir, mas também de completar até o fim (eat up), aumentar (speed up) e aparecer (show up). Pense em \"até o topo\".","map":{"en":"up","pt":"para cima / até o fim","kids":[
+    {"en":"subir / aumentar","pt":"mais alto, mais forte","kids":[
+      {"en":"turn up","pt":"aumentar (volume)","ex":"Turn it up!"},
+      {"en":"speed up","pt":"acelerar","ex":"Can you speed up a little?"}]},
+    {"en":"completar","pt":"até acabar","kids":[
+      {"en":"eat up","pt":"comer tudo","ex":"Eat up your dinner."},
+      {"en":"give up","pt":"desistir","ex":"Don't give up."},
+      {"en":"end up","pt":"acabar (resultado)","ex":"We ended up staying home."}]},
+    {"en":"aparecer","pt":"surgir","kids":[
+      {"en":"show up","pt":"aparecer, chegar","ex":"He didn't show up."},
+      {"en":"come up","pt":"surgir (assunto, imprevisto)","ex":"Something came up."}]},
+    {"en":"pick up","pt":"pegar, buscar, aprender","ex":"I'll pick you up at 8."}]},
+  "ex":[{"en":"I wake up at six.","pt":"Acordo às seis."},{"en":"Hurry up!","pt":"Anda logo!"},{"en":"Can you look it up?","pt":"Você pode pesquisar?"},{"en":"She grew up in Recife.","pt":"Ela cresceu em Recife."}],
+  "err":"Traduzir palavra por palavra (\"show up\" ≠ \"mostrar para cima\"). Aprenda o par inteiro com um exemplo."},
+
+  {"id":"ph2","title":"OUT: para fora, até o fim, descobrir","rule":"\"Out\" soma sair de dentro, chegar ao fim (run out), descobrir (find out) e resolver (figure out).","map":{"en":"out","pt":"para fora / revelar","kids":[
+    {"en":"sair","pt":"para fora","kids":[
+      {"en":"go out","pt":"sair (passear)","ex":"Let's go out tonight."},
+      {"en":"get out","pt":"sair de","ex":"Get out of the car."}]},
+    {"en":"descobrir / resolver","pt":"vir à luz","kids":[
+      {"en":"find out","pt":"descobrir","ex":"I found out yesterday."},
+      {"en":"figure out","pt":"entender, resolver","ex":"I can't figure it out."},
+      {"en":"work out","pt":"dar certo / malhar","ex":"It worked out fine."}]},
+    {"en":"acabar","pt":"até o fim","kids":[
+      {"en":"run out of","pt":"ficar sem","ex":"We ran out of milk."},
+      {"en":"sell out","pt":"esgotar","ex":"The tickets sold out."}]},
+    {"en":"check out","pt":"dar uma olhada / fazer check-out","ex":"Check this out."}]},
+  "ex":[{"en":"Watch out!","pt":"Cuidado!"},{"en":"Hang out with us.","pt":"Fica com a gente."},{"en":"Can you help me out?","pt":"Pode me dar uma força?"},{"en":"I'm stressed out.","pt":"Estou estressado."}],
+  "err":"Esquecer o \"of\" em \"run out of\": \"I ran out of time\", não \"I ran out time\"."},
+
+  {"id":"ph3","title":"OFF: desligar, sair, cancelar","rule":"\"Off\" soma separação: desligar, partir, tirar algo de cima, cancelar.","map":{"en":"off","pt":"separar / parar","kids":[
+    {"en":"turn off","pt":"desligar","ex":"Turn off your phone."},
+    {"en":"take off","pt":"decolar / tirar (roupa)","ex":"Take off your shoes."},
+    {"en":"call off","pt":"cancelar","ex":"They called off the meeting."},
+    {"en":"put off","pt":"adiar","ex":"Stop putting it off."},
+    {"en":"get off","pt":"descer (ônibus, trem)","ex":"Get off at the next stop."},
+    {"en":"day off","pt":"dia de folga","ex":"I have the day off."}]},
+  "ex":[{"en":"The plane took off late.","pt":"O avião decolou atrasado."},{"en":"I'll drop you off.","pt":"Eu te deixo lá."},{"en":"Back off!","pt":"Se afasta!"},{"en":"He showed off his new car.","pt":"Ele se exibiu com o carro novo."}],
+  "err":"Usar \"turn off\" para tudo que é \"desligar\" do telefone. Para encerrar ligação é \"hang up\"."},
+
+  {"id":"ph4","title":"ON: ligar, continuar, vestir","rule":"\"On\" soma ativar (turn on), continuar (go on, keep on), vestir (put on) e depender (count on).","map":{"en":"on","pt":"ativar / continuar","kids":[
+    {"en":"turn on","pt":"ligar","ex":"Turn on the TV."},
+    {"en":"go on / carry on","pt":"continuar","ex":"Go on, I'm listening."},
+    {"en":"put on","pt":"vestir / colocar","ex":"Put on a jacket."},
+    {"en":"hold on","pt":"esperar","ex":"Hold on a sec."},
+    {"en":"count on","pt":"contar com","ex":"You can count on me."},
+    {"en":"What's going on?","pt":"o que está acontecendo?","ex":"What's going on here?"}]},
+  "ex":[{"en":"Come on!","pt":"Vamos! / Qual é!"},{"en":"Keep on trying.","pt":"Continue tentando."},{"en":"Try it on.","pt":"Experimenta (a roupa)."},{"en":"I'm working on it.","pt":"Estou trabalhando nisso."}],
+  "err":"Confundir \"put on\" (vestir, ação) com \"wear\" (estar usando). \"I put on a coat\" × \"I'm wearing a coat\"."},
+
+  {"id":"ph5","title":"DOWN: diminuir, recusar, anotar","rule":"\"Down\" soma descer, diminuir (slow down), recusar (turn down), anotar (write down) e desanimar (let down).","map":{"en":"down","pt":"para baixo / menos","kids":[
+    {"en":"sit down","pt":"sentar","ex":"Please sit down."},
+    {"en":"slow / calm down","pt":"diminuir, acalmar","ex":"Calm down."},
+    {"en":"turn down","pt":"abaixar / recusar","ex":"She turned down the offer."},
+    {"en":"write down","pt":"anotar","ex":"Write it down."},
+    {"en":"let down","pt":"decepcionar","ex":"Don't let me down."},
+    {"en":"break down","pt":"quebrar (máquina) / desabar","ex":"The car broke down."}]},
+  "ex":[{"en":"Can you turn it down?","pt":"Pode abaixar?"},{"en":"Settle down, kids.","pt":"Sosseguem, crianças."},{"en":"I'm feeling a bit down.","pt":"Estou meio pra baixo."},{"en":"Shut it down.","pt":"Desliga (o sistema)."}],
+  "err":"\"Turn down\" tem dois sentidos: abaixar o volume e recusar uma proposta. O contexto decide."},
+
+  {"id":"ph6","title":"BACK: voltar, devolver, responder","rule":"\"Back\" soma retorno: voltar, devolver, responder, retribuir.","map":{"en":"back","pt":"de volta","kids":[
+    {"en":"come / go back","pt":"voltar","ex":"When are you coming back?"},
+    {"en":"give back","pt":"devolver","ex":"Give it back!"},
+    {"en":"call / text back","pt":"retornar ligação / mensagem","ex":"I'll call you back."},
+    {"en":"pay back","pt":"pagar de volta","ex":"I'll pay you back tomorrow."},
+    {"en":"look back","pt":"relembrar","ex":"Looking back, it was fun."}]},
+  "ex":[{"en":"I'll be right back.","pt":"Já volto."},{"en":"Get back to work.","pt":"Volta ao trabalho."},{"en":"Can I get back to you on that?","pt":"Posso te responder depois sobre isso?"},{"en":"Welcome back!","pt":"Bem-vindo de volta!"}],
+  "err":"Dizer \"return back\". \"Return\" já é \"voltar\": diga \"return\" ou \"come back\"."},
+
+  {"id":"ph7","title":"IN / INTO: entrar, entregar, envolver","rule":"\"In\" soma entrar, incluir e entregar. \"Into\" mostra movimento para dentro ou interesse (be into).","map":{"en":"in / into","pt":"para dentro","kids":[
+    {"en":"come in","pt":"entrar","ex":"Come in!"},
+    {"en":"check in","pt":"fazer check-in","ex":"We checked in at noon."},
+    {"en":"hand in","pt":"entregar (trabalho)","ex":"Hand in your report by Friday."},
+    {"en":"fill in","pt":"preencher","ex":"Fill in the form."},
+    {"en":"run into","pt":"encontrar por acaso","ex":"I ran into Paulo yesterday."},
+    {"en":"be into","pt":"curtir, gostar de","ex":"I'm really into jazz."}]},
+  "ex":[{"en":"Count me in.","pt":"Pode contar comigo."},{"en":"Let me in.","pt":"Me deixa entrar."},{"en":"Are you into sports?","pt":"Você curte esportes?"},{"en":"He broke into the house.","pt":"Ele invadiu a casa."}],
+  "err":"Usar \"in\" para movimento: \"I went in the room\" funciona, mas \"into\" deixa claro o movimento: \"I went into the room\"."},
+
+  {"id":"ph8","title":"OVER: revisar, passar, superar","rule":"\"Over\" soma passar por cima, revisar (go over), superar (get over), acabar (be over) e visitar (come over).","map":{"en":"over","pt":"por cima / de novo","kids":[
+    {"en":"go over","pt":"revisar","ex":"Let's go over the plan."},
+    {"en":"get over","pt":"superar","ex":"She got over it."},
+    {"en":"come over","pt":"vir (à casa de alguém)","ex":"Come over tonight."},
+    {"en":"be over","pt":"acabar","ex":"The game is over."},
+    {"en":"think over","pt":"pensar bem","ex":"Think it over."},
+    {"en":"take over","pt":"assumir o controle","ex":"Can you take over?"}]},
+  "ex":[{"en":"It's all over now.","pt":"Agora acabou tudo."},{"en":"Do it over.","pt":"Faz de novo."},{"en":"He fell over.","pt":"Ele caiu."},{"en":"Hand it over.","pt":"Me passa isso."}],
+  "err":"Usar \"overcome\" no dia a dia. Para término, separação ou gripe, nativos dizem \"get over\"."},
+
+  {"id":"ph9","title":"AWAY: afastar, jogar fora, sem parar","rule":"\"Away\" soma distância: ir embora, jogar fora, guardar, e às vezes ação contínua (work away).","map":{"en":"away","pt":"para longe","kids":[
+    {"en":"go away","pt":"ir embora","ex":"Go away!"},
+    {"en":"throw away","pt":"jogar fora","ex":"Don't throw it away."},
+    {"en":"put away","pt":"guardar","ex":"Put your toys away."},
+    {"en":"give away","pt":"dar de graça / revelar","ex":"Don't give away the ending."},
+    {"en":"right away","pt":"imediatamente","ex":"I'll do it right away."},
+    {"en":"get away with","pt":"sair impune","ex":"He got away with it."}]},
+  "ex":[{"en":"Stay away from him.","pt":"Fica longe dele."},{"en":"She passed away.","pt":"Ela faleceu."},{"en":"Take it away.","pt":"Leva embora."},{"en":"It's two hours away.","pt":"Fica a duas horas daqui."}],
+  "err":"Confundir \"pass away\" (falecer, educado) com \"pass\" (passar)."},
+
+  {"id":"ph10","title":"Um verbo, muitas partículas: GET","rule":"Os verbos mais comuns (get, take, put, go) mudam de sentido com cada partícula. Veja como \"get\" + partícula cobre dezenas de situações.","map":{"en":"get","pt":"conseguir / ficar / chegar","kids":[
+    {"en":"get up","pt":"levantar","ex":"I get up at 7."},
+    {"en":"get in / get out","pt":"entrar / sair (carro)","ex":"Get in the car."},
+    {"en":"get on / get off","pt":"subir / descer (ônibus)","ex":"Get off here."},
+    {"en":"get along","pt":"se dar bem","ex":"We get along well."},
+    {"en":"get over","pt":"superar","ex":"You'll get over it."},
+    {"en":"get back","pt":"voltar / reaver","ex":"When did you get back?"},
+    {"en":"get by","pt":"se virar","ex":"I get by with my English."}]},
+  "ex":[{"en":"How do you get along with your boss?","pt":"Como você se dá com seu chefe?"},{"en":"I'll get back to you.","pt":"Te dou um retorno."},{"en":"Get over here!","pt":"Vem cá!"},{"en":"Let's get it over with.","pt":"Vamos acabar logo com isso."}],
+  "err":"Evitar phrasal verbs e usar só verbos formais (\"arise\", \"return\", \"tolerate\"). Na conversa, nativos quase sempre usam o phrasal."}
+]

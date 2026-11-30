@@ -1,0 +1,64 @@
+[
+  {"id":"c1","title":"O que é um chunk (e por que acelera a fala)","rule":"Chunk é um bloco de palavras que nativos guardam pronto, como uma palavra só. Falar com blocos em vez de montar palavra por palavra é o que dá velocidade e naturalidade.","map":{"en":"chunk","pt":"bloco pronto","kids":[
+    {"en":"I was wondering if…","pt":"pedido educado","ex":"I was wondering if you could help me."},
+    {"en":"It depends on…","pt":"depende de","ex":"It depends on the weather."},
+    {"en":"the thing is…","pt":"o problema é que","ex":"The thing is, I'm broke."},
+    {"en":"as far as I know","pt":"até onde eu sei","ex":"As far as I know, he's fine."},
+    {"en":"to be honest","pt":"sinceramente","ex":"To be honest, I didn't like it."}]},
+  "ex":[{"en":"It's up to you.","pt":"Você que sabe."},{"en":"No wonder you're tired.","pt":"Não é à toa que você está cansado."},{"en":"It's not a big deal.","pt":"Não é nada demais."},{"en":"I'm looking forward to it.","pt":"Estou ansioso por isso."}],
+  "err":"Montar a frase em português e traduzir palavra por palavra. Comece a resposta com um chunk e complete o resto."},
+
+  {"id":"c2","title":"Pedir e oferecer","rule":"Pedidos educados em inglês usam could, would, mind e can I. Quanto mais longo o começo, mais educado.","map":{"en":"pedir","pt":"do direto ao educado","kids":[
+    {"en":"Can I have…?","pt":"posso ter / me vê","ex":"Can I have a coffee, please?"},
+    {"en":"Could you…?","pt":"você poderia","ex":"Could you say that again?"},
+    {"en":"Would you mind + -ing?","pt":"você se importaria","ex":"Would you mind closing the window?"},
+    {"en":"Do you mind if I…?","pt":"se importa se eu","ex":"Do you mind if I sit here?"},
+    {"en":"Do you want me to…?","pt":"oferecer: quer que eu…","ex":"Do you want me to help?"}]},
+  "ex":[{"en":"I'd like the chicken, please.","pt":"Quero o frango, por favor."},{"en":"Could you do me a favor?","pt":"Pode me fazer um favor?"},{"en":"Let me get that for you.","pt":"Deixa que eu pego para você."},{"en":"Is it okay if I leave early?","pt":"Tudo bem se eu sair mais cedo?"}],
+  "err":"Dizer \"I want a coffee\" no balcão. Soa seco; prefira \"Can I get a coffee?\" ou \"I'd like a coffee\". E responder \"Yes\" a \"Would you mind…?\": \"yes\" significa que você se importa."},
+
+  {"id":"c3","title":"Opinar e concordar","rule":"Tenha um começo pronto para opinar, concordar e discordar com educação. Isso dá tempo de pensar no resto.","map":{"en":"opinião","pt":"dar e reagir","kids":[
+    {"en":"opinar","pt":"eu acho","kids":[
+      {"en":"I think… / I feel like…","pt":"eu acho","ex":"I feel like it's too expensive."},
+      {"en":"If you ask me…","pt":"na minha opinião","ex":"If you ask me, it's a bad idea."}]},
+    {"en":"concordar","pt":"sim","kids":[
+      {"en":"Exactly. / Totally.","pt":"exatamente","ex":"Totally. I agree."},
+      {"en":"That makes sense.","pt":"faz sentido","ex":"Yeah, that makes sense."}]},
+    {"en":"discordar","pt":"com jeito","kids":[
+      {"en":"I see your point, but…","pt":"entendo, mas","ex":"I see your point, but I'm not sure."},
+      {"en":"I'm not so sure.","pt":"não tenho certeza","ex":"Hmm, I'm not so sure about that."}]}]},
+  "ex":[{"en":"I couldn't agree more.","pt":"Concordo totalmente."},{"en":"That's a good point.","pt":"Bem lembrado."},{"en":"I guess you're right.","pt":"Acho que você tem razão."},{"en":"Not really.","pt":"Na verdade, não."}],
+  "err":"Dizer \"I agree with you\" para tudo, ou \"I'm agree\". Agree é verbo: \"I agree\", sem \"am\"."},
+
+  {"id":"c4","title":"Ganhar tempo para pensar","rule":"Nativos também travam, mas preenchem o silêncio com expressões. Use-as em vez de \"éééé\" para ganhar segundos sem perder a conversa.","map":{"en":"ganhar tempo","pt":"preencher o silêncio","kids":[
+    {"en":"Well…","pt":"bom…","ex":"Well, it's complicated."},
+    {"en":"Let me think.","pt":"deixa eu pensar","ex":"Hmm, let me think."},
+    {"en":"How can I put it?","pt":"como posso dizer?","ex":"How can I put it… it's weird."},
+    {"en":"You know…","pt":"sabe…","ex":"It's, you know, kind of boring."},
+    {"en":"That's a good question.","pt":"boa pergunta","ex":"That's a good question."},
+    {"en":"I mean…","pt":"quer dizer…","ex":"I mean, it's not bad."}]},
+  "ex":[{"en":"What's the word…","pt":"Qual é a palavra…"},{"en":"It's kind of like a…","pt":"É meio que um…"},{"en":"Sort of.","pt":"Mais ou menos."},{"en":"Anyway…","pt":"Enfim…"}],
+  "err":"Ficar em silêncio procurando a palavra perfeita. Descreva: \"It's the thing you use to…\" mantém a conversa viva."},
+
+  {"id":"c5","title":"Quando você não entendeu","rule":"Não entender é normal com fala rápida. Ter frases prontas para pedir repetição, mais devagar ou explicação tira a vergonha e mantém a conversa.","map":{"en":"não entendi","pt":"pedir ajuda","kids":[
+    {"en":"Sorry?","pt":"como? (repete)","ex":"Sorry? I didn't catch that."},
+    {"en":"Could you say that again?","pt":"pode repetir?","ex":"Could you say that again, please?"},
+    {"en":"Could you slow down a bit?","pt":"mais devagar","ex":"Could you slow down a bit?"},
+    {"en":"What do you mean by…?","pt":"o que quer dizer com","ex":"What do you mean by 'sketchy'?"},
+    {"en":"So you're saying…?","pt":"conferir: então…","ex":"So you're saying we should wait?"}]},
+  "ex":[{"en":"I didn't catch your name.","pt":"Não peguei seu nome."},{"en":"Sorry, I missed that.","pt":"Desculpa, perdi essa parte."},{"en":"How do you spell that?","pt":"Como se escreve?"},{"en":"Got it, thanks.","pt":"Entendi, valeu."}],
+  "err":"Dizer \"Repeat, please\" (soa como ordem) ou \"I don't understand\" seco. Prefira \"Sorry, I didn't catch that\"."},
+
+  {"id":"c6","title":"Reagir e mostrar interesse","rule":"Ouvir bem também é reagir. Respostas curtas mostram que você está acompanhando e incentivam a pessoa a continuar.","map":{"en":"reagir","pt":"mostrar que está ouvindo","kids":[
+    {"en":"surpresa","pt":"sério?","kids":[
+      {"en":"Really? / No way!","pt":"sério? / não acredito!","ex":"No way! Seriously?"},
+      {"en":"You're kidding!","pt":"tá brincando!","ex":"You're kidding me!"}]},
+    {"en":"empatia","pt":"que pena / que bom","kids":[
+      {"en":"That's too bad.","pt":"que pena","ex":"Oh, that's too bad."},
+      {"en":"Good for you!","pt":"que bom para você","ex":"You got the job? Good for you!"}]},
+    {"en":"continuar","pt":"e aí?","kids":[
+      {"en":"And then what?","pt":"e aí?","ex":"And then what happened?"},
+      {"en":"How come?","pt":"como assim? por quê?","ex":"How come you left?"}]}]},
+  "ex":[{"en":"That sounds fun.","pt":"Parece divertido."},{"en":"Oh, I see.","pt":"Ah, entendi."},{"en":"Tell me about it.","pt":"Nem me fala."},{"en":"Fair enough.","pt":"Justo."}],
+  "err":"Responder só \"Yes\" ou \"Okay\" a tudo. Soa desinteressado; repetir a ideia (\"Oh, you moved?\") é mais natural."}
+]

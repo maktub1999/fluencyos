@@ -1,0 +1,94 @@
+[
+  {"id":"w1","title":"Uma raiz, uma família","rule":"Em inglês, uma raiz gera verbo, substantivo, adjetivo e advérbio só trocando o fim. Aprendendo a família, você reconhece palavras novas sem dicionário.","map":{"en":"work","pt":"trabalhar / trabalho","kids":[
+    {"en":"worker","pt":"trabalhador (quem faz)","ex":"He's a hard worker."},
+    {"en":"workable","pt":"viável (dá pra fazer)","ex":"That's a workable plan."},
+    {"en":"overwork","pt":"trabalhar demais","ex":"Don't overwork yourself."},
+    {"en":"rework","pt":"refazer","ex":"We need to rework this part."},
+    {"en":"homework","pt":"lição de casa","ex":"Did you do your homework?"},
+    {"en":"workout","pt":"treino (academia)","ex":"Great workout today!"}]},
+  "ex":[{"en":"care → careful → carefully → careless","pt":"cuidado → cuidadoso → com cuidado → descuidado"},{"en":"use → useful → useless → user","pt":"usar → útil → inútil → usuário"},{"en":"help → helpful → helpless → helper","pt":"ajudar → prestativo → indefeso → ajudante"},{"en":"friend → friendly → friendship → unfriendly","pt":"amigo → simpático → amizade → antipático"}],
+  "err":"Decorar cada palavra isolada. Ao aprender uma, pergunte: qual é a raiz? Que outras palavras saem dela?"},
+
+  {"id":"w2","title":"-ER, -OR, -IST: quem faz","rule":"Esses sufixos transformam um verbo ou assunto na pessoa (ou coisa) que faz: teach → teacher, act → actor, art → artist.","map":{"en":"quem faz","pt":"verbo + sufixo","kids":[
+    {"en":"-er","pt":"o mais comum","kids":[
+      {"en":"teach → teacher","pt":"professor","ex":"She's a great teacher."},
+      {"en":"drive → driver","pt":"motorista","ex":"The driver was nice."},
+      {"en":"open → opener","pt":"abridor (coisa)","ex":"Where's the bottle opener?"}]},
+    {"en":"-or","pt":"palavras latinas","kids":[
+      {"en":"act → actor","pt":"ator","ex":"He's a famous actor."},
+      {"en":"visit → visitor","pt":"visitante","ex":"We have visitors."}]},
+    {"en":"-ist","pt":"profissão / ideia","kids":[
+      {"en":"art → artist","pt":"artista","ex":"She's an artist."},
+      {"en":"tour → tourist","pt":"turista","ex":"It's full of tourists."}]}]},
+  "ex":[{"en":"I'm a fast learner.","pt":"Eu aprendo rápido."},{"en":"He's a heavy smoker.","pt":"Ele fuma muito."},{"en":"She's an early riser.","pt":"Ela acorda cedo."},{"en":"Are you a runner?","pt":"Você corre?"}],
+  "err":"Não usar o -er para descrever hábitos. \"I'm a good cook\" (cozinho bem) soa mais natural que \"I cook well\"."},
+
+  {"id":"w3","title":"-ABLE e -IBLE: dá para fazer","rule":"-able soma \"pode ser…\": wash → washable (lavável), afford → affordable (que dá para pagar). Com un-, vira o contrário.","map":{"en":"-able","pt":"pode ser feito","kids":[
+    {"en":"afford → affordable","pt":"acessível (preço)","ex":"It's pretty affordable."},
+    {"en":"rely → reliable","pt":"confiável","ex":"He's very reliable."},
+    {"en":"comfort → comfortable","pt":"confortável","ex":"This chair is comfortable."},
+    {"en":"believe → unbelievable","pt":"inacreditável","ex":"That's unbelievable!"},
+    {"en":"-ible","pt":"mesma ideia","kids":[
+      {"en":"possible / impossible","pt":"possível / impossível","ex":"It's impossible."},
+      {"en":"flexible","pt":"flexível","ex":"My hours are flexible."}]}]},
+  "ex":[{"en":"Is this seat available?","pt":"Esse lugar está livre?"},{"en":"The food was incredible.","pt":"A comida estava incrível."},{"en":"That's understandable.","pt":"É compreensível."},{"en":"It's not acceptable.","pt":"Não é aceitável."}],
+  "err":"Pronunciar \"comfortable\" com quatro sílabas (\"com-for-té-bol\"). Nativos dizem \"CÂMF-ter-bol\", três sílabas."},
+
+  {"id":"w4","title":"UN-, IN-, DIS-: o contrário","rule":"Prefixos de negação viram o sentido ao contrário. un- é o mais comum; in-/im-/il-/ir- aparecem em palavras latinas; dis- em verbos e substantivos.","map":{"en":"o contrário","pt":"prefixos de negação","kids":[
+    {"en":"un-","pt":"não","kids":[
+      {"en":"happy → unhappy","pt":"infeliz","ex":"She looks unhappy."},
+      {"en":"lock → unlock","pt":"destrancar (desfazer)","ex":"Unlock your phone."}]},
+    {"en":"in- / im- / ir- / il-","pt":"não (latino)","kids":[
+      {"en":"possible → impossible","pt":"impossível","ex":"Nothing is impossible."},
+      {"en":"correct → incorrect","pt":"incorreto","ex":"That's incorrect."},
+      {"en":"responsible → irresponsible","pt":"irresponsável","ex":"That was irresponsible."}]},
+    {"en":"dis-","pt":"oposto / desfazer","kids":[
+      {"en":"agree → disagree","pt":"discordar","ex":"I disagree."},
+      {"en":"like → dislike","pt":"não gostar","ex":"I dislike crowds."},
+      {"en":"appear → disappear","pt":"desaparecer","ex":"It just disappeared."}]}]},
+  "ex":[{"en":"I'm not unhappy, just tired.","pt":"Não estou infeliz, só cansado."},{"en":"Don't be impatient.","pt":"Não seja impaciente."},{"en":"I was disappointed.","pt":"Fiquei decepcionado."},{"en":"That's unfair!","pt":"Isso é injusto!"}],
+  "err":"Inventar \"inhappy\" ou \"unpossible\" pelo português. Na dúvida, un- é o mais comum em palavras do dia a dia."},
+
+  {"id":"w5","title":"RE-, OVER-, UNDER-, MIS-: como foi feito","rule":"Esses prefixos dizem COMO a ação aconteceu: de novo (re-), demais (over-), de menos (under-) ou errado (mis-).","map":{"en":"como foi feito","pt":"prefixos de modo","kids":[
+    {"en":"re-","pt":"de novo","kids":[
+      {"en":"do → redo","pt":"refazer","ex":"I had to redo it."},
+      {"en":"start → restart","pt":"reiniciar","ex":"Restart your phone."}]},
+    {"en":"over-","pt":"demais","kids":[
+      {"en":"sleep → oversleep","pt":"dormir demais (perder hora)","ex":"I overslept."},
+      {"en":"think → overthink","pt":"pensar demais","ex":"Don't overthink it."}]},
+    {"en":"under-","pt":"de menos","kids":[
+      {"en":"estimate → underestimate","pt":"subestimar","ex":"Don't underestimate her."},
+      {"en":"cook → undercooked","pt":"mal passado","ex":"The chicken is undercooked."}]},
+    {"en":"mis-","pt":"errado","kids":[
+      {"en":"understand → misunderstand","pt":"entender errado","ex":"Don't misunderstand me."},
+      {"en":"spell → misspell","pt":"escrever errado","ex":"I misspelled your name."}]}]},
+  "ex":[{"en":"Can you rewrite this part?","pt":"Pode reescrever essa parte?"},{"en":"It's overpriced.","pt":"Está caro demais."},{"en":"I feel underpaid.","pt":"Me sinto mal pago."},{"en":"It was a misunderstanding.","pt":"Foi um mal-entendido."}],
+  "err":"Usar \"again\" junto com re-: \"I'll redo it again\" repete a ideia. Diga \"I'll redo it\" ou \"I'll do it again\"."},
+
+  {"id":"w6","title":"-NESS, -MENT, -TION: virar substantivo","rule":"Esses sufixos transformam adjetivos e verbos em coisas: happy → happiness, enjoy → enjoyment, decide → decision.","map":{"en":"virar substantivo","pt":"o nome da ideia","kids":[
+    {"en":"-ness","pt":"de adjetivo","kids":[
+      {"en":"happy → happiness","pt":"felicidade","ex":"Money doesn't buy happiness."},
+      {"en":"kind → kindness","pt":"gentileza","ex":"Thanks for your kindness."}]},
+    {"en":"-ment","pt":"de verbo","kids":[
+      {"en":"agree → agreement","pt":"acordo","ex":"We reached an agreement."},
+      {"en":"pay → payment","pt":"pagamento","ex":"The payment is due Friday."}]},
+    {"en":"-tion / -sion","pt":"de verbo (latino)","kids":[
+      {"en":"inform → information","pt":"informação","ex":"I need more information."},
+      {"en":"decide → decision","pt":"decisão","ex":"It's your decision."}]}]},
+  "ex":[{"en":"I appreciate your help.","pt":"Agradeço sua ajuda."},{"en":"There's no improvement.","pt":"Não houve melhora."},{"en":"That's a good suggestion.","pt":"É uma boa sugestão."},{"en":"I can't hide my excitement.","pt":"Não consigo esconder minha empolgação."}],
+  "err":"Pronunciar -tion como \"ção\" ou \"tion\". Soa \"shən\": information = in-for-MEI-shən."},
+
+  {"id":"w7","title":"-FUL, -LESS, -LY: adjetivo e advérbio","rule":"-ful = cheio de; -less = sem. -ly transforma adjetivo em advérbio (como a ação é feita), parecido com o nosso -mente.","map":{"en":"-ful / -less / -ly","pt":"descrever","kids":[
+    {"en":"-ful","pt":"cheio de","kids":[
+      {"en":"use → useful","pt":"útil","ex":"That's really useful."},
+      {"en":"care → careful","pt":"cuidadoso","ex":"Be careful!"}]},
+    {"en":"-less","pt":"sem","kids":[
+      {"en":"use → useless","pt":"inútil","ex":"This app is useless."},
+      {"en":"home → homeless","pt":"sem-teto","ex":"He helps homeless people."}]},
+    {"en":"-ly","pt":"advérbio (-mente)","kids":[
+      {"en":"quick → quickly","pt":"rapidamente","ex":"Come quickly!"},
+      {"en":"careful → carefully","pt":"com cuidado","ex":"Drive carefully."},
+      {"en":"good → well","pt":"irregular: bem","ex":"You speak English well."}]}]},
+  "ex":[{"en":"Thank you, that's very helpful.","pt":"Obrigado, ajudou muito."},{"en":"I'm hopeless at math.","pt":"Sou péssimo em matemática."},{"en":"I totally forgot.","pt":"Esqueci completamente."},{"en":"Speak slowly, please.","pt":"Fale devagar, por favor."}],
+  "err":"Dizer \"I speak English good\". Para como a ação é feita, use advérbio: \"well\" (good → well é irregular)."}
+]
