@@ -3,7 +3,8 @@ import { missionFor, streak, trackPosition, weekDays, type DayLog, type DayStatu
 import type { PlacementResult } from '../core/placement'
 import type { Prefs } from '../core/prefs'
 import { dayKey } from '../core/srs'
-import { computeToday, db, getEpisodeResults, getLessons, getLogs, getMeta, setMeta, type LessonRecord } from '../data/db'
+import { STEPS } from '../core/course'
+import { computeToday, getCourseDone, getXp, db, getEpisodeResults, getLessons, getLogs, getMeta, setMeta, type LessonRecord } from '../data/db'
 import { BADGES, levelFor, newBadges, xpFor, type Stats } from '../core/xp'
 import { Confetti } from '../ui/Confetti'
 import { CountUp } from '../ui/CountUp'
@@ -31,6 +32,8 @@ export function Progress({ onPlacement }: { onPlacement: () => void }) {
         lessons: lessons.length,
         streak: streak(days, new Date()).current,
         doneDays: Object.values(days).filter(Boolean).length,
+        courseXp: await getXp(),
+        units: Object.values(await getCourseDone()).filter((n) => n >= STEPS).length,
       }
       const badges = await getMeta<Record<string, number>>('badges', {})
       const fresh = newBadges(stats, badges)

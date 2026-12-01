@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { ensureSeeded, getMeta, getPrefs } from './data/db'
+import { ensureSeeded, getMeta, getPrefs, setMeta, setPrefs } from './data/db'
 import { applyLook } from './ui/theme'
 import { setPreferredVoice } from './speech/tts'
 import { Shell, type Tab } from './ui/Shell'
@@ -46,7 +46,13 @@ export default function App() {
   const [syncNote, setSyncNote] = useState('')
 
   useEffect(() => {
-    Promise.all([ensureSeeded(), getMeta<string>('voice', '').then((v) => setPreferredVoice(v || null)), getPrefs().then(applyLook)])
+    Promise.all([ensureSeeded(), getMeta<string>('voice', '').then((v) => setPreferredVoice(v || null)), getPrefs().then(async (p) => {
+      if (!(await getMeta('look-v2', false))) {
+        p = { ...p, theme: 'light', accent: 'green' }
+        await Promise.all([setPrefs(p), setMeta('look-v2', true)])
+      }
+      applyLook(p)
+    })])
       .then(() => setReady(true))
       .catch(() => setError('Não foi possível abrir o banco local. Verifique se o navegador não está em modo privado.'))
     const token = gistToken()

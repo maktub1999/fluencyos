@@ -10,12 +10,12 @@ export interface Prefs {
   goals: { days: number; mined: number; speakMin: number }
 }
 
-export const DEFAULT_PREFS: Prefs = { name: '', accent: 'blue', theme: 'dark', newPerDay: 20, goals: { days: 5, mined: 30, speakMin: 30 } }
+export const DEFAULT_PREFS: Prefs = { name: '', accent: 'green', theme: 'light', newPerDay: 20, goals: { days: 5, mined: 30, speakMin: 30 } }
 
 // Preset colors only: each pair keeps contrast on the graphite background; `deep` replaces accent2 as text color in light mode.
 export const ACCENTS: Record<AccentId, { label: string; accent: string; accent2: string; deep: string }> = {
   blue: { label: 'Azul', accent: '#7c8cff', accent2: '#b7c0ff', deep: '#4453c9' },
-  green: { label: 'Verde', accent: '#4fd1a5', accent2: '#a6ecd3', deep: '#137a57' },
+  green: { label: 'Verde', accent: '#58c322', accent2: '#a3e07d', deep: '#3e8f12' },
   amber: { label: 'Âmbar', accent: '#f2b85b', accent2: '#f8d9a3', deep: '#94590b' },
   pink: { label: 'Rosa', accent: '#ff7eb6', accent2: '#ffc2dc', deep: '#b02a6a' },
   violet: { label: 'Violeta', accent: '#a78bfa', accent2: '#d4c6fd', deep: '#6441c9' },

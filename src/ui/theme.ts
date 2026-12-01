@@ -13,6 +13,7 @@ export function applyLook(p: { accent: AccentId; theme: ThemeId }) {
   root.dataset.theme = light ? 'light' : 'dark'
   root.style.setProperty('--accent', a.accent)
   root.style.setProperty('--accent-2', light ? a.deep : a.accent2)
+  root.style.setProperty('--accent-deep', a.deep)
   root.style.setProperty('--accent-soft', `${a.accent}${light ? '33' : '24'}`) // ~20% / ~14% alpha
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f5f6fa' : '#0f1218')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#ffffff' : '#131f24')
 }

@@ -6,6 +6,7 @@ const zero: Stats = { reviews: 0, mined: 0, speakMin: 0, episodes: 0, lessons: 0
 describe('xp', () => {
   it('weights speaking and lessons above passive work', () => {
     expect(xpFor(zero)).toBe(0)
+    expect(xpFor({ ...zero, courseXp: 70 })).toBe(70)
     expect(xpFor({ ...zero, reviews: 10, mined: 2, speakMin: 4, episodes: 1, lessons: 1, doneDays: 1 })).toBe(20 + 20 + 20 + 30 + 40 + 20)
   })
   it('levels need 100 × level XP each', () => {

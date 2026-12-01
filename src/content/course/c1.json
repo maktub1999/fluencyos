@@ -1,0 +1,153 @@
+{
+  "id": "c1",
+  "title": "C1 · Soar natural",
+  "about": "Ênfase, nuance, diplomacia, expressões idiomáticas e os marcadores que nativos usam o tempo todo.",
+  "units": [
+    {
+      "id": "c1u1",
+      "title": "Ênfase: what I need is…, it was… that",
+      "goal": "Destacar a parte importante da frase, como um nativo faz ao falar.",
+      "tip": {
+        "rule": "Para dar ênfase, mova o foco para o começo. What + frase + is/was: What I need is a break. It is/was + foco + that: It was Ana that called, not me. All I want is… = só quero… The thing is… = a questão é… Do/does/did + verbo também enfatiza: I do like it!",
+        "err": "\"What I need it's a break\" está errado: não repita o it. É \"What I need is a break\"."
+      },
+      "words": ["the thing is|a questão é", "all I want|tudo o que eu quero", "the point is|o ponto é", "the reason why|o motivo pelo qual", "do like|gostar sim", "actually|na verdade"],
+      "phrases": [
+        { "en": "What I need is a long vacation.", "pt": "O que eu preciso é de umas férias longas." },
+        { "en": "It was Ana who called, not me.", "pt": "Foi a Ana que ligou, não eu.", "alt": ["It was Ana that called, not me."] },
+        { "en": "The thing is, I don't have time.", "pt": "A questão é que eu não tenho tempo.", "alt": ["The thing is, I do not have time."] },
+        { "en": "All I want is a quiet weekend.", "pt": "Tudo o que eu quero é um fim de semana tranquilo." },
+        { "en": "I do like your idea, actually.", "pt": "Na verdade, eu gosto sim da sua ideia." },
+        { "en": "What surprised me was how fast it happened.", "pt": "O que me surpreendeu foi a rapidez com que aconteceu." },
+        { "en": "The reason why I left is simple.", "pt": "O motivo pelo qual eu saí é simples." },
+        { "en": "It's not the money that bothers me.", "pt": "Não é o dinheiro que me incomoda.", "alt": ["It is not the money that bothers me."] },
+        { "en": "The point is, we need to decide today.", "pt": "O ponto é que a gente precisa decidir hoje." },
+        { "en": "What we did was call the manager.", "pt": "O que a gente fez foi chamar o gerente." },
+        { "en": "She did warn us, to be fair.", "pt": "Ela avisou sim, para ser justo." },
+        { "en": "It was only later that I understood.", "pt": "Só mais tarde é que eu entendi." }
+      ]
+    },
+    {
+      "id": "c1u2",
+      "title": "Condicionais misturadas e had I known",
+      "goal": "Ligar um passado diferente a um presente diferente, e soar mais formal quando precisa.",
+      "tip": {
+        "rule": "Passado → presente: If I had taken that job, I would be in London now. Presente → passado: If I were more patient, I wouldn't have said that. Forma formal sem if: Had I known = If I had known; Should you need anything = If you need anything. But for = se não fosse por.",
+        "err": "Não confunda o tempo de cada lado: a parte do if fala de quando a condição acontece, a do would fala de quando o resultado aparece."
+      },
+      "words": ["had I known|se eu soubesse", "should you need|caso precise", "but for|se não fosse por", "otherwise|senão", "would be|estaria; seria", "taken|aceitado; pegado (take)"],
+      "phrases": [
+        { "en": "If I had taken that job, I'd be living in London now.", "pt": "Se eu tivesse aceitado aquele emprego, estaria morando em Londres agora.", "alt": ["If I had taken that job, I would be living in London now."] },
+        { "en": "If I were more patient, I wouldn't have said that.", "pt": "Se eu fosse mais paciente, não teria dito aquilo.", "alt": ["If I was more patient, I wouldn't have said that."] },
+        { "en": "Had I known, I would have come earlier.", "pt": "Se eu soubesse, teria vindo mais cedo." },
+        { "en": "Should you need anything, just call me.", "pt": "Caso precise de alguma coisa, é só me ligar." },
+        { "en": "But for your help, we would have failed.", "pt": "Se não fosse a sua ajuda, a gente teria fracassado." },
+        { "en": "If she hadn't missed the flight, she'd be here by now.", "pt": "Se ela não tivesse perdido o voo, já estaria aqui.", "alt": ["If she hadn't missed the flight, she would be here by now."] },
+        { "en": "Were it not for the traffic, we'd be on time.", "pt": "Se não fosse o trânsito, a gente chegaria na hora.", "alt": ["Were it not for the traffic, we would be on time."] },
+        { "en": "If I spoke Spanish, I would have understood the joke.", "pt": "Se eu falasse espanhol, teria entendido a piada." },
+        { "en": "Had we left earlier, we wouldn't be stuck now.", "pt": "Se a gente tivesse saído mais cedo, não estaria preso agora.", "alt": ["Had we left earlier, we would not be stuck now."] },
+        { "en": "Should the problem continue, contact support.", "pt": "Se o problema continuar, entre em contato com o suporte." },
+        { "en": "I'd be much happier if I hadn't moved.", "pt": "Eu estaria bem mais feliz se não tivesse me mudado.", "alt": ["I would be much happier if I hadn't moved."] },
+        { "en": "If he weren't so stubborn, he would have listened.", "pt": "Se ele não fosse tão teimoso, teria escutado.", "alt": ["If he wasn't so stubborn, he would have listened."] }
+      ]
+    },
+    {
+      "id": "c1u3",
+      "title": "Diplomacia: suavizar o que você diz",
+      "goal": "Pedir, discordar e criticar sem soar grosso, como no trabalho em inglês.",
+      "tip": {
+        "rule": "Nativos suavizam muito: I was wondering if you could… (pedido), I'm not sure that's the best option (discordar), It might be worth… (sugerir), Would you mind…? (pedido), a bit / slightly / not quite (diminuir a crítica). O passado deixa mais educado: I wanted to ask…",
+        "err": "\"You are wrong\" soa agressivo. Prefira \"I see it a bit differently\" ou \"I'm not sure I agree\".",
+        "ref": "c2"
+      },
+      "words": ["I was wondering|eu queria saber", "might be worth|talvez valha a pena", "slightly|um pouco", "not quite|não exatamente", "concern|preocupação", "suggest|sugerir"],
+      "phrases": [
+        { "en": "I was wondering if you could help me with this.", "pt": "Eu queria saber se você poderia me ajudar com isso." },
+        { "en": "I'm not sure that's the best option.", "pt": "Não sei se essa é a melhor opção.", "alt": ["I am not sure that's the best option."] },
+        { "en": "It might be worth checking again.", "pt": "Talvez valha a pena conferir de novo." },
+        { "en": "Would you mind sending it again?", "pt": "Você se importaria de enviar de novo?" },
+        { "en": "I see it a bit differently.", "pt": "Eu vejo isso de um jeito um pouco diferente." },
+        { "en": "That's not quite what I meant.", "pt": "Não foi bem isso que eu quis dizer.", "alt": ["That is not quite what I meant."] },
+        { "en": "My only concern is the deadline.", "pt": "Minha única preocupação é o prazo." },
+        { "en": "Could I suggest a slightly different approach?", "pt": "Posso sugerir uma abordagem um pouco diferente?" },
+        { "en": "I wanted to ask you something.", "pt": "Eu queria te perguntar uma coisa." },
+        { "en": "Perhaps we could look at other options.", "pt": "Talvez a gente pudesse ver outras opções." },
+        { "en": "I'm afraid I won't be able to make it.", "pt": "Infelizmente não vou conseguir ir.", "alt": ["I'm afraid I will not be able to make it."] },
+        { "en": "With all due respect, I disagree.", "pt": "Com todo o respeito, eu discordo." }
+      ]
+    },
+    {
+      "id": "c1u4",
+      "title": "Expressões idiomáticas do dia a dia",
+      "goal": "Entender e usar as expressões que aparecem em séries, reuniões e conversas.",
+      "tip": {
+        "rule": "Idioms não se traduzem palavra por palavra: aprenda o bloco inteiro e a situação. Comece pelas que nativos usam toda semana: it's up to you, on the same page, a piece of cake, call it a day, get the hang of it, no big deal, over the moon.",
+        "err": "Não traduza idioms do português: \"pagar o pato\" não é \"pay the duck\". Use o equivalente: \"take the blame\"."
+      },
+      "words": ["up to you|você decide", "the same page|mesma página (alinhados)", "call it a day|encerrar por hoje", "get the hang of|pegar o jeito", "no big deal|nada de mais", "piece of cake|moleza"],
+      "phrases": [
+        { "en": "It's up to you.", "pt": "Você que sabe.", "alt": ["It is up to you."] },
+        { "en": "Let's make sure we're on the same page.", "pt": "Vamos garantir que estamos alinhados.", "alt": ["Let's make sure we are on the same page."] },
+        { "en": "Let's call it a day.", "pt": "Vamos encerrar por hoje." },
+        { "en": "You'll get the hang of it.", "pt": "Você vai pegar o jeito.", "alt": ["You will get the hang of it."] },
+        { "en": "Don't worry, it's no big deal.", "pt": "Relaxa, não é nada de mais.", "alt": ["Don't worry, it is no big deal."] },
+        { "en": "The test was a piece of cake.", "pt": "A prova foi moleza." },
+        { "en": "She was over the moon about the news.", "pt": "Ela ficou radiante com a notícia." },
+        { "en": "I'm on the fence about it.", "pt": "Estou em dúvida sobre isso.", "alt": ["I am on the fence about it."] },
+        { "en": "Let's play it by ear.", "pt": "Vamos ver como as coisas andam." },
+        { "en": "It cost an arm and a leg.", "pt": "Custou os olhos da cara." },
+        { "en": "I'll take the blame for it.", "pt": "Eu vou pagar o pato por isso.", "alt": ["I will take the blame for it."] },
+        { "en": "Break a leg tonight!", "pt": "Boa sorte hoje à noite!" }
+      ]
+    },
+    {
+      "id": "c1u5",
+      "title": "Collocations: as palavras que andam juntas",
+      "goal": "Trocar traduções literais pelas combinações que nativos usam.",
+      "tip": {
+        "rule": "Collocation é a combinação natural de palavras. Make: a decision, a mistake, progress, an effort. Do: homework, a favor, business. Take: a break, a risk, into account, part in. Strong/heavy: strong coffee, heavy rain, heavy traffic. Aprenda o par, não a palavra solta.",
+        "err": "\"Make a question\" e \"take a decision\" (no inglês americano) soam estranhos: é \"ask a question\" e \"make a decision\"."
+      },
+      "words": ["make a decision|tomar uma decisão", "take a risk|correr um risco", "heavy rain|chuva forte", "pay attention|prestar atenção", "take into account|levar em conta", "make progress|progredir"],
+      "phrases": [
+        { "en": "We need to make a decision today.", "pt": "A gente precisa tomar uma decisão hoje." },
+        { "en": "Can I ask you a question?", "pt": "Posso te fazer uma pergunta?" },
+        { "en": "Let's take a short break.", "pt": "Vamos fazer uma pausa curta." },
+        { "en": "You're making real progress.", "pt": "Você está progredindo de verdade.", "alt": ["You are making real progress."] },
+        { "en": "Could you do me a favor?", "pt": "Você pode me fazer um favor?" },
+        { "en": "Sometimes you have to take a risk.", "pt": "Às vezes você tem que correr um risco." },
+        { "en": "There was heavy traffic on the way.", "pt": "Tinha trânsito pesado no caminho." },
+        { "en": "Please pay attention to the details.", "pt": "Por favor, preste atenção aos detalhes." },
+        { "en": "We should take the cost into account.", "pt": "A gente deveria levar o custo em conta." },
+        { "en": "I made a terrible mistake.", "pt": "Eu cometi um erro terrível." },
+        { "en": "I like my coffee really strong.", "pt": "Eu gosto do café bem forte." },
+        { "en": "She's taking part in a competition.", "pt": "Ela está participando de uma competição.", "alt": ["She is taking part in a competition."] }
+      ]
+    },
+    {
+      "id": "c1u6",
+      "title": "Marcadores da fala: to be fair, mind you, anyway",
+      "goal": "Usar as palavrinhas que organizam a conversa e fazem você soar fluente.",
+      "tip": {
+        "rule": "Marcadores guiam quem ouve: to be fair (concessão), mind you (mas veja bem), having said that (dito isso), as it turns out (no fim das contas), anyway (enfim, voltando), by the way (aliás), I mean (quer dizer), you know (sabe), basically (resumindo).",
+        "err": "Não abuse de \"so\" e \"like\" em toda frase: alterne com \"anyway\", \"I mean\", \"basically\".",
+        "ref": "c4"
+      },
+      "words": ["to be fair|para ser justo", "mind you|mas veja bem", "having said that|dito isso", "as it turns out|no fim das contas", "anyway|enfim", "I mean|quer dizer"],
+      "phrases": [
+        { "en": "To be fair, he did try his best.", "pt": "Para ser justo, ele fez o melhor que pôde." },
+        { "en": "It's expensive. Mind you, it's really good.", "pt": "É caro. Mas veja bem, é muito bom.", "alt": ["It is expensive. Mind you, it is really good."] },
+        { "en": "Having said that, I still think we should go.", "pt": "Dito isso, eu ainda acho que a gente devia ir." },
+        { "en": "As it turns out, she was right all along.", "pt": "No fim das contas, ela estava certa o tempo todo." },
+        { "en": "Anyway, where was I?", "pt": "Enfim, onde eu estava?" },
+        { "en": "I mean, it's not the end of the world.", "pt": "Quer dizer, não é o fim do mundo.", "alt": ["I mean, it is not the end of the world."] },
+        { "en": "By the way, did you get my message?", "pt": "Aliás, você recebeu minha mensagem?" },
+        { "en": "Basically, we have two options.", "pt": "Resumindo, a gente tem duas opções." },
+        { "en": "You know what I mean?", "pt": "Sabe o que eu quero dizer?" },
+        { "en": "Funnily enough, I was just thinking about you.", "pt": "Por coincidência, eu estava pensando em você agora mesmo." },
+        { "en": "Speaking of which, how's your new job?", "pt": "Falando nisso, como está o emprego novo?" },
+        { "en": "At the end of the day, it's your call.", "pt": "No fim das contas, a decisão é sua.", "alt": ["At the end of the day, it is your call."] }
+      ]
+    }
+  ]
+}
