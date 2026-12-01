@@ -1,0 +1,155 @@
+{
+  "id": "b1",
+  "title": "B1 · Conversas de verdade",
+  "about": "Contar histórias, falar há quanto tempo, fazer condições, ligar ideias e usar phrasal verbs.",
+  "units": [
+    {
+      "id": "b1u1",
+      "title": "Contar uma história: estava fazendo quando…",
+      "goal": "Narrar algo que aconteceu, com o cenário e a interrupção.",
+      "tip": {
+        "rule": "Past continuous (was/were + -ing) monta o cenário, a ação em andamento. Past simple conta o que aconteceu no meio dela: I was cooking when the phone rang. While = enquanto (com a ação longa); when = quando (com a ação curta).",
+        "err": "Não use o past continuous para a sequência de fatos: \"I woke up, took a shower and left\", não \"I was waking up, was taking…\".",
+        "ref": "t4"
+      },
+      "words": ["while|enquanto", "suddenly|de repente", "happen|acontecer", "drop|deixar cair", "notice|notar", "on my way|no caminho"],
+      "phrases": [
+        { "en": "I was cooking when the phone rang.", "pt": "Eu estava cozinhando quando o telefone tocou." },
+        { "en": "What were you doing at nine last night?", "pt": "O que você estava fazendo às nove ontem à noite?" },
+        { "en": "It was raining when we left the house.", "pt": "Estava chovendo quando a gente saiu de casa." },
+        { "en": "I dropped my phone while I was running.", "pt": "Eu deixei o celular cair enquanto corria.", "alt": ["I dropped my phone while I was jogging."] },
+        { "en": "She wasn't listening, so she missed it.", "pt": "Ela não estava prestando atenção, então perdeu.", "alt": ["She was not listening, so she missed it."] },
+        { "en": "Suddenly, the lights went out.", "pt": "De repente, a luz acabou." },
+        { "en": "I saw an old friend on my way to work.", "pt": "Eu vi um velho amigo no caminho para o trabalho." },
+        { "en": "We were talking about you!", "pt": "A gente estava falando de você!" },
+        { "en": "While he was sleeping, someone stole his bag.", "pt": "Enquanto ele dormia, alguém roubou a bolsa dele." },
+        { "en": "What happened next?", "pt": "E o que aconteceu depois?" },
+        { "en": "I didn't notice that you were there.", "pt": "Eu não percebi que você estava lá.", "alt": ["I didn't notice you were there."] },
+        { "en": "Everyone was laughing, but I didn't get the joke.", "pt": "Todo mundo estava rindo, mas eu não entendi a piada." }
+      ]
+    },
+    {
+      "id": "b1u2",
+      "title": "Há quanto tempo: for, since e venho fazendo",
+      "goal": "Dizer há quanto tempo algo acontece e o que você anda fazendo.",
+      "tip": {
+        "rule": "Para algo que começou no passado e continua: have been + -ing (ação) ou have + particípio (estado: know, live, be). For + período (for two years), since + ponto de partida (since 2020). Pergunta-chave: How long have you been…?",
+        "err": "O português usa o presente (\"moro aqui há 3 anos\"), mas o inglês não: é \"I've lived here for three years\", não \"I live here for three years\".",
+        "ref": "t6"
+      },
+      "words": ["for|por; há (período)", "since|desde", "how long|há quanto tempo", "lately|ultimamente", "recently|recentemente", "all day|o dia todo"],
+      "phrases": [
+        { "en": "How long have you been learning English?", "pt": "Há quanto tempo você estuda inglês?" },
+        { "en": "I've been learning English for two years.", "pt": "Eu estudo inglês há dois anos.", "alt": ["I have been learning English for two years."] },
+        { "en": "We've lived here since 2018.", "pt": "A gente mora aqui desde 2018.", "alt": ["We have lived here since 2018."] },
+        { "en": "I've been waiting for an hour!", "pt": "Estou esperando há uma hora!", "alt": ["I have been waiting for an hour!"] },
+        { "en": "She's been working too much lately.", "pt": "Ela anda trabalhando demais ultimamente.", "alt": ["She has been working too much lately."] },
+        { "en": "It's been raining all day.", "pt": "Está chovendo o dia todo.", "alt": ["It has been raining all day."] },
+        { "en": "I haven't seen him since last year.", "pt": "Não vejo ele desde o ano passado.", "alt": ["I have not seen him since last year."] },
+        { "en": "How long have you known each other?", "pt": "Há quanto tempo vocês se conhecem?" },
+        { "en": "What have you been up to?", "pt": "O que você tem feito?" },
+        { "en": "I've been feeling tired recently.", "pt": "Tenho me sentido cansado recentemente.", "alt": ["I have been feeling tired recently."] },
+        { "en": "They've been together for five years.", "pt": "Eles estão juntos há cinco anos.", "alt": ["They have been together for five years."] },
+        { "en": "Sorry I'm late, have you been here long?", "pt": "Desculpa o atraso, faz tempo que você chegou?" }
+      ]
+    },
+    {
+      "id": "b1u3",
+      "title": "If, when, unless: condições reais",
+      "goal": "Falar do que vai acontecer dependendo de algo.",
+      "tip": {
+        "rule": "Condição real sobre o futuro: If + presente, will + verbo (If it rains, I'll stay home). Verdade geral: If/When + presente, presente. Unless = a menos que (if not). Depois de if/when/as soon as, o inglês usa o presente mesmo falando do futuro.",
+        "err": "Não diga \"If it will rain\". Depois de if vem o presente: \"If it rains\".",
+        "ref": "t9"
+      },
+      "words": ["unless|a menos que", "as soon as|assim que", "in case|caso; por precaução", "otherwise|senão", "depend|depender", "on time|na hora"],
+      "phrases": [
+        { "en": "If it rains, we'll stay home.", "pt": "Se chover, a gente fica em casa.", "alt": ["If it rains, we will stay home."] },
+        { "en": "I'll call you as soon as I arrive.", "pt": "Eu te ligo assim que chegar.", "alt": ["I will call you as soon as I arrive."] },
+        { "en": "If you heat ice, it melts.", "pt": "Se você esquenta o gelo, ele derrete." },
+        { "en": "We'll miss the train unless we leave now.", "pt": "A gente vai perder o trem se não sair agora.", "alt": ["We will miss the train unless we leave now."] },
+        { "en": "What will you do if you don't get the job?", "pt": "O que você vai fazer se não conseguir o emprego?" },
+        { "en": "Take an umbrella in case it rains.", "pt": "Leva um guarda-chuva caso chova." },
+        { "en": "If you need anything, just let me know.", "pt": "Se precisar de alguma coisa, é só me avisar." },
+        { "en": "When I get home, I usually take a shower.", "pt": "Quando chego em casa, geralmente tomo banho." },
+        { "en": "It depends on the weather.", "pt": "Depende do tempo." },
+        { "en": "Hurry up, otherwise we'll be late.", "pt": "Anda logo, senão a gente vai se atrasar.", "alt": ["Hurry up, otherwise we will be late."] },
+        { "en": "If I have time, I'll help you.", "pt": "Se eu tiver tempo, eu te ajudo.", "alt": ["If I have time, I will help you."] },
+        { "en": "You won't pass unless you study.", "pt": "Você não vai passar se não estudar.", "alt": ["You will not pass unless you study."] }
+      ]
+    },
+    {
+      "id": "b1u4",
+      "title": "Doing ou to do: verbos que pedem -ing ou to",
+      "goal": "Acertar o verbo depois de like, want, stop, enjoy e companhia.",
+      "tip": {
+        "rule": "Depois de enjoy, mind, avoid, finish, keep, suggest e de preposições (about, of, at): -ing. Depois de want, need, decide, plan, hope, try, would like: to + verbo. Stop doing = parar de fazer; stop to do = parar para fazer. Remember to do = lembrar de fazer (antes); remember doing = lembrar de ter feito.",
+        "err": "Depois de preposição sempre -ing: \"I'm thinking about moving\", não \"thinking about to move\"."
+      },
+      "words": ["enjoy|curtir", "avoid|evitar", "mind|se importar", "decide|decidir", "keep|continuar", "used to|acostumado"],
+      "phrases": [
+        { "en": "I enjoy cooking on weekends.", "pt": "Eu curto cozinhar nos fins de semana." },
+        { "en": "I want to learn how to swim.", "pt": "Eu quero aprender a nadar." },
+        { "en": "Do you mind opening the window?", "pt": "Você se importa de abrir a janela?" },
+        { "en": "She decided to quit her job.", "pt": "Ela decidiu largar o emprego." },
+        { "en": "I'm thinking about moving to Canada.", "pt": "Estou pensando em me mudar para o Canadá.", "alt": ["I am thinking about moving to Canada."] },
+        { "en": "He stopped smoking last year.", "pt": "Ele parou de fumar no ano passado." },
+        { "en": "Try to avoid eating late at night.", "pt": "Tente evitar comer tarde da noite." },
+        { "en": "Don't forget to lock the door.", "pt": "Não esquece de trancar a porta." },
+        { "en": "I'm not used to waking up so early.", "pt": "Não estou acostumado a acordar tão cedo.", "alt": ["I am not used to waking up so early."] },
+        { "en": "She keeps asking the same question.", "pt": "Ela fica fazendo a mesma pergunta." },
+        { "en": "We're planning to travel in July.", "pt": "A gente está planejando viajar em julho.", "alt": ["We are planning to travel in July."] },
+        { "en": "I'm really good at forgetting names.", "pt": "Eu sou ótimo em esquecer nomes.", "alt": ["I am really good at forgetting names."] }
+      ]
+    },
+    {
+      "id": "b1u5",
+      "title": "Who, which, that, where: juntar ideias",
+      "goal": "Descrever pessoas, coisas e lugares numa frase só.",
+      "tip": {
+        "rule": "Who para pessoas, which para coisas, that para os dois (mais comum na fala), where para lugares, whose = cujo. Quando o who/which/that é objeto, pode sumir: the movie (that) I saw.",
+        "err": "Não repita o pronome: \"the man who I met him\" está errado; é \"the man (who) I met\"."
+      },
+      "words": ["who|que (pessoa)", "which|que (coisa)", "where|onde", "whose|cujo; de quem", "the one|aquele; o que", "kind of|tipo de"],
+      "phrases": [
+        { "en": "She's the woman who lives next door.", "pt": "Ela é a mulher que mora ao lado.", "alt": ["She's the woman that lives next door."] },
+        { "en": "This is the book I told you about.", "pt": "Esse é o livro de que te falei.", "alt": ["This is the book that I told you about."] },
+        { "en": "That's the restaurant where we met.", "pt": "Aquele é o restaurante onde a gente se conheceu." },
+        { "en": "I have a friend whose father is a pilot.", "pt": "Eu tenho um amigo cujo pai é piloto." },
+        { "en": "The phone that I bought is broken.", "pt": "O celular que eu comprei está quebrado.", "alt": ["The phone I bought is broken."] },
+        { "en": "Is this the one you wanted?", "pt": "É este que você queria?", "alt": ["Is this the one that you wanted?"] },
+        { "en": "He's the kind of person who never gives up.", "pt": "Ele é o tipo de pessoa que nunca desiste." },
+        { "en": "Do you know anyone who speaks German?", "pt": "Você conhece alguém que fala alemão?" },
+        { "en": "The city where I grew up is very small.", "pt": "A cidade onde eu cresci é bem pequena." },
+        { "en": "Everything she said was true.", "pt": "Tudo o que ela disse era verdade." },
+        { "en": "It's a movie that everyone should watch.", "pt": "É um filme que todo mundo deveria ver." },
+        { "en": "The guy I was talking to is my boss.", "pt": "O cara com quem eu estava falando é o meu chefe." }
+      ]
+    },
+    {
+      "id": "b1u6",
+      "title": "Phrasal verbs do dia a dia",
+      "goal": "Usar os phrasal verbs que aparecem em toda conversa.",
+      "tip": {
+        "rule": "A partícula muda o sentido do verbo: up costuma dar a ideia de completar ou aparecer, out de sair ou ir até o fim, off de desligar ou cancelar. Com objeto que é pronome, ele vai no meio: turn it off, pick her up.",
+        "err": "\"Turn off it\" está errado: com pronome é \"turn it off\".",
+        "ref": "ph10"
+      },
+      "words": ["pick up|buscar; atender", "find out|descobrir", "give up|desistir", "put off|adiar", "run out of|ficar sem", "show up|aparecer"],
+      "phrases": [
+        { "en": "Can you pick me up at six?", "pt": "Você pode me buscar às seis?" },
+        { "en": "I just found out the truth.", "pt": "Acabei de descobrir a verdade." },
+        { "en": "Don't give up now.", "pt": "Não desiste agora." },
+        { "en": "We had to put off the meeting.", "pt": "A gente teve que adiar a reunião." },
+        { "en": "We ran out of coffee.", "pt": "Acabou o café." },
+        { "en": "He didn't show up at the party.", "pt": "Ele não apareceu na festa.", "alt": ["He did not show up at the party."] },
+        { "en": "Turn it off, please.", "pt": "Desliga isso, por favor." },
+        { "en": "I need to figure out what to do.", "pt": "Eu preciso descobrir o que fazer." },
+        { "en": "Let's hang out this weekend.", "pt": "Vamos sair juntos neste fim de semana." },
+        { "en": "Hold on, I'll be right back.", "pt": "Espera aí, já volto.", "alt": ["Hold on, I will be right back."] },
+        { "en": "Can you fill out this form?", "pt": "Você pode preencher este formulário?" },
+        { "en": "Things will work out, don't worry.", "pt": "As coisas vão dar certo, não se preocupa." }
+      ]
+    }
+  ]
+}

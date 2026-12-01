@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { accepts, lessonExercises, position, skipTest, spokenScore, type Section, type Unit } from './course'
 import { SECTIONS } from './courseData'
+import { TRACKS } from './theory'
 
 const seq = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
 
@@ -67,6 +68,7 @@ describe('course', () => {
         expect(u.phrases.length).toBeGreaterThanOrEqual(8)
         expect(u.words.every((w) => /^[^|]+\|[^|]+$/.test(w))).toBe(true)
         expect(u.tip.rule).toBeTruthy()
+        if (u.tip.ref) expect(TRACKS.flatMap((t) => t.lessons).some((l) => l.id === u.tip.ref)).toBe(true)
         for (let n = 0; n < 5; n++)
           for (const e of lessonExercises(u, n, seq(n + 1)))
             if (e.type === 'gap') expect(`${e.before}${e.options[e.answer]}${e.after}`.replace(/\s+/g, ' ').trim()).toBe(e.phrase.en)

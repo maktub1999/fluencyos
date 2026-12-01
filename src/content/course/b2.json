@@ -1,0 +1,155 @@
+{
+  "id": "b2",
+  "title": "B2 · Fluência",
+  "about": "Hipóteses, arrependimentos, voz passiva, contar o que os outros disseram, deduzir e argumentar.",
+  "units": [
+    {
+      "id": "b2u1",
+      "title": "Se eu fosse… se eu tivesse…: hipóteses",
+      "goal": "Imaginar situações, dar conselhos com \"se eu fosse você\" e falar de arrependimentos.",
+      "tip": {
+        "rule": "Hipótese no presente: If + passado, would + verbo (If I had money, I'd travel). If I were you = se eu fosse você. Passado que não aconteceu: If + had + particípio, would have + particípio (If I had known, I would have come). I wish + passado = queria que fosse diferente agora.",
+        "err": "Não use would nos dois lados: \"If I would have time\" está errado; é \"If I had time, I would…\".",
+        "ref": "t10"
+      },
+      "words": ["wish|queria que", "if I were you|se eu fosse você", "would|-ria", "regret|se arrepender", "known|sabido (know)", "afford|ter dinheiro para"],
+      "phrases": [
+        { "en": "If I had more time, I'd learn to play the guitar.", "pt": "Se eu tivesse mais tempo, aprenderia a tocar violão.", "alt": ["If I had more time, I would learn to play the guitar."] },
+        { "en": "If I were you, I'd talk to her.", "pt": "Se eu fosse você, falaria com ela.", "alt": ["If I were you, I would talk to her."] },
+        { "en": "What would you do if you won the lottery?", "pt": "O que você faria se ganhasse na loteria?" },
+        { "en": "I wish I could speak English fluently.", "pt": "Queria conseguir falar inglês fluentemente." },
+        { "en": "If I had known, I would have called you.", "pt": "Se eu soubesse, teria te ligado.", "alt": ["If I'd known, I would have called you.", "If I had known, I'd have called you."] },
+        { "en": "We would have missed the flight if we hadn't run.", "pt": "A gente teria perdido o voo se não tivesse corrido.", "alt": ["We'd have missed the flight if we hadn't run."] },
+        { "en": "I wish I hadn't said that.", "pt": "Queria não ter dito aquilo.", "alt": ["I wish I had not said that."] },
+        { "en": "If I could afford it, I'd buy a house.", "pt": "Se eu tivesse dinheiro, compraria uma casa.", "alt": ["If I could afford it, I would buy a house."] },
+        { "en": "It would be great if you could come.", "pt": "Seria ótimo se você pudesse vir." },
+        { "en": "I wish it wasn't so cold.", "pt": "Queria que não estivesse tão frio.", "alt": ["I wish it weren't so cold."] },
+        { "en": "What would you have done in my place?", "pt": "O que você teria feito no meu lugar?" },
+        { "en": "If she hadn't helped me, I'd still be lost.", "pt": "Se ela não tivesse me ajudado, eu ainda estaria perdido.", "alt": ["If she hadn't helped me, I would still be lost."] }
+      ]
+    },
+    {
+      "id": "b2u2",
+      "title": "Voz passiva: o que foi feito",
+      "goal": "Falar do que foi feito quando quem fez não importa.",
+      "tip": {
+        "rule": "Be + particípio, no tempo que você precisar: it is made, it was built, it has been sold, it's being fixed, it will be delivered. Quem fez entra com by, só se importar. Na fala é muito comum get: I got fired, it got stolen.",
+        "err": "\"I was born\" já é passiva; não diga \"I born\" nem \"I am born in 1990\"."
+      },
+      "words": ["built|construído", "made|feito", "stolen|roubado", "delivered|entregue", "fired|demitido", "cancelled|cancelado"],
+      "phrases": [
+        { "en": "This house was built in 1950.", "pt": "Esta casa foi construída em 1950." },
+        { "en": "My car is being fixed.", "pt": "Meu carro está sendo consertado." },
+        { "en": "The meeting has been cancelled.", "pt": "A reunião foi cancelada.", "alt": ["The meeting has been canceled."] },
+        { "en": "Your order will be delivered tomorrow.", "pt": "Seu pedido será entregue amanhã." },
+        { "en": "My bike got stolen last week.", "pt": "Minha bicicleta foi roubada semana passada.", "alt": ["My bike was stolen last week."] },
+        { "en": "He got fired for being late.", "pt": "Ele foi demitido por chegar atrasado.", "alt": ["He was fired for being late."] },
+        { "en": "Where were you born?", "pt": "Onde você nasceu?" },
+        { "en": "English is spoken all over the world.", "pt": "O inglês é falado no mundo todo." },
+        { "en": "The windows are cleaned every Monday.", "pt": "As janelas são limpas toda segunda." },
+        { "en": "Smoking is not allowed here.", "pt": "Não é permitido fumar aqui.", "alt": ["Smoking isn't allowed here."] },
+        { "en": "The movie was directed by a Brazilian.", "pt": "O filme foi dirigido por um brasileiro." },
+        { "en": "I was told to wait here.", "pt": "Me disseram para esperar aqui." }
+      ]
+    },
+    {
+      "id": "b2u3",
+      "title": "Ele disse que…: contar o que ouviu",
+      "goal": "Repassar o que alguém disse, perguntou ou pediu.",
+      "tip": {
+        "rule": "Say (algo) / tell (alguém): She said (that) she was tired. He told me to wait. Pergunta vira afirmação: He asked if I was OK / She asked where I lived. Ao contar depois, o tempo costuma recuar um passo (is → was, will → would), mas na conversa, se ainda é verdade, pode ficar igual.",
+        "err": "\"He said me\" está errado: é \"he told me\" ou \"he said to me\"."
+      },
+      "words": ["said|disse (say)", "told|disse a; contou (tell)", "asked|perguntou; pediu", "if|se", "whether|se (entre opções)", "mention|mencionar"],
+      "phrases": [
+        { "en": "She said she was tired.", "pt": "Ela disse que estava cansada.", "alt": ["She said that she was tired."] },
+        { "en": "He told me to wait outside.", "pt": "Ele me disse para esperar lá fora." },
+        { "en": "They asked if we were ready.", "pt": "Eles perguntaram se a gente estava pronto.", "alt": ["They asked whether we were ready."] },
+        { "en": "She asked me where I lived.", "pt": "Ela me perguntou onde eu morava." },
+        { "en": "He said he would call later.", "pt": "Ele disse que ia ligar mais tarde.", "alt": ["He said that he would call later."] },
+        { "en": "I told you so!", "pt": "Eu te avisei!" },
+        { "en": "My boss asked me to stay late.", "pt": "Meu chefe me pediu para ficar até mais tarde." },
+        { "en": "She didn't mention that she was leaving.", "pt": "Ela não mencionou que ia embora.", "alt": ["She did not mention that she was leaving."] },
+        { "en": "He wanted to know what time it was.", "pt": "Ele queria saber que horas eram." },
+        { "en": "The doctor told me not to worry.", "pt": "O médico me disse para não me preocupar." },
+        { "en": "Did he say why he couldn't come?", "pt": "Ele disse por que não podia vir?" },
+        { "en": "Can you tell me where the station is?", "pt": "Você pode me dizer onde fica a estação?" }
+      ]
+    },
+    {
+      "id": "b2u4",
+      "title": "Past perfect: o que já tinha acontecido",
+      "goal": "Narrar com camadas: o que tinha acontecido antes de outro momento no passado.",
+      "tip": {
+        "rule": "Had + particípio = o passado antes do passado: When I arrived, the movie had already started. Muito usado com already, just, never, by the time e com before/after. Na fala vira 'd: I'd never seen snow before.",
+        "err": "Se a ordem já é óbvia (before, after), o past simple basta. Não exagere no had.",
+        "ref": "t7"
+      },
+      "words": ["already|já", "by the time|quando (até o momento em que)", "before|antes", "realize|perceber", "forgot|esqueceu (forget)", "left|saiu (leave)"],
+      "phrases": [
+        { "en": "When I arrived, the movie had already started.", "pt": "Quando eu cheguei, o filme já tinha começado." },
+        { "en": "I'd never seen snow before that trip.", "pt": "Eu nunca tinha visto neve antes daquela viagem.", "alt": ["I had never seen snow before that trip."] },
+        { "en": "By the time we got there, everyone had left.", "pt": "Quando a gente chegou, todo mundo já tinha ido embora." },
+        { "en": "She realized she had forgotten her keys.", "pt": "Ela percebeu que tinha esquecido as chaves.", "alt": ["She realized she'd forgotten her keys."] },
+        { "en": "He had just finished when I called.", "pt": "Ele tinha acabado de terminar quando eu liguei.", "alt": ["He'd just finished when I called."] },
+        { "en": "Had you ever been there before?", "pt": "Você já tinha ido lá antes?" },
+        { "en": "I was nervous because I hadn't studied.", "pt": "Eu estava nervoso porque não tinha estudado.", "alt": ["I was nervous because I had not studied."] },
+        { "en": "The train had left before we got to the station.", "pt": "O trem tinha saído antes de a gente chegar na estação." },
+        { "en": "We had known each other for years.", "pt": "A gente se conhecia havia anos." },
+        { "en": "After he had eaten, he went to bed.", "pt": "Depois de comer, ele foi dormir.", "alt": ["After he ate, he went to bed."] },
+        { "en": "I couldn't get in because I'd lost my key.", "pt": "Não consegui entrar porque tinha perdido a chave.", "alt": ["I couldn't get in because I had lost my key."] },
+        { "en": "It was the best meal I had ever had.", "pt": "Foi a melhor refeição que eu já tinha comido.", "alt": ["It was the best meal I'd ever had."] }
+      ]
+    },
+    {
+      "id": "b2u5",
+      "title": "Must have, should have: deduzir e lamentar",
+      "goal": "Deduzir o que aconteceu e dizer o que deveria ter sido diferente.",
+      "tip": {
+        "rule": "Modal + have + particípio olha para o passado. Must have = com certeza (dedução). Might/could have = talvez. Can't have = impossível. Should have = deveria ter (crítica, arrependimento). Na fala: should've, must've, could've (soam como \"shoulda\", \"musta\", \"coulda\").",
+        "err": "Não é \"should of\": isso é só o som de \"should've\". Escreva \"should have\".",
+        "ref": "t12"
+      },
+      "words": ["must have|deve ter", "might have|pode ter", "can't have|não pode ter", "should have|deveria ter", "could have|poderia ter", "mistake|erro"],
+      "phrases": [
+        { "en": "You must be exhausted.", "pt": "Você deve estar exausto." },
+        { "en": "She must have forgotten.", "pt": "Ela deve ter esquecido.", "alt": ["She must've forgotten."] },
+        { "en": "I should have listened to you.", "pt": "Eu deveria ter te ouvido.", "alt": ["I should've listened to you."] },
+        { "en": "He might have missed the bus.", "pt": "Ele pode ter perdido o ônibus.", "alt": ["He might've missed the bus.", "He may have missed the bus."] },
+        { "en": "That can't have been easy.", "pt": "Isso não deve ter sido fácil." },
+        { "en": "You shouldn't have paid for me.", "pt": "Você não devia ter pagado por mim.", "alt": ["You should not have paid for me."] },
+        { "en": "We could have gone by train.", "pt": "A gente poderia ter ido de trem.", "alt": ["We could've gone by train."] },
+        { "en": "It must have cost a fortune.", "pt": "Deve ter custado uma fortuna." },
+        { "en": "I must have left my phone at home.", "pt": "Eu devo ter deixado o celular em casa.", "alt": ["I must've left my phone at home."] },
+        { "en": "You should have told me earlier.", "pt": "Você deveria ter me contado antes.", "alt": ["You should've told me earlier."] },
+        { "en": "They might not have seen the message.", "pt": "Eles podem não ter visto a mensagem." },
+        { "en": "It could have been worse.", "pt": "Poderia ter sido pior." }
+      ]
+    },
+    {
+      "id": "b2u6",
+      "title": "Argumentar: although, however, on the other hand",
+      "goal": "Dar opinião, contrastar ideias e defender um ponto numa conversa.",
+      "tip": {
+        "rule": "Although/even though + frase (Although it was late, we stayed). Despite/in spite of + substantivo ou -ing (Despite the rain). However começa uma nova frase. On the other hand = por outro lado. Para opinar: I'd say…, The way I see it…, I'm not sure I agree.",
+        "err": "\"Despite of\" não existe: é \"despite\" ou \"in spite of\".",
+        "ref": "c3"
+      },
+      "words": ["although|embora", "however|porém", "despite|apesar de", "on the other hand|por outro lado", "point|argumento; ponto", "agree|concordar"],
+      "phrases": [
+        { "en": "Although it was late, we kept talking.", "pt": "Embora fosse tarde, a gente continuou conversando." },
+        { "en": "Despite the rain, the show went on.", "pt": "Apesar da chuva, o show continuou." },
+        { "en": "It's cheap. However, it's not very good.", "pt": "É barato. Porém, não é muito bom." },
+        { "en": "On the other hand, it saves a lot of time.", "pt": "Por outro lado, economiza muito tempo." },
+        { "en": "The way I see it, we don't have a choice.", "pt": "Do jeito que eu vejo, a gente não tem escolha." },
+        { "en": "I see your point, but I'm not sure I agree.", "pt": "Entendo seu ponto, mas não sei se concordo." },
+        { "en": "That's a fair point.", "pt": "É um bom argumento." },
+        { "en": "Even though he's rich, he lives simply.", "pt": "Mesmo sendo rico, ele vive de forma simples.", "alt": ["Even though he is rich, he lives simply."] },
+        { "en": "I'd say working from home is better.", "pt": "Eu diria que trabalhar de casa é melhor.", "alt": ["I would say working from home is better."] },
+        { "en": "In my opinion, it's not worth it.", "pt": "Na minha opinião, não vale a pena.", "alt": ["In my opinion, it is not worth it."] },
+        { "en": "To be honest, I don't think it'll work.", "pt": "Para ser sincero, não acho que vai dar certo.", "alt": ["To be honest, I don't think it will work."] },
+        { "en": "Let's agree to disagree.", "pt": "Vamos concordar em discordar." }
+      ]
+    }
+  ]
+}
