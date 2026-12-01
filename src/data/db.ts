@@ -55,7 +55,7 @@ export const getLogs = () => getPrefixed<DayLog>('log:')
 const EMPTY_LOG: DayLog = { mined: 0, speakSec: 0, prompts: 0 }
 
 /** Adds to today's activity log in one transaction. */
-export const bumpLog = (add: Partial<Record<'mined' | 'speakSec' | 'prompts' | 'listenSec', number>>, now = new Date()) =>
+export const bumpLog = (add: Partial<Record<'mined' | 'speakSec' | 'prompts' | 'listenSec' | 'xp', number>>, now = new Date()) =>
   db.transaction('rw', db.meta, async () => {
     const key = `log:${dayKey(now)}`
     const log = { ...EMPTY_LOG, ...((await db.meta.get(key))?.value as DayLog | undefined) }
@@ -128,3 +128,19 @@ export async function addWordCard(en: string, pt: string, ex?: string) {
   await saveWordCard({ ...c, tags: ['word', 'mined'] })
   return true
 }
+
+/** Lessons finished per course unit (0-5). */
+export const getCourseDone = () => getPrefixed<number>('course:')
+export const getXp = () => getMeta<number>('xp', 0)
+
+/** Saves a finished lesson: moves the unit forward (replaying an old lesson doesn't), adds XP, and on a unit's first lesson its words join the word deck. */
+export async function finishLesson(unitId: string, lesson: number, xp: number, words: { en: string; pt: string }[], now = new Date()) {
+  const done = await getMeta<number>(`course:${unitId}`, 0)
+  if (lesson === done) await setMeta(`course:${unitId}`, done + 1)
+  await setMeta('xp', (await getXp()) + xp)
+  await bumpLog({ xp }, now)
+  if (lesson === 0 && done === 0) for (const w of words) await addWordCard(w.en, w.pt)
+}
+
+/** Passing a section's test marks all its units done. */
+export const skipUnits = (ids: string[], steps: number) => db.meta.bulkPut(ids.map((id) => ({ key: `course:${id}`, value: steps })))

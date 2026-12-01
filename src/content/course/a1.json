@@ -1,0 +1,154 @@
+{
+  "id": "a1",
+  "title": "A1 · Primeiros passos",
+  "about": "Apresentar-se, falar da rotina, pedir coisas e contar o que fez ontem.",
+  "units": [
+    {
+      "id": "a1u1",
+      "title": "Verb to be: quem sou eu",
+      "goal": "Apresentar-se e perguntar de onde a pessoa é.",
+      "tip": {
+        "rule": "To be = ser e estar. I am (I'm), you/we/they are (you're), he/she/it is (he's). Na pergunta, o verbo vai antes: Are you…? Is she…? Na negativa: I'm not, isn't, aren't.",
+        "err": "Não diga \"I have 30 years\". Idade usa to be: I'm 30 (years old)."
+      },
+      "words": ["name|nome", "from|de (origem)", "old|velho; de idade", "married|casado", "single|solteiro", "job|emprego"],
+      "phrases": [
+        { "en": "Hi, I'm Lucas.", "pt": "Oi, eu sou o Lucas.", "alt": ["Hi, I am Lucas."] },
+        { "en": "What's your name?", "pt": "Qual é o seu nome?" },
+        { "en": "Nice to meet you.", "pt": "Prazer em te conhecer." },
+        { "en": "Where are you from?", "pt": "De onde você é?" },
+        { "en": "I'm from Brazil.", "pt": "Eu sou do Brasil.", "alt": ["I am from Brazil."] },
+        { "en": "She's a nurse.", "pt": "Ela é enfermeira.", "alt": ["She is a nurse."] },
+        { "en": "How old are you?", "pt": "Quantos anos você tem?" },
+        { "en": "I'm thirty years old.", "pt": "Eu tenho trinta anos.", "alt": ["I'm thirty.", "I am thirty years old."] },
+        { "en": "Are you married?", "pt": "Você é casado?" },
+        { "en": "No, I'm single.", "pt": "Não, sou solteiro.", "alt": ["No, I am single."] },
+        { "en": "He isn't at home.", "pt": "Ele não está em casa.", "alt": ["He's not at home.", "He is not at home."] },
+        { "en": "We're very tired today.", "pt": "Estamos muito cansados hoje.", "alt": ["We are very tired today."] }
+      ]
+    },
+    {
+      "id": "a1u2",
+      "title": "Present simple: minha rotina",
+      "goal": "Contar o que você faz todo dia e perguntar da rotina dos outros.",
+      "tip": {
+        "rule": "Present simple = hábitos e fatos. Com he/she/it o verbo ganha -s (she works). Pergunta e negativa usam do/does: Do you work? She doesn't drink coffee.",
+        "err": "Depois de does/doesn't o verbo volta ao normal: \"Does she work?\", não \"Does she works?\".",
+        "ref": "t1"
+      },
+      "words": ["wake up|acordar", "usually|geralmente", "never|nunca", "every day|todo dia", "work|trabalhar", "early|cedo"],
+      "phrases": [
+        { "en": "I wake up at seven.", "pt": "Eu acordo às sete." },
+        { "en": "I usually drink coffee in the morning.", "pt": "Eu geralmente tomo café de manhã." },
+        { "en": "She works from home.", "pt": "Ela trabalha de casa." },
+        { "en": "Do you work on weekends?", "pt": "Você trabalha nos fins de semana?" },
+        { "en": "He doesn't eat meat.", "pt": "Ele não come carne.", "alt": ["He does not eat meat."] },
+        { "en": "We never go out on Mondays.", "pt": "A gente nunca sai às segundas." },
+        { "en": "What time do you start work?", "pt": "Que horas você começa a trabalhar?" },
+        { "en": "My brother lives in London.", "pt": "Meu irmão mora em Londres." },
+        { "en": "I take the bus every day.", "pt": "Eu pego o ônibus todo dia." },
+        { "en": "Does she speak English?", "pt": "Ela fala inglês?" },
+        { "en": "I don't like getting up early.", "pt": "Eu não gosto de levantar cedo.", "alt": ["I do not like getting up early."] },
+        { "en": "They go to the gym after work.", "pt": "Eles vão à academia depois do trabalho." }
+      ]
+    },
+    {
+      "id": "a1u3",
+      "title": "There is / there are: onde fica",
+      "goal": "Descrever um lugar e dizer onde as coisas estão.",
+      "tip": {
+        "rule": "There is (there's) + uma coisa, there are + várias = \"tem\" no sentido de existir. Lugar: in (dentro de, cidade), on (sobre, rua), at (ponto: at home, at work), next to (ao lado), near (perto).",
+        "err": "\"Tem um banco aqui perto\" é \"There's a bank near here\", não \"Have a bank near here\"."
+      },
+      "words": ["near|perto", "next to|ao lado de", "between|entre", "corner|esquina", "upstairs|lá em cima", "bathroom|banheiro"],
+      "phrases": [
+        { "en": "There's a pharmacy near here.", "pt": "Tem uma farmácia aqui perto.", "alt": ["There is a pharmacy near here."] },
+        { "en": "Is there a bathroom upstairs?", "pt": "Tem banheiro lá em cima?" },
+        { "en": "There are two bedrooms in my apartment.", "pt": "Tem dois quartos no meu apartamento." },
+        { "en": "The bank is next to the supermarket.", "pt": "O banco fica ao lado do supermercado." },
+        { "en": "My keys are on the table.", "pt": "Minhas chaves estão na mesa." },
+        { "en": "I'm at work right now.", "pt": "Estou no trabalho agora.", "alt": ["I am at work right now."] },
+        { "en": "There isn't any milk in the fridge.", "pt": "Não tem leite na geladeira.", "alt": ["There's no milk in the fridge."] },
+        { "en": "The station is on the corner.", "pt": "A estação fica na esquina." },
+        { "en": "Are there any good restaurants around here?", "pt": "Tem algum restaurante bom por aqui?" },
+        { "en": "The café is between the bank and the park.", "pt": "O café fica entre o banco e o parque." },
+        { "en": "She lives in a small town.", "pt": "Ela mora numa cidade pequena." },
+        { "en": "Excuse me, where is the exit?", "pt": "Com licença, onde fica a saída?" }
+      ]
+    },
+    {
+      "id": "a1u4",
+      "title": "Can e could: pedir e oferecer",
+      "goal": "Pedir coisas com educação em lojas, restaurantes e no trabalho.",
+      "tip": {
+        "rule": "Can = conseguir ou poder. Para pedir: Can I have…? Could you…? (could é mais educado). Para oferecer: Can I help you? Would you like…? A resposta curta: Sure! / Of course.",
+        "err": "Não diga \"I want a coffee\" no balcão: soa seco. Prefira \"Can I have a coffee, please?\" ou \"I'd like a coffee\"."
+      },
+      "words": ["please|por favor", "sure|claro", "help|ajudar", "the check|a conta", "glass|copo", "menu|cardápio"],
+      "phrases": [
+        { "en": "Can I have a coffee, please?", "pt": "Pode me ver um café, por favor?", "alt": ["Can I get a coffee, please?"] },
+        { "en": "Could you help me?", "pt": "Você poderia me ajudar?", "alt": ["Can you help me?"] },
+        { "en": "Can I pay by card?", "pt": "Posso pagar no cartão?" },
+        { "en": "Could we have the check, please?", "pt": "Pode trazer a conta, por favor?", "alt": ["Can we have the check, please?"] },
+        { "en": "Would you like some water?", "pt": "Você quer um pouco de água?" },
+        { "en": "I'd like a table for two.", "pt": "Eu queria uma mesa para dois.", "alt": ["I would like a table for two."] },
+        { "en": "Can you speak more slowly?", "pt": "Você pode falar mais devagar?", "alt": ["Could you speak more slowly?"] },
+        { "en": "I can't hear you.", "pt": "Não consigo te ouvir.", "alt": ["I cannot hear you."] },
+        { "en": "Can I see the menu?", "pt": "Posso ver o cardápio?" },
+        { "en": "Sure, here you go.", "pt": "Claro, aqui está." },
+        { "en": "Could you repeat that, please?", "pt": "Você poderia repetir, por favor?" },
+        { "en": "Can I help you with anything?", "pt": "Posso te ajudar com alguma coisa?" }
+      ]
+    },
+    {
+      "id": "a1u5",
+      "title": "Present continuous: agora mesmo",
+      "goal": "Dizer o que está acontecendo agora e o que já está combinado.",
+      "tip": {
+        "rule": "Be + verbo-ing = está fazendo agora (I'm working) ou plano combinado (I'm meeting her tomorrow). Pergunta: Are you coming? Negativa: I'm not working today.",
+        "err": "Verbos de estado (like, want, know, need) quase nunca vão para -ing: \"I want\", não \"I'm wanting\".",
+        "ref": "t2"
+      },
+      "words": ["right now|agora mesmo", "today|hoje", "tonight|hoje à noite", "wait|esperar", "cook|cozinhar", "look for|procurar"],
+      "phrases": [
+        { "en": "I'm working right now.", "pt": "Estou trabalhando agora.", "alt": ["I am working right now."] },
+        { "en": "What are you doing?", "pt": "O que você está fazendo?" },
+        { "en": "She's cooking dinner.", "pt": "Ela está fazendo o jantar.", "alt": ["She is cooking dinner."] },
+        { "en": "We're waiting for the bus.", "pt": "Estamos esperando o ônibus.", "alt": ["We are waiting for the bus."] },
+        { "en": "It's raining again.", "pt": "Está chovendo de novo.", "alt": ["It is raining again."] },
+        { "en": "Are you listening to me?", "pt": "Você está me ouvindo?" },
+        { "en": "I'm not feeling well today.", "pt": "Não estou me sentindo bem hoje.", "alt": ["I am not feeling well today."] },
+        { "en": "He's looking for his phone.", "pt": "Ele está procurando o celular dele.", "alt": ["He is looking for his phone."] },
+        { "en": "I'm meeting Ana tonight.", "pt": "Vou encontrar a Ana hoje à noite.", "alt": ["I am meeting Ana tonight."] },
+        { "en": "Are you coming to the party?", "pt": "Você vem para a festa?" },
+        { "en": "They're watching a movie.", "pt": "Eles estão vendo um filme.", "alt": ["They are watching a movie."] },
+        { "en": "Why are you laughing?", "pt": "Por que você está rindo?" }
+      ]
+    },
+    {
+      "id": "a1u6",
+      "title": "Was / were e o passado regular: ontem",
+      "goal": "Contar onde você estava e o que fez ontem.",
+      "tip": {
+        "rule": "Passado de to be: I/he/she/it was, you/we/they were. Verbos regulares ganham -ed (work → worked). Pergunta e negativa usam did: Did you call? I didn't call.",
+        "err": "Depois de did/didn't o verbo volta ao normal: \"Did you watch?\", não \"Did you watched?\".",
+        "ref": "t3"
+      },
+      "words": ["yesterday|ontem", "last night|ontem à noite", "ago|atrás (tempo)", "stay|ficar", "call|ligar", "watch|assistir"],
+      "phrases": [
+        { "en": "I was at home yesterday.", "pt": "Eu estava em casa ontem." },
+        { "en": "Where were you last night?", "pt": "Onde você estava ontem à noite?" },
+        { "en": "We watched a movie.", "pt": "A gente assistiu a um filme." },
+        { "en": "She called me two hours ago.", "pt": "Ela me ligou duas horas atrás." },
+        { "en": "Did you like the food?", "pt": "Você gostou da comida?" },
+        { "en": "I didn't work on Friday.", "pt": "Eu não trabalhei na sexta.", "alt": ["I did not work on Friday."] },
+        { "en": "The weather was terrible.", "pt": "O tempo estava horrível." },
+        { "en": "They stayed at a hotel.", "pt": "Eles ficaram num hotel." },
+        { "en": "Was it expensive?", "pt": "Foi caro?" },
+        { "en": "I walked to work this morning.", "pt": "Eu fui a pé para o trabalho hoje de manhã." },
+        { "en": "We weren't ready.", "pt": "A gente não estava pronto.", "alt": ["We were not ready."] },
+        { "en": "He played soccer with his friends.", "pt": "Ele jogou futebol com os amigos." }
+      ]
+    }
+  ]
+}

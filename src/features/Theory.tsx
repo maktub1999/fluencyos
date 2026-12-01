@@ -69,7 +69,7 @@ function QuickQuiz({ l }: { l: TheoryLesson }) {
 function Lesson({ l, read, onRead, onBack, onNext }: { l: TheoryLesson; read: boolean; onRead: () => void; onBack: () => void; onNext?: () => void }) {
   return (
     <div className="page theory">
-      <button className="link-btn" onClick={onBack}>← Teoria</button>
+      <button className="link-btn" onClick={onBack}>← Voltar</button>
       <header className="page-head"><h1>{l.title}</h1></header>
       <p>{l.rule}</p>
       <section className="panel">
@@ -99,9 +99,10 @@ function Lesson({ l, read, onRead, onBack, onNext }: { l: TheoryLesson; read: bo
   )
 }
 
-export function Theory() {
+/** The theory library. `start` opens one lesson directly; `onBack` returns to the course. */
+export function Theory({ start, onBack }: { start?: string; onBack?: () => void }) {
   const [read, setRead] = useState<Record<string, boolean> | null>(null)
-  const [open, setOpen] = useState<number | null>(null) // index into LESSONS
+  const [open, setOpen] = useState<number | null>(() => (start ? Math.max(0, LESSONS.findIndex((l) => l.id === start)) : null)) // index into LESSONS
   useEffect(() => {
     getPrefixed<boolean>('theory:').then(setRead)
   }, [])
@@ -118,7 +119,7 @@ export function Theory() {
         l={l}
         read={!!read[l.id]}
         onRead={() => setMeta(`theory:${l.id}`, true).then(() => setRead({ ...read, [l.id]: true }))}
-        onBack={() => setOpen(null)}
+        onBack={() => (start && onBack ? onBack() : setOpen(null))}
         onNext={open + 1 < LESSONS.length ? () => setOpen(open + 1) : undefined}
       />
     )
@@ -126,7 +127,8 @@ export function Theory() {
 
   return (
     <div className="page">
-      <header className="page-head"><h1>Teoria</h1></header>
+      {onBack && <button className="link-btn" onClick={onBack}>← Curso</button>}
+      <header className="page-head"><h1>Biblioteca de teoria</h1></header>
       {TRACKS.map((t, ti) => (
         <section key={t.id} className="panel">
           <div className="panel-head">

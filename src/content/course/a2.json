@@ -1,0 +1,155 @@
+{
+  "id": "a2",
+  "title": "A2 · Dia a dia",
+  "about": "Contar histórias, fazer planos, comparar, dar conselhos e se virar em compras.",
+  "units": [
+    {
+      "id": "a2u1",
+      "title": "Passado irregular: meu fim de semana",
+      "goal": "Contar o que você fez no fim de semana sem travar nos verbos irregulares.",
+      "tip": {
+        "rule": "Os verbos mais usados são irregulares no passado: go → went, have → had, see → saw, buy → bought, get → got, eat → ate, take → took, say → said. Na pergunta e na negativa, did + verbo normal: Did you go? I didn't see it.",
+        "err": "\"I didn't went\" está errado: o did já carrega o passado. Diga \"I didn't go\".",
+        "ref": "t3"
+      },
+      "words": ["went|foi (go)", "had|teve; comeu (have)", "saw|viu (see)", "bought|comprou (buy)", "got|conseguiu; chegou (get)", "took|levou; pegou (take)"],
+      "phrases": [
+        { "en": "What did you do on the weekend?", "pt": "O que você fez no fim de semana?", "alt": ["What did you do over the weekend?"] },
+        { "en": "I went to the beach with my family.", "pt": "Eu fui à praia com a minha família." },
+        { "en": "We had lunch at my mom's place.", "pt": "A gente almoçou na casa da minha mãe." },
+        { "en": "I saw a great movie on Saturday.", "pt": "Eu vi um filme ótimo no sábado." },
+        { "en": "She bought a new phone.", "pt": "Ela comprou um celular novo." },
+        { "en": "We got home really late.", "pt": "A gente chegou em casa bem tarde." },
+        { "en": "I didn't go out on Sunday.", "pt": "Eu não saí no domingo.", "alt": ["I did not go out on Sunday."] },
+        { "en": "Did you see the game?", "pt": "Você viu o jogo?" },
+        { "en": "He took a lot of pictures.", "pt": "Ele tirou muitas fotos." },
+        { "en": "I slept until noon.", "pt": "Eu dormi até o meio-dia." },
+        { "en": "We ate pizza and talked for hours.", "pt": "A gente comeu pizza e conversou por horas." },
+        { "en": "It was a really nice weekend.", "pt": "Foi um fim de semana muito bom." }
+      ]
+    },
+    {
+      "id": "a2u2",
+      "title": "Going to e will: planos e decisões",
+      "goal": "Falar dos seus planos e decidir coisas na hora.",
+      "tip": {
+        "rule": "Going to (gonna) = plano já decidido: I'm going to travel in May. Will ('ll) = decisão na hora, promessa ou previsão: I'll call you later. It'll be fine.",
+        "err": "Para oferecer ajuda na hora, use will: \"I'll help you\", não \"I help you\".",
+        "ref": "t8"
+      },
+      "words": ["plan|plano", "next week|semana que vem", "later|mais tarde", "probably|provavelmente", "travel|viajar", "save|economizar"],
+      "phrases": [
+        { "en": "I'm going to travel next month.", "pt": "Vou viajar no mês que vem.", "alt": ["I'm gonna travel next month.", "I am going to travel next month."] },
+        { "en": "What are you going to do tonight?", "pt": "O que você vai fazer hoje à noite?", "alt": ["What are you gonna do tonight?"] },
+        { "en": "I'll call you later.", "pt": "Eu te ligo mais tarde.", "alt": ["I will call you later."] },
+        { "en": "Don't worry, I'll help you.", "pt": "Não se preocupa, eu te ajudo.", "alt": ["Don't worry, I will help you."] },
+        { "en": "It's probably going to rain.", "pt": "Provavelmente vai chover.", "alt": ["It's probably gonna rain."] },
+        { "en": "We're going to save money this year.", "pt": "A gente vai economizar dinheiro este ano.", "alt": ["We're gonna save money this year."] },
+        { "en": "I think I'll have the chicken.", "pt": "Acho que vou querer o frango.", "alt": ["I think I will have the chicken."] },
+        { "en": "She's not going to like this.", "pt": "Ela não vai gostar disso.", "alt": ["She isn't going to like this.", "She's not gonna like this."] },
+        { "en": "Will you be home tomorrow?", "pt": "Você vai estar em casa amanhã?" },
+        { "en": "I won't tell anyone.", "pt": "Não vou contar para ninguém.", "alt": ["I will not tell anyone."] },
+        { "en": "They're going to get married next year.", "pt": "Eles vão se casar no ano que vem." },
+        { "en": "I'll be there in ten minutes.", "pt": "Chego aí em dez minutos.", "alt": ["I will be there in ten minutes."] }
+      ]
+    },
+    {
+      "id": "a2u3",
+      "title": "Comparar: maior, melhor, o mais",
+      "goal": "Comparar lugares, preços e opções.",
+      "tip": {
+        "rule": "Palavra curta ganha -er / the -est (cheap → cheaper → the cheapest). Palavra longa usa more / the most (more expensive, the most expensive). Irregulares: good → better → the best, bad → worse → the worst. Para igualdade: as … as.",
+        "err": "Não junte os dois: \"more cheaper\" está errado. É \"cheaper\" ou \"more expensive\"."
+      },
+      "words": ["cheaper|mais barato", "better|melhor", "worse|pior", "the best|o melhor", "than|do que", "as … as|tão … quanto"],
+      "phrases": [
+        { "en": "This one is cheaper.", "pt": "Este é mais barato." },
+        { "en": "The new apartment is bigger than the old one.", "pt": "O apartamento novo é maior que o antigo." },
+        { "en": "It's more expensive than I thought.", "pt": "É mais caro do que eu pensava.", "alt": ["It is more expensive than I thought."] },
+        { "en": "This is the best pizza in town.", "pt": "Esta é a melhor pizza da cidade." },
+        { "en": "My English is getting better.", "pt": "Meu inglês está melhorando." },
+        { "en": "Traffic is worse today.", "pt": "O trânsito está pior hoje." },
+        { "en": "She's taller than her brother.", "pt": "Ela é mais alta que o irmão.", "alt": ["She is taller than her brother."] },
+        { "en": "It's not as hard as it looks.", "pt": "Não é tão difícil quanto parece.", "alt": ["It isn't as hard as it looks."] },
+        { "en": "What's the fastest way to get there?", "pt": "Qual é o jeito mais rápido de chegar lá?" },
+        { "en": "That was the worst day of my life.", "pt": "Aquele foi o pior dia da minha vida." },
+        { "en": "Can you speak a little louder?", "pt": "Você pode falar um pouco mais alto?" },
+        { "en": "Summer here is hotter than in Brazil.", "pt": "O verão aqui é mais quente que no Brasil." }
+      ]
+    },
+    {
+      "id": "a2u4",
+      "title": "Present perfect: experiências",
+      "goal": "Falar do que você já fez (ou nunca fez) na vida e do que acabou de acontecer.",
+      "tip": {
+        "rule": "Have/has + particípio quando o momento não importa ou ainda vale agora: Have you ever been to London? I've never tried sushi. I've just arrived. I haven't finished yet. Com momento definido (yesterday, in 2020) use o past simple.",
+        "err": "\"I have seen him yesterday\" está errado: com yesterday é \"I saw him yesterday\".",
+        "ref": "t5"
+      },
+      "words": ["ever|já (alguma vez)", "never|nunca", "just|acabou de", "already|já", "yet|ainda (não); já?", "been|ido; estado"],
+      "phrases": [
+        { "en": "Have you ever been to New York?", "pt": "Você já foi a Nova York?" },
+        { "en": "I've never tried sushi.", "pt": "Eu nunca experimentei sushi.", "alt": ["I have never tried sushi."] },
+        { "en": "She's just left.", "pt": "Ela acabou de sair.", "alt": ["She has just left."] },
+        { "en": "I've already eaten, thanks.", "pt": "Eu já comi, obrigado.", "alt": ["I have already eaten, thanks."] },
+        { "en": "Have you finished yet?", "pt": "Você já terminou?" },
+        { "en": "I haven't seen that movie.", "pt": "Eu não vi esse filme.", "alt": ["I have not seen that movie."] },
+        { "en": "We've known each other for ten years.", "pt": "A gente se conhece há dez anos.", "alt": ["We have known each other for ten years."] },
+        { "en": "He has lost his keys again.", "pt": "Ele perdeu as chaves de novo.", "alt": ["He's lost his keys again."] },
+        { "en": "How long have you lived here?", "pt": "Há quanto tempo você mora aqui?" },
+        { "en": "I've lived here since 2019.", "pt": "Eu moro aqui desde 2019.", "alt": ["I have lived here since 2019."] },
+        { "en": "Have you ever met anyone famous?", "pt": "Você já conheceu alguém famoso?" },
+        { "en": "It's the first time I've done this.", "pt": "É a primeira vez que eu faço isso.", "alt": ["It's the first time I have done this."] }
+      ]
+    },
+    {
+      "id": "a2u5",
+      "title": "Should, have to, must: conselhos e regras",
+      "goal": "Dar conselhos, falar de obrigações e do que não precisa fazer.",
+      "tip": {
+        "rule": "Should = deveria (conselho). Have to = ter que (obrigação externa). Must = obrigação forte ou regra escrita. Don't have to = não precisa. Mustn't = é proibido.",
+        "err": "\"You don't have to smoke here\" significa \"você não precisa fumar\". Para proibir é \"You can't smoke here\" ou \"You mustn't\".",
+        "ref": "t12"
+      },
+      "words": ["should|deveria", "have to|ter que", "must|dever (forte)", "don't have to|não precisar", "allowed|permitido", "advice|conselho"],
+      "phrases": [
+        { "en": "You should see a doctor.", "pt": "Você deveria ir ao médico." },
+        { "en": "I have to work tomorrow.", "pt": "Eu tenho que trabalhar amanhã." },
+        { "en": "You don't have to come if you don't want to.", "pt": "Você não precisa vir se não quiser." },
+        { "en": "We must wear a seatbelt.", "pt": "Temos que usar cinto de segurança." },
+        { "en": "You shouldn't drink so much coffee.", "pt": "Você não deveria tomar tanto café.", "alt": ["You should not drink so much coffee."] },
+        { "en": "Do I have to pay now?", "pt": "Eu tenho que pagar agora?" },
+        { "en": "What should I do?", "pt": "O que eu devo fazer?" },
+        { "en": "You can't park here.", "pt": "Você não pode estacionar aqui.", "alt": ["You cannot park here."] },
+        { "en": "She has to get up at five.", "pt": "Ela tem que acordar às cinco." },
+        { "en": "Maybe you should talk to him.", "pt": "Talvez você devesse falar com ele." },
+        { "en": "We didn't have to wait.", "pt": "A gente não precisou esperar.", "alt": ["We did not have to wait."] },
+        { "en": "You must be tired.", "pt": "Você deve estar cansado." }
+      ]
+    },
+    {
+      "id": "a2u6",
+      "title": "Some, any, much, many: compras e comida",
+      "goal": "Fazer compras, pedir quantidades e falar do que tem ou falta.",
+      "tip": {
+        "rule": "Some em frases afirmativas e ofertas; any em perguntas e negativas. Many com o que se conta (many apples), much com o que não se conta (much water). How much? para preço e quantidade sem contar; How many? para contar. A lot of serve para os dois.",
+        "err": "Advice, information, money e furniture não têm plural em inglês: \"some advice\", não \"some advices\"."
+      },
+      "words": ["some|algum; um pouco", "any|algum (pergunta); nenhum", "how much|quanto", "how many|quantos", "a lot of|muito", "a few|alguns"],
+      "phrases": [
+        { "en": "How much is this?", "pt": "Quanto custa isso?", "alt": ["How much does this cost?"] },
+        { "en": "We need some eggs and milk.", "pt": "A gente precisa de ovos e leite." },
+        { "en": "Do we have any bread?", "pt": "A gente tem pão?" },
+        { "en": "There isn't much time.", "pt": "Não tem muito tempo.", "alt": ["There is not much time."] },
+        { "en": "How many people are coming?", "pt": "Quantas pessoas vêm?" },
+        { "en": "I'd like some water, please.", "pt": "Eu queria uma água, por favor.", "alt": ["I would like some water, please."] },
+        { "en": "There are a lot of people here.", "pt": "Tem muita gente aqui." },
+        { "en": "I only have a few dollars.", "pt": "Eu só tenho alguns dólares." },
+        { "en": "Can I get you anything else?", "pt": "Posso trazer mais alguma coisa?" },
+        { "en": "I don't have any cash.", "pt": "Eu não tenho dinheiro em espécie.", "alt": ["I have no cash."] },
+        { "en": "Could you give me some advice?", "pt": "Você poderia me dar um conselho?" },
+        { "en": "That's too much sugar for me.", "pt": "É açúcar demais para mim.", "alt": ["That is too much sugar for me."] }
+      ]
+    }
+  ]
+}

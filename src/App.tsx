@@ -9,6 +9,7 @@ import { Train } from './features/Train'
 import { Progress } from './features/Progress'
 import type { Mode } from './core/goals'
 import type { Episode } from './core/episodes'
+import type { CourseStart } from './features/Course'
 
 // Full-screen activities load on first open, so the home screen starts faster. The service worker precaches them for offline.
 const Review = lazy(() => import('./features/Review').then((m) => ({ default: m.Review })))
@@ -16,7 +17,8 @@ const EpisodeView = lazy(() => import('./features/Episode').then((m) => ({ defau
 const Lab = lazy(() => import('./features/Lab').then((m) => ({ default: m.Lab })))
 const SpeakOut = lazy(() => import('./features/SpeakOut').then((m) => ({ default: m.SpeakOut })))
 const Placement = lazy(() => import('./features/Placement').then((m) => ({ default: m.Placement })))
-const Theory = lazy(() => import('./features/Theory').then((m) => ({ default: m.Theory })))
+const Course = lazy(() => import('./features/Course').then((m) => ({ default: m.Course })))
+const CourseLesson = lazy(() => import('./features/CourseLesson').then((m) => ({ default: m.CourseLesson })))
 const Sounds = lazy(() => import('./features/Sounds').then((m) => ({ default: m.Sounds })))
 const WordSession = lazy(() => import('./features/Words').then((m) => ({ default: m.WordSession })))
 const Words = lazy(() => import('./features/Words').then((m) => ({ default: m.Words })))
@@ -33,6 +35,7 @@ type Focus =
   | { kind: 'placement' }
   | { kind: 'talk' }
   | { kind: 'words' }
+  | { kind: 'course'; start: CourseStart }
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -79,6 +82,7 @@ export default function App() {
         {focus.kind === 'talk' && <FreeTalk onExit={exit} />}
         {focus.kind === 'sounds' && <Sounds onExit={exit} />}
         {focus.kind === 'words' && <WordSession onExit={exit} />}
+        {focus.kind === 'course' && <CourseLesson start={focus.start} onExit={exit} />}
       </Suspense>
     )
 
@@ -102,7 +106,7 @@ export default function App() {
         )}
         {tab === 'train' && <Train onEpisode={openEpisode} onLab={() => setFocus({ kind: 'lab' })} onTalk={() => setFocus({ kind: 'talk' })} onSounds={() => setFocus({ kind: 'sounds' })} onText={(ep) => setFocus({ kind: 'episode', id: ep.id, custom: ep })} onDiary={(episode) => setFocus({ kind: 'speak', mode: 'full', episode, diary: true })} />}
         {tab === 'words' && <Suspense fallback={null}><Words onStart={() => setFocus({ kind: 'words' })} /></Suspense>}
-        {tab === 'theory' && <Suspense fallback={null}><Theory /></Suspense>}
+        {tab === 'theory' && <Suspense fallback={null}><Course onStart={(start) => setFocus({ kind: 'course', start })} /></Suspense>}
         {tab === 'progress' && <Progress onPlacement={openPlacement} />}
         {tab === 'settings' && <Settings onDataChanged={() => setVersion((v) => v + 1)} />}
       </div>
