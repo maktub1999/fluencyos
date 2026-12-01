@@ -11,7 +11,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'icon-192.png', 'icon-512.png'],
       // Only Latin font subsets are needed offline (PT + EN).
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,webmanifest}', 'assets/inter-latin-*.woff2'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,webmanifest}', 'assets/inter-latin-*.woff2', 'assets/nunito-latin-*.woff2'] },
       manifest: {
         name: 'FluencyOS',
         short_name: 'FluencyOS',
