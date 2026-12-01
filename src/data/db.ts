@@ -105,7 +105,7 @@ export async function computeToday(now = new Date()) {
   const results = await getEpisodeResults()
   const doneEp = Object.entries(results).find(([, r]) => r.at >= startOfDay)?.[0]
   const log = { ...EMPTY_LOG, ...(await getMeta<DayLog | null>(`log:${today}`, null)) }
-  const status = dayStatus({ reviews, pending: queue.length, episode: Boolean(doneEp), prompts: log.prompts, speakSec: log.speakSec })
+  const status = dayStatus({ reviews, pending: queue.length, episode: Boolean(doneEp), prompts: log.prompts, speakSec: log.speakSec, course: (log.xp ?? 0) > 0 })
   const upgraded = status !== null && status !== log.status && log.status !== 'full'
   if (upgraded) await setMeta(`log:${today}`, { ...log, status })
   return {
@@ -139,6 +139,7 @@ export async function finishLesson(unitId: string, lesson: number, xp: number, w
   if (lesson === done) await setMeta(`course:${unitId}`, done + 1)
   await setMeta('xp', (await getXp()) + xp)
   await bumpLog({ xp }, now)
+  await computeToday(now) // saves today's status, so the streak counts right away
   if (lesson === 0 && done === 0) for (const w of words) await addWordCard(w.en, w.pt)
 }
 

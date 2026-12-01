@@ -22,10 +22,11 @@ export type Mode = 'full' | 'quick'
 export const REVIEW_CAP: Record<Mode, number> = { full: 80, quick: 30 }
 export const FULL_SPEAK_SEC = 180
 
-export function dayStatus(x: { reviews: number; pending: number; episode: boolean; prompts: number; speakSec: number }): DayStatus | null {
+/** A course lesson alone keeps the streak (quick day), like one lesson a day in a course app. */
+export function dayStatus(x: { reviews: number; pending: number; episode: boolean; prompts: number; speakSec: number; course?: boolean }): DayStatus | null {
   const srs = (cap: number) => x.pending === 0 || x.reviews >= cap
   if (srs(REVIEW_CAP.full) && x.episode && x.speakSec >= FULL_SPEAK_SEC) return 'full'
-  if (srs(REVIEW_CAP.quick) && x.prompts >= 1) return 'quick'
+  if ((srs(REVIEW_CAP.quick) && x.prompts >= 1) || x.course) return 'quick'
   return null
 }
 

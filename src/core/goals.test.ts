@@ -15,6 +15,9 @@ describe('dayStatus', () => {
     expect(dayStatus({ ...base, reviews: 80, pending: 5, episode: true, prompts: 3, speakSec: 180 })).toBe('full')
     expect(dayStatus({ ...base, reviews: 50, pending: 5, episode: true, prompts: 3, speakSec: 180 })).toBe('quick')
   })
+  it('one course lesson keeps the streak', () => {
+    expect(dayStatus({ ...base, pending: 40, course: true })).toBe('quick')
+  })
   it('nothing spoken means not done', () => {
     expect(dayStatus({ ...base, episode: true })).toBeNull()
   })
