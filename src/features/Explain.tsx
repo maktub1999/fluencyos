@@ -2,6 +2,28 @@ import { Fragment, useEffect, useState } from 'react'
 import { findExplanation, gemExplainPrompt, notesFor, type Explanation } from '../core/explain'
 import { speak } from '../speech/tts'
 import { copyText } from '../ui/copy'
+import { lookup, wordKey } from '../core/words'
+import { addWordCard } from '../data/db'
+
+/** "+ flashcard" for the tapped word: dictionary translation when there is one, otherwise you type it. */
+function AddWord({ word, sentence }: { word: string; sentence: string }) {
+  const hit = lookup(word)
+  const [pt, setPt] = useState(hit?.pt ?? '')
+  const [state, setState] = useState<'' | 'typing' | 'added' | 'had'>('')
+  const en = hit?.en ?? wordKey(word)
+  if (!en) return null
+  const add = async () => setState((await addWordCard(en, pt.trim(), sentence)) ? 'added' : 'had')
+  if (state === 'added') return <p className="small notice notice-ok" role="status">✓ “{en}” entrou nas suas palavras.</p>
+  if (state === 'had') return <p className="small muted" role="status">“{en}” já está nas suas palavras.</p>
+  if (state === 'typing')
+    return (
+      <form className="row" onSubmit={(ev) => { ev.preventDefault(); if (pt.trim()) add() }}>
+        <input className="text-input" autoFocus value={pt} maxLength={80} onChange={(ev) => setPt(ev.target.value)} placeholder={`O que “${en}” quer dizer?`} aria-label="Tradução" />
+        <button className="btn btn-primary" disabled={!pt.trim()}>Adicionar</button>
+      </form>
+    )
+  return <button className="btn" onClick={() => (hit ? add() : setState('typing'))}>+ flashcard: <b lang="en">{en}</b>{hit && <span className="muted"> — {hit.pt}</span>}</button>
+}
 
 /** Bottom sheet that explains a phrase: concept, fast speech, alternatives, examples, mistake, word notes. */
 export function Explain({ en, pt, onClose }: { en: string; pt: string; onClose: () => void }) {
@@ -41,6 +63,7 @@ export function Explain({ en, pt, onClose }: { en: string; pt: string; onClose: 
         </div>
         {(pt || e?.lit) && <p>{pt && <><b>Natural:</b> {pt}</>}{e?.lit && <><br /><span className="muted">Literal: {e.lit}</span></>}</p>}
 
+        {word && <AddWord key={word} word={word} sentence={en} />}
         {e === undefined && <p className="muted">Carregando…</p>}
         {e === null && (
           <>

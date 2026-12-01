@@ -5,6 +5,7 @@ import { EPISODES, pickEpisode, type EpisodeResult } from '../core/episodes'
 import { dayStatus, type DayLog, type Mode } from '../core/goals'
 import { hash, lessonId, type Lesson } from '../core/lesson'
 import { normalize } from '../core/dictation'
+import { newWordCard, reviveWord, type WordCard } from '../core/words'
 import seeds from '../content/cards.json'
 import seeds2 from '../content/cards2.json'
 import seeds3 from '../content/cards3.json'
@@ -114,4 +115,16 @@ export async function computeToday(now = new Date()) {
     episode: doneEp ? EPISODES.find((e) => e.id === doneEp)! : pickEpisode(EPISODES, results),
     upgraded,
   }
+}
+
+// Word flashcards live in meta as `word:<key>` so the phrase deck, its queue and its stats stay as they are.
+export const getWordCards = async () => Object.values(await getPrefixed<WordCard>('word:')).map(reviveWord)
+export const saveWordCard = (c: WordCard) => setMeta(`word:${c.en}`, c)
+
+/** Adds a word from a sentence. A dictionary word not seen yet just jumps the line. Returns false if you already have it. */
+export async function addWordCard(en: string, pt: string, ex?: string) {
+  const c = newWordCard(en, pt, ex)
+  if (await db.meta.get(`word:${c.en}`)) return false
+  await saveWordCard({ ...c, tags: ['word', 'mined'] })
+  return true
 }

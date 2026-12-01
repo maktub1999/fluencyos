@@ -18,6 +18,8 @@ const SpeakOut = lazy(() => import('./features/SpeakOut').then((m) => ({ default
 const Placement = lazy(() => import('./features/Placement').then((m) => ({ default: m.Placement })))
 const Theory = lazy(() => import('./features/Theory').then((m) => ({ default: m.Theory })))
 const Sounds = lazy(() => import('./features/Sounds').then((m) => ({ default: m.Sounds })))
+const WordSession = lazy(() => import('./features/Words').then((m) => ({ default: m.WordSession })))
+const Words = lazy(() => import('./features/Words').then((m) => ({ default: m.Words })))
 const FreeTalk = lazy(() => import('./features/FreeTalk').then((m) => ({ default: m.FreeTalk })))
 import { gistToken, pushGist, remoteNewer } from './data/gist'
 
@@ -30,6 +32,7 @@ type Focus =
   | { kind: 'speak'; mode: Mode; episode: Episode; diary?: boolean }
   | { kind: 'placement' }
   | { kind: 'talk' }
+  | { kind: 'words' }
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -75,6 +78,7 @@ export default function App() {
         {focus.kind === 'placement' && <Placement onExit={exit} />}
         {focus.kind === 'talk' && <FreeTalk onExit={exit} />}
         {focus.kind === 'sounds' && <Sounds onExit={exit} />}
+        {focus.kind === 'words' && <WordSession onExit={exit} />}
       </Suspense>
     )
 
@@ -97,6 +101,7 @@ export default function App() {
           />
         )}
         {tab === 'train' && <Train onEpisode={openEpisode} onLab={() => setFocus({ kind: 'lab' })} onTalk={() => setFocus({ kind: 'talk' })} onSounds={() => setFocus({ kind: 'sounds' })} onText={(ep) => setFocus({ kind: 'episode', id: ep.id, custom: ep })} onDiary={(episode) => setFocus({ kind: 'speak', mode: 'full', episode, diary: true })} />}
+        {tab === 'words' && <Suspense fallback={null}><Words onStart={() => setFocus({ kind: 'words' })} /></Suspense>}
         {tab === 'theory' && <Suspense fallback={null}><Theory /></Suspense>}
         {tab === 'progress' && <Progress onPlacement={openPlacement} />}
         {tab === 'settings' && <Settings onDataChanged={() => setVersion((v) => v + 1)} />}
